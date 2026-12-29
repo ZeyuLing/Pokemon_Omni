@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline' 'wasm-unsafe-eval' blob:; worker-src blob:; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>Omni · 离线对战实验室</title>
+<style>/* STYLE */</style>
+</head>
+<body>
+<header><div class="wrap bar">
+  <div class="brand"><svg viewBox="0 0 36 36" width="34" height="34" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="4">
+    <path d="M8 24 2 18 16 4h8l-7 7m11 1 6 6-14 14h-8l7-7M11 25l14-14"/></svg>
+    <strong>OMNI</strong><span>对战实验室</span></div>
+  <span class="offline">本机离线</span>
+</div></header>
+<main class="wrap">
+  <div class="pagehead">
+    <div><p class="kicker" id="context">BATTLE LAB　/　01</p>
+    <h1 tabindex="-1" id="heading">挑战对战 AI</h1></div>
+    <button id="leave" hidden>结束对战</button>
+  </div>
+  <p id="progress" role="status">正在载入本地裁判和策略…</p>
+  <p id="error" role="alert" hidden></p>
+  <div id="setup" class="grid">
+    <section class="panel settings">
+      <h2>对战设置</h2>
+      <fieldset id="switches" disabled>
+        <legend>规则世代</legend>
+        <div id="generations" class="group"></div>
+        <label for="format">赛制</label>
+        <select id="format"></select>
+        <label for="level">对手强度</label>
+        <select id="level">
+          <option value="2">专家　·　联合搜索</option>
+          <option value="1">困难　·　短程预测</option>
+          <option value="0">基础　·　即时收益</option>
+        </select>
+      </fieldset>
+      <button class="primary large" id="start" disabled>开始对战　→</button>
+      <p class="muted">对手独立组队。每轮先锁定 AI 的行动，再等待你的指令。对局数据只在本机处理。</p>
+    </section>
+    <section class="panel roster" id="roster" aria-busy="true">
+      <div class="row">
+        <h2>你的阵容</h2>
+        <div class="group"><button id="redraft" disabled>换一队</button><button id="custom" disabled>导入队伍</button></div>
+      </div>
+      <div id="automatic"><ol id="lineup" class="list"></ol></div>
+      <div id="manual" hidden>
+        <label for="raw">粘贴 Showdown 导出文本或 JSON 阵容数组</label>
+        <textarea id="raw" rows="12" spellcheck="false" aria-describedby="validate"></textarea>
+        <p class="muted" id="validate">开始前会校验整队，包括特性、携带道具、招式与等级限制。</p>
+      </div>
+    </section>
+  </div>
+  <div id="arena" class="grid" hidden>
+    <section class="panel command">
+      <div id="stage"></div>
+      <div id="orders"></div>
+      <div id="buttons">
+        <button class="primary" id="submit" disabled>确认行动</button>
+        <button id="assist">交给 AI 一回合</button>
+        <button id="auto" aria-pressed="false">自动对战</button>
+      </div>
+      <button class="primary large" id="again" hidden>返回组队</button>
+    </section>
+    <aside class="panel journal">
+      <div class="row"><h2>对战记录</h2><button id="save">导出记录</button></div>
+      <ol class="list" id="history" tabindex="0" aria-label="本局记录"></ol>
+      <details><summary>玩家视角原始日志</summary><pre tabindex="0" id="rawLog"></pre></details>
+    </aside>
+  </div>
+  <dialog id="confirm" aria-labelledby="confirmTitle">
+    <h2 id="confirmTitle">结束当前对战？</h2>
+    <p>离开后无法恢复本局。</p>
+    <div class="group"><button id="cancel" autofocus>继续对战</button><button id="quit">结束并返回</button></div>
+  </dialog>
+  <footer>Omni Battle Lab　·　规则参考 Pokémon Showdown 0.11.11
+    <details><summary>开源许可</summary><pre><!-- LICENSE --></pre></details>
+  </footer>
+</main>
+<noscript>请使用支持 JavaScript 和 WebAssembly 的浏览器打开。</noscript>
+<script type="application/octet-stream" id="payload"><!-- WORKER --></script>
+<script>/* APP */</script>
+</body>
+</html>

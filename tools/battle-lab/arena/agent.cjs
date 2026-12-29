@@ -1,0 +1,68 @@
+'use strict';
+const fs = require('node:fs');
+const path = require('node:path');
+const {rules,advertised} = require('./menu.cjs');
+const {rosterData} = require('./roster.cjs');
+const {encode,VIEW,PARTY} = require('./encode.cjs');
+const {library} = require('./library.cjs');
+const {validate} = require('../../legality-reference/validate.cjs');
+const {randomSource} = require('../agents.cjs');
+
+const binary = path.resolve(__dirname,'../../../build/battle-ai/agent.wasm');
+let moduleCache;
+function runtime() {
+  if (!moduleCache) moduleCache = new WebAssembly.Module(fs.readFileSync(binary));
+  const api = new WebAssembly.Instance(moduleCache,{}).exports;
+  if (api.ai_bytes() !== 2*VIEW || api.ai_party_bytes() !== 2*PARTY) throw Error('AI ABI mismatch. Rebuild agent.wasm');
+  return api;
+}
+function put(api,ptr,array) {
+  new Int16Array(api.memory.buffer,ptr,array.length).set(array);
+}
+
+function chooseTeam(format,seed,candidates) {
+  const {gen,width} = rules(format), api = runtime();
+  const teams = candidates || library(format);
+  if (!Number.isInteger(seed) || seed<0 || seed>0xffffffff) throw Error('Invalid team seed');
+  if (!Array.isArray(teams) || !teams.length || teams.length>16) throw Error('Expected 1–16 legal builds');
+  teams.forEach((team,i) => {
+    if (candidates && !validate(team,format).valid) throw Error('Illegal candidate '+i+' for '+format);
+    put(api,api.ai_pool()+i*api.ai_party_bytes(),rosterData(format,team));
+  });
+  const index = api.ai_team(teams.length,gen,width,seed);
+  if (index < 0) throw Error('No eligible team');
+  return {team:structuredClone(teams[index]),index};
+}
+
+// The Wasm instance has no imports. It cannot reach the referee or consult
+// the real RNG even indirectly. Its only input is this side's packed record.
+function decide(api,view,seed,level=2,inspect) {
+  if (!view.actions.length) return null;
+  const packed = encode(view,level);
+  put(api,api.ai_view(),packed);
+  let plans, pick = 0, nodes = 0;
+  if (view.request.teamPreview) {
+    const ptr = api.ai_preview();
+    if (!ptr) throw Error('Invalid preview');
+    const slots = Array.from(new Uint8Array(api.memory.buffer,ptr,view.actions[0].bring),x => x+1);
+    plans = [{id:'team '+slots.join(''),weight:1,score:0}];
+  } else {
+    if (!api.ai_decide(seed)) throw Error('No joint action: '+JSON.stringify(view.actions));
+    nodes = api.ai_nodes();
+    pick = api.ai_pick();
+    plans = Array.from({length:api.ai_size()},(_,i) => ({
+      id:view.actions.map((a,j) => a.options[api.ai_index(i,j)].id).join(', '),
+      weight:api.ai_weight(i),score:api.ai_score(i),indices:view.actions.map((_,j) => api.ai_index(i,j)),
+    }));
+  }
+  if (plans.some(p => !advertised(view,p.id))) throw Error('Policy returned an unadvertised action');
+  if (inspect) inspect({packed,plans,pick,seed,nodes});
+  return {id:plans[pick].id,plans,pick,seed,nodes};
+}
+
+function createPolicy(seed,level=2,inspect) {
+  const api = runtime(), random = randomSource(seed);
+  if (![0,1,2].includes(level)) throw Error('Expected difficulty 0, 1 or 2');
+  return view => view.actions.length ? decide(api,view,Math.floor(random()*0x100000000),level,inspect) : null;
+}
+module.exports = {chooseTeam,createPolicy,decide,runtime,binary};

@@ -1,0 +1,1091 @@
+{
+  "scope": "Authored and recombined legal builds. Synthetic opponents only. No human rating or guarantee.",
+  "sources": {
+    "reference": "0.11.11",
+    "node": "v18.12.0",
+    "wasm": "c803a20acc86039b44c2b387853aec9702535fed96f6a7ff6feeba30367b2f6a",
+    "sha256": {
+      "agent.cjs": "b2ec7cfb8daac68276b6384fec936b8ab637175bc8e817de7d5cdee54baddd09",
+      "library.cjs": "f5dd7d3687a4f57fd59a2be0d907951ff9d7e8a55da4453619e7ccf23967619e",
+      "draft.cjs": "9f2856abc2505ce567916e808af50d578db8b18168bc3e0ae94673ee8aeca558",
+      "roster.cjs": "0920cb51f485101ecf0f2f8beacaca671ce33d25b5975d3912862129da5e2226",
+      "encode.cjs": "75d0c9c7650a7e5aeec23617250528a8d8abb720805f18f9491ac9605d6ce911",
+      "scout.cjs": "1aae09f6404bb822eeac40f5339f84afca6bcd088e18f53157bb12f3e4abdad1",
+      "menu.cjs": "c3aef16e5d41188a32038b538e85ba96062e53eb37c2599d52ee246ff4a1f968",
+      "run.cjs": "39d6f7694059267c2b6638cfcdd06149b47b6f03bf0e3a803c0fed7a1af1e46d",
+      "schedule.cjs": "cb69fa22389e0256c4614024860756d5deed942675de314d6bb24e5e2e9ad9a0",
+      "bridge.c": "49d561956729d450379ece312174969ca0d2fab50e72bb3f42f563fd7e9c6cc0",
+      "build.py": "9c072be5c30a3398dfa3dd696f9f2ca6178fb9eeabd6d9ba46c388a4e98719f8",
+      "../../../core/src/ai_damage.c": "67942db1b0a584d20e1a378697488a1361c8e6415dd4e1bc400dc6e9ce87f5d5",
+      "../../../core/src/ai_team.c": "fb8f5aab7c2667e78b4e0d13f582631d5140c99a45fb2a6c1a3aae3c8201372d",
+      "../../../core/src/battle_ai.c": "44734982fb135ccd76ba026d9ff0959b90be6870165a1c9fd73497ccfa2d4850",
+      "../../../core/src/ai_internal.h": "fdd4e3b8bd1685c6fb316caf159ca6f5038904f4492d9956dc13e9a327890489",
+      "../../../core/src/ai_ids.h": "8d679b59ddea9da5ecbef5fb420f7d1b137ead855396775afe97867dbef8ec7f",
+      "../../../core/include/omni/battle_ai.h": "621a26f0250b3ce15c5916d63f6e851210d41f5866b4ba8981ee50c8e738f56d",
+      "../../../adapters/headless/byte_ops.c": "37ccfb90ce38e6d0a83308239f0638e998c6ac5d27e13970d171fe11347ba12d",
+      "../environment.cjs": "110293326fd2a7e969ecd57423f415089d1c530f9c148582192b963c931de6a8",
+      "../agents.cjs": "ab509a18c1ad81df1c5fbc274077e8916ccf7a2a5fc6d601817d6657318123d7",
+      "../evaluate.cjs": "eb4813ffa39ee63c347c60ff0aef546052f2946f4249409eeaa860aa65e48b08",
+      "../episode.cjs": "38f3f9d16b2500cfaa4f79bc1d80d66196b96c162bf0a4a11326c6021cf6f006",
+      "../reference.cjs": "2300a7dbee1bb4b0cad373a6146afced697c3d267d51d82e9331e3a4bd45cbcc",
+      "../../legality-reference/validate.cjs": "1ccd4b8e0c7f8b65b6f97d7d01c8b2a878f13857b6437f9085124210be5b4884",
+      "../../legality-reference/pnpm-lock.yaml": "9d15e8c00de0f09306fe2124dc94f92a2a9439700662c7c32e67bb707db6f83e"
+    }
+  },
+  "wasmBytes": 49062,
+  "armObjects": {
+    "ai_team.arm.o": {
+      "text": 2288,
+      "data": 0,
+      "bss": 0
+    },
+    "ai_damage.arm.o": {
+      "text": 7574,
+      "data": 0,
+      "bss": 0
+    },
+    "battle_ai.arm.o": {
+      "text": 18842,
+      "data": 0,
+      "bss": 0
+    }
+  },
+  "emulator": {
+    "openingStackBytes": 13960,
+    "emulator": "@wasm-gaming/mgba-wasm@0.1.1",
+    "count": 111,
+    "romSha256": "5f1e69235b291e259de17995fa9f24f5cfb088192caad182bab43073924fdc66",
+    "stackBytes": 8192,
+    "summary": {
+      "roster": {
+        "n": 3,
+        "median": 16.543269157409668,
+        "p95": 18.128812313079834,
+        "max": 18.128812313079834
+      },
+      "singles": {
+        "n": 36,
+        "median": 127.51650810241699,
+        "p95": 201.09409093856812,
+        "max": 205.60753345489502
+      },
+      "replacement": {
+        "n": 19,
+        "median": 27.356445789337158,
+        "p95": 35.90559959411621,
+        "max": 35.90559959411621
+      },
+      "preview": {
+        "n": 13,
+        "median": 119.75228786468506,
+        "p95": 148.14549684524536,
+        "max": 148.14549684524536
+      },
+      "doubles": {
+        "n": 36,
+        "median": 261.3264322280884,
+        "p95": 429.4937252998352,
+        "max": 432.83671140670776
+      },
+      "triples": {
+        "n": 4,
+        "median": 432.8066110610962,
+        "p95": 454.99736070632935,
+        "max": 454.99736070632935
+      }
+    }
+  },
+  "benchmarks": {
+    "remix-basic": {
+      "manifest": {
+        "suite": "all",
+        "bank": "remix",
+        "blocks": 8,
+        "seed": 4057873497,
+        "baseline": "basic",
+        "maxTurns": 1000,
+        "replay": true
+      },
+      "summary": {
+        "games": 608,
+        "completed": 608,
+        "truncated": 0,
+        "wins": 441,
+        "losses": 167,
+        "draws": 0,
+        "completedWinRate": 0.725328947368421,
+        "completedScore": 0.725328947368421,
+        "allGameScoreBounds": [
+          0.725328947368421,
+          0.725328947368421
+        ],
+        "completeBlocks": 152,
+        "completeBlockScore": 0.725328947368421,
+        "completeBlockScoreCI95": [
+          0.6842105263157895,
+          0.7680921052631579
+        ],
+        "intervalUnavailableReason": null,
+        "intervalMethod": "2000-resample percentile bootstrap over complete four-leg blocks; conditional on completion; approximate on this synthetic fixture schedule only"
+      },
+      "byFormat": {
+        "gen1ou": {
+          "compositions": 8,
+          "games": 32,
+          "wins": 26,
+          "losses": 6,
+          "draws": 0,
+          "truncated": 0,
+          "completedScore": 0.8125,
+          "completeBlockScoreCI95": [
+            0.65625,
+            0.9375
+          ]
+        },
+        "gen2ou": {
+          "compositions": 8,
+          "games": 32,
+          "wins": 30,
+          "losses": 2,
+          "draws": 0,
+          "truncated": 0,
+          "completedScore": 0.9375,
+          "completeBlockScoreCI95": [
+            0.875,
+            1
+          ]
+        },
+        "gen3ou": {
+          "compositions": 8,
+          "games": 32,
+          "wins": 22,
+          "losses": 10,
+          "draws": 0,
+          "truncated": 0,
+          "completedScore": 0.6875,
+          "completeBlockScoreCI95": [
+            0.5625,
+            0.84375
+          ]
+        },
+        "gen4ou": {
+          "compositions": 8,
+          "games": 32,
+          "wins": 20,
+          "losses": 12,
+          "draws": 0,
+          "truncated": 0,
+          "completedScore": 0.625,
+          "completeBlockScoreCI95": [
+            0.46875,
+            0.8125
+          ]
+        },
+        "gen5ou": {
+          "compositions": 8,
+          "games": 32,
+          "wins": 22,
+          "losses": 10,
+          "draws": 0,
+          "truncated": 0,
+          "completedScore": 0.6875,
+          "completeBlockScoreCI95": [
+            0.5,
+            0.875
+          ]
+        },
+        "gen6ou": {
+          "compositions": 8,
+          "games": 32,
+          "wins": 26,
+          "losses": 6,
+          "draws": 0,
+          "truncated": 0,
+          "completedScore": 0.8125,
+          "completeBlockScoreCI95": [
+            0.65625,
+            0.9375
+          ]
+        },
+        "gen7ou": {
+          "compositions": 8,
+          "games": 32,
+          "wins": 24,
+          "losses": 8,
+          "draws": 0,
+          "truncated": 0,
+          "completedScore": 0.75,
+          "completeBlockScoreCI95": [
+            0.59375,
+            0.90625
+          ]
+        },
+        "gen8ou": {
+          "compositions": 8,
+          "games": 32,
+          "wins": 26,
+          "losses": 6,
+          "draws": 0,
+          "truncated": 0,
+          "completedScore": 0.8125,
+          "completeBlockScoreCI95": [
+            0.625,
+            0.9375
+          ]
+        },
+        "gen9ou": {
+          "compositions": 8,
+          "games": 32,
+          "wins": 18,
+          "losses": 14,
+          "draws": 0,
+          "truncated": 0,
+          "completedScore": 0.5625,
+          "completeBlockScoreCI95": [
+            0.3125,
+            0.8125
+          ]
+        },
+        "gen3doublesou": {
+          "compositions": 8,
+          "games": 32,
+          "wins": 22,
+          "losses": 10,
+          "draws": 0,
+          "truncated": 0,
+          "completedScore": 0.6875,
+          "completeBlockScoreCI95": [
+            0.5625,
+            0.84375
+          ]
+        },
+        "gen4doublesou": {
+          "compositions": 8,
+          "games": 32,
+          "wins": 23,
+          "losses": 9,
+          "draws": 0,
+          "truncated": 0,
+          "completedScore": 0.71875,
+          "completeBlockScoreCI95": [
+            0.5625,
+            0.875
+          ]
+        },
+        "gen5doublesou": {
+          "compositions": 8,
+          "games": 32,
+          "wins": 28,
+          "losses": 4,
+          "draws": 0,
+          "truncated": 0,
+          "completedScore": 0.875,
+          "completeBlockScoreCI95": [
+            0.6875,
+            1
+          ]
+        },
+        "gen6doublesou": {
+          "compositions": 8,
+          "games": 32,
+          "wins": 22,
+          "losses": 10,
+          "draws": 0,
+          "truncated": 0,
+          "completedScore": 0.6875,
+          "completeBlockScoreCI95": [
+            0.4375,
+            0.9375
+          ]
+        },
+        "gen7doublesou": {
+          "compositions": 8,
+          "games": 32,
+          "wins": 21,
+          "losses": 11,
+          "draws": 0,
+          "truncated": 0,
+          "completedScore": 0.65625,
+          "completeBlockScoreCI95": [
+            0.5,
+            0.8125
+          ]
+        },
+        "gen8doublesou": {
+          "compositions": 8,
+          "games": 32,
+          "wins": 29,
+          "losses": 3,
+          "draws": 0,
+          "truncated": 0,
+          "completedScore": 0.90625,
+          "completeBlockScoreCI95": [
+            0.78125,
+            1
+          ]
+        },
+        "gen9doublesou": {
+          "compositions": 8,
+          "games": 32,
+          "wins": 24,
+          "losses": 8,
+          "draws": 0,
+          "truncated": 0,
+          "completedScore": 0.75,
+          "completeBlockScoreCI95": [
+            0.625,
+            0.875
+          ]
+        },
+        "gen6battlespottriples": {
+          "compositions": 8,
+          "games": 32,
+          "wins": 22,
+          "losses": 10,
+          "draws": 0,
+          "truncated": 0,
+          "completedScore": 0.6875,
+          "completeBlockScoreCI95": [
+            0.5625,
+            0.84375
+          ]
+        },
+        "gen8vgc2022": {
+          "compositions": 8,
+          "games": 32,
+          "wins": 18,
+          "losses": 14,
+          "draws": 0,
+          "truncated": 0,
+          "completedScore": 0.5625,
+          "completeBlockScoreCI95": [
+            0.5,
+            0.6875
+          ]
+        },
+        "gen9vgc2025regi": {
+          "compositions": 8,
+          "games": 32,
+          "wins": 18,
+          "losses": 14,
+          "draws": 0,
+          "truncated": 0,
+          "completedScore": 0.5625,
+          "completeBlockScoreCI95": [
+            0.375,
+            0.75
+          ]
+        }
+      },
+      "decisions": 25921,
+      "maxNodes": 224,
+      "rejected": 0,
+      "retryReasons": {},
+      "longest": 319,
+      "over300": 1,
+      "replayHashes": {
+        "gen1ou": "bb61b604f1c552456ce85557449eee65aa78b70993985fd667858834122a2d8b",
+        "gen2ou": "7dd50288f49c78bc5e806526d35c30d1dc1613812d1da58257ff12ed90913771",
+        "gen3ou": "a53a7aba005722e7c2a54eaf6f6e306072610c37f7b0c01d6275cc4c5e15dc9a",
+        "gen4ou": "bd3199f1fd33418fd567dd723391defa8453dd28eded6967b809a6f17811f2af",
+        "gen5ou": "272b534cffc1eb22f7f0ba13d42afc74fa42beb8c68d3e40ad4ae59f70be7a11",
+        "gen6ou": "152818ff8b10188fb2bea5fb42488555ff05127b2d0f349cb1c52cde1c21ce51",
+        "gen7ou": "b44eee40908c045eea19459bf2b2f3789e7741284a3c7f58b583afad3b85755b",
+        "gen8ou": "0f0d204e9ecc0e8f4a1bdf6983a2a965c5e178bc391654a057d47a20932dd064",
+        "gen9ou": "932de2030c7a8520abd8d3cc20475252389820aa2ccc719ecf34996fa521035e",
+        "gen3doublesou": "e70b2bba215ee926413c50931d2c4c9e012a282b182eab1813914cb592e4dd64",
+        "gen4doublesou": "dca9df01f26045d71991e4ebb1cd956d41793bfef0e8ef99d18a3d9c475c059d",
+        "gen5doublesou": "ecc6a89f4efa556c77da64fc1531f95c2a6562c79354867581fa515c292e9ee6",
+        "gen6doublesou": "c2afaf48cddf822d091e485fd1aff1247ffe2e82009456fc0590a7b13aa2d45a",
+        "gen7doublesou": "67f8f4491f0cdf21fbaa9516e776d37706465a4933fef27880174f4b05a2c87d",
+        "gen8doublesou": "bea417dd160effb3c5cb24ce47ba99408338ecf848f069f6d1e9b8b27def2937",
+        "gen9doublesou": "f5295838068b0e140a59969fa952d80e80d12bd90ddf55704db6063150fd3935",
+        "gen6battlespottriples": "c797af475f4cf47a2a6ee178cee5f0891ee2eee2a39cab2d49f216c8ead0d483",
+        "gen8vgc2022": "cb789f202a4992a3dfcfc82298fd716b0ecac156d0d131350bfc1d91c9de7b7c",
+        "gen9vgc2025regi": "dd8bbaa7ecc3c199f0bd87cd82524d0c74af57cb78269c5aaf1557ae879a3085"
+      },
+      "reportSha256": "27cebbb7ba69a9d52bd20089893f7c78d6c363178840880d0592316af860b39c",
+      "reverseOrderVerified": 608
+    },
+    "remix-hard": {
+      "manifest": {
+        "suite": "all",
+        "bank": "remix",
+        "blocks": 8,
+        "seed": 4057873497,
+        "baseline": "hard",
+        "maxTurns": 1000,
+        "replay": true
+      },
+      "summary": {
+        "games": 608,
+        "completed": 608,
+        "truncated": 0,
+        "wins": 371,
+        "losses": 237,
+        "draws": 0,
+        "completedWinRate": 0.6101973684210527,
+        "completedScore": 0.6101973684210527,
+        "allGameScoreBounds": [
+          0.6101973684210527,
+          0.6101973684210527
+        ],
+        "completeBlocks": 152,
+        "completeBlockScore": 0.6101973684210527,
+        "completeBlockScoreCI95": [
+          0.5674342105263158,
+          0.6529605263157895
+        ],
+        "intervalUnavailableReason": null,
+        "intervalMethod": "2000-resample percentile bootstrap over complete four-leg blocks; conditional on completion; approximate on this synthetic fixture schedule only"
+      },
+      "byFormat": {
+        "gen1ou": {
+          "compositions": 8,
+          "games": 32,
+          "wins": 19,
+          "losses": 13,
+          "draws": 0,
+          "truncated": 0,
+          "completedScore": 0.59375,
+          "completeBlockScoreCI95": [
+            0.40625,
+            0.8125
+          ]
+        },
+        "gen2ou": {
+          "compositions": 8,
+          "games": 32,
+          "wins": 17,
+          "losses": 15,
+          "draws": 0,
+          "truncated": 0,
+          "completedScore": 0.53125,
+          "completeBlockScoreCI95": [
+            0.3125,
+            0.75
+          ]
+        },
+        "gen3ou": {
+          "compositions": 8,
+          "games": 32,
+          "wins": 16,
+          "losses": 16,
+          "draws": 0,
+          "truncated": 0,
+          "completedScore": 0.5,
+          "completeBlockScoreCI95": [
+            0.3125,
+            0.6875
+          ]
+        },
+        "gen4ou": {
+          "compositions": 8,
+          "games": 32,
+          "wins": 22,
+          "losses": 10,
+          "draws": 0,
+          "truncated": 0,
+          "completedScore": 0.6875,
+          "completeBlockScoreCI95": [
+            0.5625,
+            0.84375
+          ]
+        },
+        "gen5ou": {
+          "compositions": 8,
+          "games": 32,
+          "wins": 19,
+          "losses": 13,
+          "draws": 0,
+          "truncated": 0,
+          "completedScore": 0.59375,
+          "completeBlockScoreCI95": [
+            0.5,
+            0.75
+          ]
+        },
+        "gen6ou": {
+          "compositions": 8,
+          "games": 32,
+          "wins": 20,
+          "losses": 12,
+          "draws": 0,
+          "truncated": 0,
+          "completedScore": 0.625,
+          "completeBlockScoreCI95": [
+            0.46875,
+            0.8125
+          ]
+        },
+        "gen7ou": {
+          "compositions": 8,
+          "games": 32,
+          "wins": 16,
+          "losses": 16,
+          "draws": 0,
+          "truncated": 0,
+          "completedScore": 0.5,
+          "completeBlockScoreCI95": [
+            0.375,
+            0.65625
+          ]
+        },
+        "gen8ou": {
+          "compositions": 8,
+          "games": 32,
+          "wins": 17,
+          "losses": 15,
+          "draws": 0,
+          "truncated": 0,
+          "completedScore": 0.53125,
+          "completeBlockScoreCI95": [
+            0.34375,
+            0.71875
+          ]
+        },
+        "gen9ou": {
+          "compositions": 8,
+          "games": 32,
+          "wins": 26,
+          "losses": 6,
+          "draws": 0,
+          "truncated": 0,
+          "completedScore": 0.8125,
+          "completeBlockScoreCI95": [
+            0.59375,
+            1
+          ]
+        },
+        "gen3doublesou": {
+          "compositions": 8,
+          "games": 32,
+          "wins": 16,
+          "losses": 16,
+          "draws": 0,
+          "truncated": 0,
+          "completedScore": 0.5,
+          "completeBlockScoreCI95": [
+            0.3125,
+            0.65625
+          ]
+        },
+        "gen4doublesou": {
+          "compositions": 8,
+          "games": 32,
+          "wins": 22,
+          "losses": 10,
+          "draws": 0,
+          "truncated": 0,
+          "completedScore": 0.6875,
+          "completeBlockScoreCI95": [
+            0.5,
+            0.875
+          ]
+        },
+        "gen5doublesou": {
+          "compositions": 8,
+          "games": 32,
+          "wins": 21,
+          "losses": 11,
+          "draws": 0,
+          "truncated": 0,
+          "completedScore": 0.65625,
+          "completeBlockScoreCI95": [
+            0.40625,
+            0.84375
+          ]
+        },
+        "gen6doublesou": {
+          "compositions": 8,
+          "games": 32,
+          "wins": 19,
+          "losses": 13,
+          "draws": 0,
+          "truncated": 0,
+          "completedScore": 0.59375,
+          "completeBlockScoreCI95": [
+            0.5,
+            0.71875
+          ]
+        },
+        "gen7doublesou": {
+          "compositions": 8,
+          "games": 32,
+          "wins": 23,
+          "losses": 9,
+          "draws": 0,
+          "truncated": 0,
+          "completedScore": 0.71875,
+          "completeBlockScoreCI95": [
+            0.59375,
+            0.84375
+          ]
+        },
+        "gen8doublesou": {
+          "compositions": 8,
+          "games": 32,
+          "wins": 21,
+          "losses": 11,
+          "draws": 0,
+          "truncated": 0,
+          "completedScore": 0.65625,
+          "completeBlockScoreCI95": [
+            0.53125,
+            0.8125
+          ]
+        },
+        "gen9doublesou": {
+          "compositions": 8,
+          "games": 32,
+          "wins": 19,
+          "losses": 13,
+          "draws": 0,
+          "truncated": 0,
+          "completedScore": 0.59375,
+          "completeBlockScoreCI95": [
+            0.375,
+            0.78125
+          ]
+        },
+        "gen6battlespottriples": {
+          "compositions": 8,
+          "games": 32,
+          "wins": 16,
+          "losses": 16,
+          "draws": 0,
+          "truncated": 0,
+          "completedScore": 0.5,
+          "completeBlockScoreCI95": [
+            0.25,
+            0.75
+          ]
+        },
+        "gen8vgc2022": {
+          "compositions": 8,
+          "games": 32,
+          "wins": 20,
+          "losses": 12,
+          "draws": 0,
+          "truncated": 0,
+          "completedScore": 0.625,
+          "completeBlockScoreCI95": [
+            0.5,
+            0.8125
+          ]
+        },
+        "gen9vgc2025regi": {
+          "compositions": 8,
+          "games": 32,
+          "wins": 22,
+          "losses": 10,
+          "draws": 0,
+          "truncated": 0,
+          "completedScore": 0.6875,
+          "completeBlockScoreCI95": [
+            0.5625,
+            0.875
+          ]
+        }
+      },
+      "decisions": 31088,
+      "maxNodes": 224,
+      "rejected": 0,
+      "retryReasons": {},
+      "longest": 177,
+      "over300": 0,
+      "replayHashes": {
+        "gen1ou": "61bb7d9d408475322d68af05ff1860be9734e2fa57bb2775876cb6517c5bc62b",
+        "gen2ou": "59f94c156989e3f804e22b3c406100c448fbd96696a9b25ec7e857219adecb4e",
+        "gen3ou": "f4fcc18384b8c87ba991dc6ae578a5dcd5e230f6058f08058b7d3b30d5ad4b79",
+        "gen4ou": "227bebff1b025b12fc8785c639612da99233321debebbacbab9a0195cc3741a1",
+        "gen5ou": "885ce771ddeecdbd9fd501333b2ebceb5f687c2e7d54854ca2f5993def5d6cb0",
+        "gen6ou": "3e3fa4e6dc41ca03512b7e50bc122aebdadb8a5eb433727cbb6f417706bc8bb8",
+        "gen7ou": "70a750a02f87c465ce843a8f687f9e8a9f074c1e16b67feee39c424210f37c6d",
+        "gen8ou": "98562ed220a234e04391c0787df674098906f87c8509387d14fde3eb4958a498",
+        "gen9ou": "39d6c071a389bb3b8f6b3d7392ff4cd4f647a444f93b8b63e2104567be6126d9",
+        "gen3doublesou": "d04b9e32ceb0f0730af5821d3a92d78c97a19b08f6f0ca863ff280b2b1d11844",
+        "gen4doublesou": "b66e403181342e04b3e81b2348d654a02740c660aeccc439aa5605abc88e0ad3",
+        "gen5doublesou": "a39add200a9b268919205f0be88e623c29682b0a480972dc0b01fac7ef143812",
+        "gen6doublesou": "eb9348282ed40e639ef44a5f1ec3d01d80287e7c9d1bdd9c3b6c9778e7bd659f",
+        "gen7doublesou": "3cea9524e0ad1e2862659ebc1e886829f3a3bc46323e4b30b9e539ad4f66faee",
+        "gen8doublesou": "8bb9108c947b441b002b90d938106e4d180473dfce10a58cae4e3cd957fdda56",
+        "gen9doublesou": "499b7382b650cbf44be8a922f6fd188bf3f93af87f3696fbfa26ebe5075e027a",
+        "gen6battlespottriples": "acffa964089bb5d130dd9c5ab9aead95e88d277f8b82d7d5085379a48bf6953f",
+        "gen8vgc2022": "034f459ae2a6534c7f51a06777658f73bf2974323211241e73182771cd553d3d",
+        "gen9vgc2025regi": "78394e8dc4d8c025110f19faa49c09cb9bd457093a6d92585aad7636851603e0"
+      },
+      "reportSha256": "296c8524ce930ded83a581db96b56afcd5a37493a8692e432b160074041a6a72",
+      "reverseOrderVerified": 608
+    },
+    "library-hard": {
+      "manifest": {
+        "suite": "all",
+        "bank": "library",
+        "blocks": 4,
+        "seed": 4057873497,
+        "baseline": "hard",
+        "maxTurns": 1000,
+        "replay": true
+      },
+      "summary": {
+        "games": 304,
+        "completed": 304,
+        "truncated": 0,
+        "wins": 177,
+        "losses": 124,
+        "draws": 3,
+        "completedWinRate": 0.5822368421052632,
+        "completedScore": 0.587171052631579,
+        "allGameScoreBounds": [
+          0.587171052631579,
+          0.587171052631579
+        ],
+        "completeBlocks": 76,
+        "completeBlockScore": 0.587171052631579,
+        "completeBlockScoreCI95": [
+          0.5148026315789473,
+          0.6546052631578947
+        ],
+        "intervalUnavailableReason": null,
+        "intervalMethod": "2000-resample percentile bootstrap over complete four-leg blocks; conditional on completion; approximate on this synthetic fixture schedule only"
+      },
+      "byFormat": {
+        "gen1ou": {
+          "compositions": 8,
+          "games": 16,
+          "wins": 3,
+          "losses": 12,
+          "draws": 1,
+          "truncated": 0,
+          "completedScore": 0.21875,
+          "completeBlockScoreCI95": [
+            0,
+            0.5625
+          ]
+        },
+        "gen2ou": {
+          "compositions": 8,
+          "games": 16,
+          "wins": 12,
+          "losses": 4,
+          "draws": 0,
+          "truncated": 0,
+          "completedScore": 0.75,
+          "completeBlockScoreCI95": [
+            0.25,
+            1
+          ]
+        },
+        "gen3ou": {
+          "compositions": 7,
+          "games": 16,
+          "wins": 11,
+          "losses": 5,
+          "draws": 0,
+          "truncated": 0,
+          "completedScore": 0.6875,
+          "completeBlockScoreCI95": [
+            0.5,
+            0.875
+          ]
+        },
+        "gen4ou": {
+          "compositions": 8,
+          "games": 16,
+          "wins": 10,
+          "losses": 4,
+          "draws": 2,
+          "truncated": 0,
+          "completedScore": 0.6875,
+          "completeBlockScoreCI95": [
+            0.5,
+            0.875
+          ]
+        },
+        "gen5ou": {
+          "compositions": 8,
+          "games": 16,
+          "wins": 4,
+          "losses": 12,
+          "draws": 0,
+          "truncated": 0,
+          "completedScore": 0.25,
+          "completeBlockScoreCI95": [
+            0,
+            0.5
+          ]
+        },
+        "gen6ou": {
+          "compositions": 8,
+          "games": 16,
+          "wins": 11,
+          "losses": 5,
+          "draws": 0,
+          "truncated": 0,
+          "completedScore": 0.6875,
+          "completeBlockScoreCI95": [
+            0.5,
+            0.875
+          ]
+        },
+        "gen7ou": {
+          "compositions": 8,
+          "games": 16,
+          "wins": 11,
+          "losses": 5,
+          "draws": 0,
+          "truncated": 0,
+          "completedScore": 0.6875,
+          "completeBlockScoreCI95": [
+            0.5,
+            0.875
+          ]
+        },
+        "gen8ou": {
+          "compositions": 8,
+          "games": 16,
+          "wins": 13,
+          "losses": 3,
+          "draws": 0,
+          "truncated": 0,
+          "completedScore": 0.8125,
+          "completeBlockScoreCI95": [
+            0.625,
+            1
+          ]
+        },
+        "gen9ou": {
+          "compositions": 8,
+          "games": 16,
+          "wins": 13,
+          "losses": 3,
+          "draws": 0,
+          "truncated": 0,
+          "completedScore": 0.8125,
+          "completeBlockScoreCI95": [
+            0.625,
+            1
+          ]
+        },
+        "gen3doublesou": {
+          "compositions": 8,
+          "games": 16,
+          "wins": 11,
+          "losses": 5,
+          "draws": 0,
+          "truncated": 0,
+          "completedScore": 0.6875,
+          "completeBlockScoreCI95": [
+            0.5,
+            0.875
+          ]
+        },
+        "gen4doublesou": {
+          "compositions": 8,
+          "games": 16,
+          "wins": 6,
+          "losses": 10,
+          "draws": 0,
+          "truncated": 0,
+          "completedScore": 0.375,
+          "completeBlockScoreCI95": [
+            0.125,
+            0.5
+          ]
+        },
+        "gen5doublesou": {
+          "compositions": 8,
+          "games": 16,
+          "wins": 8,
+          "losses": 8,
+          "draws": 0,
+          "truncated": 0,
+          "completedScore": 0.5,
+          "completeBlockScoreCI95": [
+            0.125,
+            0.875
+          ]
+        },
+        "gen6doublesou": {
+          "compositions": 8,
+          "games": 16,
+          "wins": 10,
+          "losses": 6,
+          "draws": 0,
+          "truncated": 0,
+          "completedScore": 0.625,
+          "completeBlockScoreCI95": [
+            0.5,
+            0.875
+          ]
+        },
+        "gen7doublesou": {
+          "compositions": 8,
+          "games": 16,
+          "wins": 12,
+          "losses": 4,
+          "draws": 0,
+          "truncated": 0,
+          "completedScore": 0.75,
+          "completeBlockScoreCI95": [
+            0.5,
+            1
+          ]
+        },
+        "gen8doublesou": {
+          "compositions": 8,
+          "games": 16,
+          "wins": 3,
+          "losses": 13,
+          "draws": 0,
+          "truncated": 0,
+          "completedScore": 0.1875,
+          "completeBlockScoreCI95": [
+            0,
+            0.375
+          ]
+        },
+        "gen9doublesou": {
+          "compositions": 8,
+          "games": 16,
+          "wins": 8,
+          "losses": 8,
+          "draws": 0,
+          "truncated": 0,
+          "completedScore": 0.5,
+          "completeBlockScoreCI95": null
+        },
+        "gen6battlespottriples": {
+          "compositions": 8,
+          "games": 16,
+          "wins": 11,
+          "losses": 5,
+          "draws": 0,
+          "truncated": 0,
+          "completedScore": 0.6875,
+          "completeBlockScoreCI95": [
+            0.5,
+            0.875
+          ]
+        },
+        "gen8vgc2022": {
+          "compositions": 8,
+          "games": 16,
+          "wins": 10,
+          "losses": 6,
+          "draws": 0,
+          "truncated": 0,
+          "completedScore": 0.625,
+          "completeBlockScoreCI95": [
+            0.25,
+            1
+          ]
+        },
+        "gen9vgc2025regi": {
+          "compositions": 8,
+          "games": 16,
+          "wins": 10,
+          "losses": 6,
+          "draws": 0,
+          "truncated": 0,
+          "completedScore": 0.625,
+          "completeBlockScoreCI95": [
+            0.5,
+            0.875
+          ]
+        }
+      },
+      "decisions": 15261,
+      "maxNodes": 224,
+      "rejected": 0,
+      "retryReasons": {},
+      "longest": 300,
+      "over300": 0,
+      "replayHashes": {
+        "gen1ou": "35ec56f9abc2fc68395cce7d92ab5bae4264b99b08585b7ff788f9d9f08e1159",
+        "gen2ou": "f98a4918c27df5d966f2dcc4381238dae4cb98fc4ffddc77e30802f48be2f7e6",
+        "gen3ou": "27656702c80d815f85fb55dd33be9535e7617fc00ef775ed458d72c098317287",
+        "gen4ou": "30c19999498fe47b1b2a6e8639ce8533d5d66b7651e6eafb0e41d5952c12953e",
+        "gen5ou": "4ae97b9926143ebbc46cfb9d64b7321cc6b9a08aa8960bd4e5a5b43178962138",
+        "gen6ou": "d734f84b4353aac21decbf245d3318bd2fe3b5ee0e5f9789e555c9e3ffee46e6",
+        "gen7ou": "d1fbf092dab9bbeda3539bddc6f7ce288d39b847cfd09e85a1e43014385e8028",
+        "gen8ou": "472f984212f727a1e0797821b3a94b205e481bb50eee7d56b1f5cd147fb6d3c7",
+        "gen9ou": "c5bd06d4666b9cfa410bc883e0ae2715bd67e4af0be13d14d6e6210761f457ac",
+        "gen3doublesou": "196d2135ad246619ec50c9247903b8c59e3bda2220080070449c66078b1ee1d8",
+        "gen4doublesou": "cecb3b7dd5135f93f1bf48ccd9273947970c332064458228602f3d4c1aeb7a3e",
+        "gen5doublesou": "5f20d9e8e2eac0605c6e3b28b74e4fac5eda6e16cb7acc12c45062c8c0920e5f",
+        "gen6doublesou": "358f2232b415040a53d3ad41a147a92065b121928efffe9d0f0ebab95a9de4ec",
+        "gen7doublesou": "745a20d3aefbe940a607df8a04ed9a1fe80e86857b49055b99ee43dc85521f2f",
+        "gen8doublesou": "da8ccbb36e924864e8894b4b5bb1302e5287512a496355fad8be077f2e130d87",
+        "gen9doublesou": "9ef2a2d8f8a604e781a4d86a5850a293d11bcd6121e34d56c810a1d4536aad0e",
+        "gen6battlespottriples": "25541b7f784105cc1d31d7c0fd79d53b3ab1801a2f4203f91bcc955012591116",
+        "gen8vgc2022": "a945ba77a95b8250217ebb250cf22dbce6074a482655bd571d9ac62729dbd103",
+        "gen9vgc2025regi": "d1104533fafa324e6a8a9f982111bca4906519f7532951e59899a61ed4da296e"
+      },
+      "reportSha256": "63cef590a0df51554c700c42633074d49b88d25cec0a38971311637583337808",
+      "reverseOrderVerified": 304
+    },
+    "remix-power": {
+      "manifest": {
+        "suite": "gen4ou",
+        "bank": "remix",
+        "blocks": 16,
+        "seed": 4057873497,
+        "baseline": "power",
+        "maxTurns": 1000,
+        "replay": true
+      },
+      "summary": {
+        "games": 64,
+        "completed": 64,
+        "truncated": 0,
+        "wins": 53,
+        "losses": 11,
+        "draws": 0,
+        "completedWinRate": 0.828125,
+        "completedScore": 0.828125,
+        "allGameScoreBounds": [
+          0.828125,
+          0.828125
+        ],
+        "completeBlocks": 16,
+        "completeBlockScore": 0.828125,
+        "completeBlockScoreCI95": [
+          0.703125,
+          0.9375
+        ],
+        "intervalUnavailableReason": null,
+        "intervalMethod": "2000-resample percentile bootstrap over complete four-leg blocks; conditional on completion; approximate on this synthetic fixture schedule only"
+      },
+      "byFormat": {
+        "gen4ou": {
+          "compositions": 8,
+          "games": 64,
+          "wins": 53,
+          "losses": 11,
+          "draws": 0,
+          "truncated": 0,
+          "completedScore": 0.828125,
+          "completeBlockScoreCI95": [
+            0.703125,
+            0.9375
+          ]
+        }
+      },
+      "decisions": 2481,
+      "maxNodes": 61,
+      "rejected": 6,
+      "retryReasons": {
+        "trapped": 6
+      },
+      "longest": 48,
+      "over300": 0,
+      "replayHashes": {
+        "gen4ou": "2c06501039b6c8ae046dee035a5c6c24aab114e93bcbac23e328777fc5108c5f"
+      },
+      "reportSha256": "c0a833f99bb174db3ad82af45c122f724016600e7a99566ac4433c9dd19d87d4",
+      "reverseOrderVerified": 64
+    }
+  }
+}

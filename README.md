@@ -54,6 +54,18 @@ node tools/serve_pokedex.cjs
 
 此前 v0.2 设计：少年小智从真新镇出发，保留经典旅途与组织事件，在后续周目跨多年成长为青年。政府、联盟与地区组织的政治冲突逐步深入。参见 [剧情方向](docs/19-narrative-direction.md)、[经典开场与人物成长](docs/20-cast-and-opening.md)、[年代与政治结构](docs/21-era-and-political-arc.md)、[经典起点及历史参照研究](research/narrative/2026-09-20-classic-era-review.md)。上一稿的青年研究站助手与救援车开场已撤下。少年小智与皮卡丘的开场已部分落地，后续跨年成长、政治主线与完整动画演出仍未实现，也没有声称已通关全部参考改版或看完全部动画。小智三个年龄阶段的 [美术规格](docs/23-ash-age-design.md) 已起草；本轮新增少年立绘初版；完整行走图与年龄阶段动画仍未完成，地图上仍用占位像素。
 
+## 离线挑战对战 AI
+
+可从第 1 至第 9 世代的 175 个赛制中选择，使用自动分配的阵容或导入自己的队伍。AI 自动选队、携带道具、安排首发和每回合指令。NPC 会在玩家输入前锁定行动。单打、双打和三打都可手动对战或全程托管。
+
+```sh
+pnpm --dir tools/legality-reference install --frozen-lockfile --ignore-scripts --no-optional
+python3 tools/battle-lab/arena/build.py
+node tools/battle-lab/arena/offline.cjs
+```
+
+打开 `build/battle-ai/challenge.html`，或执行 `node tools/battle-lab/arena/challenge.cjs --format gen9ou`。浏览器使用本地裁判。开场游戏的简化战斗已复用这套 C 策略，完整跨世代结算仍在离线挑战页和开发机。参见[构建依赖、实测强度和设备预算](docs/battle-agent.md)。
+
 ## 阅读入口
 
 持续维护的 [世界与人物设定集](docs/story/README.md) 已建立：包含九个现代地区及洗翠的来源地图图册、80 份人物／伙伴档案、23 个正文／已定背景／原型事件，另有 1 项已确认、场景未写的未来成长方向。可直接在本地打开 [世界地图](http://127.0.0.1:4180/)、[人物档案](http://127.0.0.1:4180/characters.html)、[世界线](http://127.0.0.1:4180/timeline.html)、[劲敌选角](http://127.0.0.1:4180/rivals.html)。世界赛消息后的多劲敌培养方向已采用，具体新选角与阵营关系见 [研究提案](docs/35-kanto-rivals-and-succession.md)。未运行时，按设定集文档构建并启动独立本地服务。地图按地区分幅，全球大陆布局尚未定稿；人物未创作的生平保持空白。

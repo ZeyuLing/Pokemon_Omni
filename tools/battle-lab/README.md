@@ -1,4 +1,8 @@
-# Battle Lab：宿主对战训练基础
+# Battle Lab
+
+[当前对战 AI 与设备验证](../../docs/battle-agent.md) 使用 `arena/` 下的工具和 `core/src/` 中的共享 C 策略。安装锁定的参考裁判依赖后，用 `python3 tools/battle-lab/arena/build.py` 编译。执行 `node tools/battle-lab/arena/challenge.cjs --format gen9ou` 即可挑战。用 `node tools/battle-lab/arena/offline.cjs` 生成独立浏览器页面。对战和评测都无需训练或访问历史数据。
+
+## 历史训练基础
 
 **2026-10-08 更新：以下简单模拟训练流程已退出当前训练路径。** 旧样本、派生权重和旧回放已移入 `build/retired-battle-data-20261008/`，不是当前可用训练集。当前使用 [人工审核网站与研究试训](../../docs/battle-data-review.md)：`review_server.py --port 8792`，只有用户逐条批准的数据才能训练。下面保留历史工程流程供回归和审计，不构成继续使用旧数据的推荐。
 

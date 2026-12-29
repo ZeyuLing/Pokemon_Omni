@@ -76,11 +76,12 @@ int omni_adventure_potion(OmniAdventure *s,uint8_t slot){unsigned max;if(!s||slo
 static uint32_t random32(uint32_t *rng){*rng=*rng*1664525u+1013904223u;return *rng;}
 static unsigned scaled(unsigned value,int stage){return stage>=0?value*(unsigned)(2+stage)/2:value*2/(unsigned)(2-stage);}
 const char *omni_practice_move_name(uint16_t id){switch(id){case 84:return "电击";case 33:return "撞击";case 10:return "抓";case 45:return "叫声";case 39:return "摇尾巴";case 165:return "挣扎";case 40:return "毒针";case 81:return "吐丝";case 729:return "电电加速";default:return "—";}}
-int omni_practice_begin(OmniAdventure *s,OmniPractice *b,const OmniDex *dex,OmniDexState *state){unsigned rival;if(!s||!b)return OMNI_ADVENTURE_ARGUMENT;if(s->location!=OMNI_LAB||!s->starter||!s->party[0].hp)return OMNI_ADVENTURE_LOCKED;rival=s->starter%3+1;if(record_species(dex,state,omni_starters[rival-1].species,OMNI_DEX_SEEN))return OMNI_ADVENTURE_ARGUMENT;memset(b,0,sizeof(*b));b->mons[0]=s->party[0];create_mon(&b->mons[1],rival);b->rng=s->rng;b->active=1;return OMNI_ADVENTURE_OK;}
+int omni_practice_begin(OmniAdventure *s,OmniPractice *b,const OmniDex *dex,OmniDexState *state){unsigned rival;if(!s||!b)return OMNI_ADVENTURE_ARGUMENT;if(s->location!=OMNI_LAB||!s->starter||!s->party[0].hp)return OMNI_ADVENTURE_LOCKED;rival=s->starter%3+1;if(record_species(dex,state,omni_starters[rival-1].species,OMNI_DEX_SEEN))return OMNI_ADVENTURE_ARGUMENT;memset(b,0,sizeof(*b));b->mons[0]=s->party[0];create_mon(&b->mons[1],rival);b->rng=s->rng;b->active=1;b->npc_slot=omni_practice_plan(b);return OMNI_ADVENTURE_OK;}
 static void action(OmniPractice *b,unsigned who,unsigned slot,OmniPracticeAction *log){
  OmniPartner *m=&b->mons[who],*target=&b->mons[who^1];unsigned move=165,damage,atk,def,critical;
  memset(log,0,sizeof(*log));log->actor=(uint8_t)who;if(slot<4&&m->pp[slot]){move=m->moves[slot];}log->move=(uint16_t)move;if(m->status&&((random32(&b->rng)>>16)%4)==0){log->miss=1;log->hp[0]=b->mons[0].hp;log->hp[1]=b->mons[1].hp;return;}
  if(slot<4&&m->pp[slot])--m->pp[slot];
+ if(!who){unsigned k;for(k=0;k<4;++k)if(!b->seen_moves[k]||b->seen_moves[k]==move){b->seen_moves[k]=(uint16_t)move;break;}}
  if(move==81){if(b->speed[who^1]>-6){--b->speed[who^1];log->status=4;}else log->status=2;}
  else if(move==45||move==39){int8_t *stage=move==45?&b->attack[who^1]:&b->defense[who^1];if(*stage>-6){--*stage;log->status=1;}else log->status=2;}
  else{
@@ -96,12 +97,12 @@ int omni_practice_turn(OmniPractice *b,uint8_t slot,OmniPracticeTurn *out){
  unsigned enemy,first,i,slots[2],speed0,speed1;
  if(!b||!out||!b->active||b->outcome)return OMNI_ADVENTURE_ARGUMENT;
  if(slot>3)return OMNI_ADVENTURE_ARGUMENT;if(!b->mons[0].pp[slot]&&(b->mons[0].pp[0]||b->mons[0].pp[1]||b->mons[0].pp[2]||b->mons[0].pp[3]))return OMNI_ADVENTURE_LOCKED;
- /* Only public stages/HP and the rival's own PP inform this small policy. */
- enemy=(b->turns<2&&b->mons[1].pp[1]&&b->attack[0]>-2&&((random32(&b->rng)>>16)%3==0))?1:0;if(!b->mons[1].pp[enemy])enemy^=1;
+ /* This commitment predates the player's input, including voluntary switches. */
+ enemy=b->npc_slot;
  slots[0]=slot;slots[1]=enemy;speed0=scaled(omni_partner_stat(&b->mons[0],5),b->speed[0]);speed1=scaled(omni_partner_stat(&b->mons[1],5),b->speed[1]);if(b->mons[0].status)speed0/=2;if(b->mons[1].status)speed1/=2;first=speed0==speed1?(random32(&b->rng)>>16)&1u:speed0>speed1?0:1;
  if(b->mons[0].moves[slot]==729&&b->mons[0].pp[slot])first=0;
  memset(out,0,sizeof(*out));for(i=0;i<2;++i){unsigned who=first^i;action(b,who,slots[who],&out->actions[out->count++]);if(!b->mons[0].hp||!b->mons[1].hp){b->outcome=b->mons[0].hp?1:b->mons[1].hp?2:3;break;}}
- ++b->turns;out->outcome=b->outcome;return OMNI_ADVENTURE_OK;
+ ++b->turns;out->outcome=b->outcome;if(!b->outcome)b->npc_slot=omni_practice_plan(b);return OMNI_ADVENTURE_OK;
 }
 int omni_practice_finish(OmniAdventure *s,OmniPractice *b){
  unsigned i,oldhp;if(!s||!b||!b->active||!b->outcome||!s->starter)return OMNI_ADVENTURE_LOCKED;
@@ -163,7 +164,7 @@ int omni_adventure_battle(OmniAdventure *s,OmniPractice *b,uint8_t kind,const Om
  for(i=0;i<s->party_count&&!s->party[i].hp;++i){}if(i==s->party_count)return OMNI_ADVENTURE_LOCKED;
  enemy=kind==OMNI_BATTLE_ROCKET?7:5+((random32(&s->rng)>>16)&1);level=kind==OMNI_BATTLE_ROCKET?6:2+(random32(&s->rng)>>16)%3;
  if(record_species(dex,state,omni_starters[enemy-1].species,OMNI_DEX_SEEN))return OMNI_ADVENTURE_ARGUMENT;
- memset(b,0,sizeof(*b));b->kind=kind;b->party_slot=(uint8_t)i;b->mons[0]=s->party[i];create_mon(&b->mons[1],enemy);b->mons[1].level=(uint8_t)level;b->mons[1].experience=level*level*level;b->mons[1].hp=omni_partner_stat(&b->mons[1],0);b->rng=s->rng;b->active=1;return 0;
+ memset(b,0,sizeof(*b));b->kind=kind;b->party_slot=(uint8_t)i;b->mons[0]=s->party[i];create_mon(&b->mons[1],enemy);b->mons[1].level=(uint8_t)level;b->mons[1].experience=level*level*level;b->mons[1].hp=omni_partner_stat(&b->mons[1],0);b->rng=s->rng;b->active=1;b->npc_slot=omni_practice_plan(b);return 0;
 }
 /* Early-route capture rule: transparent HP-dependent prototype, not a claim of
  * the complete cartridge capture formula. No capture of trainer-owned Pokemon. */
@@ -177,9 +178,9 @@ int omni_adventure_capture(OmniAdventure *s,OmniPractice *b,const OmniDex *dex,O
  s->party[s->party_count++]=b->mons[1];b->outcome=4;return 0;
 }
 int omni_adventure_escape(OmniAdventure *s,OmniPractice *b){(void)s;if(!b||!b->active||b->outcome||b->kind!=OMNI_BATTLE_WILD)return OMNI_ADVENTURE_LOCKED;b->outcome=5;return 0;}
-int omni_adventure_switch(OmniAdventure *s,OmniPractice *b,uint8_t slot){if(!s||!b||!b->active||slot>=s->party_count||!s->party[slot].hp||slot==b->party_slot)return OMNI_ADVENTURE_LOCKED;s->party[b->party_slot]=b->mons[0];b->party_slot=slot;b->mons[0]=s->party[slot];b->attack[0]=b->defense[0]=b->speed[0]=0;b->outcome=0;return 0;}
+int omni_adventure_switch(OmniAdventure *s,OmniPractice *b,uint8_t slot){if(!s||!b||!b->active||slot>=s->party_count||!s->party[slot].hp||slot==b->party_slot)return OMNI_ADVENTURE_LOCKED;s->party[b->party_slot]=b->mons[0];b->party_slot=slot;b->mons[0]=s->party[slot];b->attack[0]=b->defense[0]=b->speed[0]=0;memset(b->seen_moves,0,sizeof(b->seen_moves));if(b->outcome)b->npc_slot=omni_practice_plan(b);b->outcome=0;return 0;}
 int omni_adventure_step(OmniAdventure *s,uint8_t grass){if(!s||!s->starter||s->location!=OMNI_ROUTE1||!grass)return 0;return ((random32(&s->rng)>>16)%16)==0;}
-int omni_practice_wait(OmniPractice *b,OmniPracticeTurn *out){if(!b||!out||!b->active||b->outcome)return OMNI_ADVENTURE_LOCKED;memset(out,0,sizeof(*out));action(b,1,b->mons[1].pp[0]?0:1,&out->actions[0]);out->count=1;if(!b->mons[0].hp||!b->mons[1].hp)b->outcome=b->mons[0].hp?1:b->mons[1].hp?2:3;++b->turns;out->outcome=b->outcome;return 0;}
+int omni_practice_wait(OmniPractice *b,OmniPracticeTurn *out){if(!b||!out||!b->active||b->outcome)return OMNI_ADVENTURE_LOCKED;memset(out,0,sizeof(*out));action(b,1,b->npc_slot,&out->actions[0]);out->count=1;if(!b->mons[0].hp||!b->mons[1].hp)b->outcome=b->mons[0].hp?1:b->mons[1].hp?2:3;++b->turns;out->outcome=b->outcome;if(!b->outcome)b->npc_slot=omni_practice_plan(b);return 0;}
 
 void omni_adventure_elapsed(OmniAdventure *s,uint32_t seconds){if(!s)return;s->play_seconds=seconds>3599999-s->play_seconds?3599999:s->play_seconds+seconds;}
 
@@ -211,12 +212,12 @@ int omni_initialization_battle(OmniAdventure *s,OmniPractice *b,uint8_t kind,con
  b->mons[1].level=kind==OMNI_BATTLE_GARY?8:kind==OMNI_BATTLE_OLD_MAN?7:3;
  b->mons[1].experience=b->mons[1].level*b->mons[1].level*b->mons[1].level;b->mons[1].hp=omni_partner_stat(&b->mons[1],0);
  if(kind==OMNI_BATTLE_GARY){b->opponent_count=3;b->opponents[0]=b->mons[1];create_mon(&b->opponents[1],5);create_mon(&b->opponents[2],6);for(i=1;i<3;++i){b->opponents[i].level=(uint8_t)(8-i);b->opponents[i].experience=b->opponents[i].level*b->opponents[i].level*b->opponents[i].level;b->opponents[i].hp=omni_partner_stat(&b->opponents[i],0);}}
- b->rng=s->rng;b->active=1;return 0;
+ b->rng=s->rng;b->active=1;b->npc_slot=omni_practice_plan(b);return 0;
 }
 int omni_practice_next_opponent(OmniPractice *b,const OmniDex *dex,OmniDexState *state){
  unsigned next;if(!b||!b->active||b->outcome!=1)return OMNI_ADVENTURE_LOCKED;next=b->opponent_slot+1;if(next>=b->opponent_count)return OMNI_ADVENTURE_LOCKED;
  if(record_species(dex,state,b->opponents[next].species,OMNI_DEX_SEEN))return OMNI_ADVENTURE_ARGUMENT;
- b->opponent_slot=(uint8_t)next;b->mons[1]=b->opponents[next];b->attack[1]=b->defense[1]=b->speed[1]=0;b->outcome=0;return 0;
+ b->opponent_slot=(uint8_t)next;b->mons[1]=b->opponents[next];b->attack[1]=b->defense[1]=b->speed[1]=0;b->outcome=0;b->npc_slot=omni_practice_plan(b);return 0;
 }
 int omni_initialization_weedle(OmniAdventure *s,const OmniDex *dex,OmniDexState *state){
  OmniPartner mon;if(!s||!(s->events&OMNI_EVENT_WEEDLE_PENDING))return OMNI_ADVENTURE_ALREADY;

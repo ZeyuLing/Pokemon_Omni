@@ -58,6 +58,32 @@ int main(void){
   for(seed=0;seed<40;++seed){
    unsigned rounds=0;omni_adventure_heal(&g);g.rng=seed;assert(!omni_practice_begin(&g,&b,&dex,&state));b2=b;
    assert(flags[starter%3]&OMNI_DEX_SEEN);
+   /* The pending slot already exists before the player chooses. Perturb
+    * unobserved player data and the engine RNG, keeping the display fixed. */
+   {
+    OmniPractice hidden=b, turn0=b, turn1=b;
+    OmniPracticeTurn t0,t1;
+    unsigned e0,e1;
+    hidden.mons[0].moves[0]=729;hidden.mons[0].pp[0]=1;
+    hidden.mons[0].ability=1;hidden.mons[0].evs[1]=252;
+    hidden.mons[0].ivs[5]=0;hidden.mons[0].nature=3;hidden.rng^=1234567u;
+    assert(omni_practice_plan(&hidden)==b.npc_slot);
+    assert(!omni_practice_turn(&turn0,0,&t0));
+    assert(!omni_practice_turn(&turn1,1,&t1));
+    e0=t0.actions[0].actor?0:1;e1=t1.actions[0].actor?0:1;
+    assert(e0<t0.count&&e1<t1.count&&t0.actions[e0].move==t1.actions[e1].move);
+    assert(t0.actions[e0].move==b.mons[1].moves[b.npc_slot]);
+    assert(turn0.seen_moves[0]==b.mons[0].moves[0]&&turn1.seen_moves[0]==b.mons[0].moves[1]);
+    if(!seed){
+     OmniAdventure swap=g;
+     OmniPractice vs=b;
+     uint8_t pending=b.npc_slot;
+     swap.party_count=2;swap.party[1]=g.party[0];swap.party[1].species=25;
+     swap.party[1].hp=omni_partner_stat(&swap.party[1],0);
+     assert(!omni_adventure_switch(&swap,&vs,1)&&vs.npc_slot==pending);
+     assert(!omni_practice_wait(&vs,&t0)&&t0.actions[0].move==b.mons[1].moves[pending]);
+    }
+   }
    while(!b.outcome&&rounds++<100){
     uint8_t slot=(rounds<=8)?1:0;
     assert(!omni_practice_turn(&b,slot,&out));assert(!omni_practice_turn(&b2,slot,&out2));assert(!memcmp(&b,&b2,sizeof(b)));assert(!memcmp(&out,&out2,sizeof(out)));

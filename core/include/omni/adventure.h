@@ -67,7 +67,10 @@ typedef struct {
  OmniPartner mons[2];int8_t attack[2],defense[2],speed[2];uint32_t rng;
  uint8_t active,outcome,kind,party_slot;uint16_t turns;
  OmniPartner opponents[3];uint8_t opponent_count,opponent_slot;
+ /* Transient NPC commitment. Never part of the adventure save. */
+ uint8_t npc_slot;uint16_t seen_moves[4];
 } OmniPractice;
+uint8_t omni_practice_plan(const OmniPractice *);
 int omni_practice_next_opponent(OmniPractice *,const OmniDex *,OmniDexState *);
 int omni_initialization_battle(OmniAdventure *,OmniPractice *,uint8_t kind,const OmniDex *,OmniDexState *);
 typedef struct {uint8_t actor,miss,critical,status;uint16_t move,damage,hp[2];} OmniPracticeAction;

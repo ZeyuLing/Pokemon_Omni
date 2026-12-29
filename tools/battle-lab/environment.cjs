@@ -47,8 +47,9 @@ class BattleEnvironment {
   #errors = {p1: null, p2: null};
   #config;
   #steps = 0;
-  constructor({teams, seed, maxTurns = 200, maxSteps = 2000, format = FORMAT}) {
-    if (format !== FORMAT) throw new Error(`Only ${FORMAT} is supported; Omni rules are not implemented`);
+  constructor({teams, seed, maxTurns = 200, maxSteps = 2000, format = FORMAT, arena = false}) {
+    if (arena === true) require('./arena/menu.cjs').rules(format);
+    else if (format !== FORMAT || arena) throw new Error(`Only ${FORMAT} is supported; Omni rules are not implemented`);
     if (!Array.isArray(seed) || seed.length !== 4 || seed.some(n => !Number.isInteger(n) || n < 0 || n > 65535)) {
       throw new Error('Environment seed must contain four uint16 integers');
     }
@@ -66,7 +67,7 @@ class BattleEnvironment {
       return copy;
     });
     this.#config = {schema: SCHEMA, reference: `pokemon-showdown@${version}`, format, teams: normalized,
-      seed: [...seed], maxTurns, maxSteps};
+      seed: [...seed], maxTurns, maxSteps, ...(arena ? {arena:true} : {})};
     this.#battle = new Battle({formatid: format, seed: [...seed], send: this.#receive.bind(this)});
     SIDES.forEach((side, i) => this.#battle.setPlayer(side, {name: side, team: clone(normalized[i])}));
     this.#battle.sendUpdates();
@@ -103,10 +104,19 @@ class BattleEnvironment {
     if (!SIDES.includes(side)) throw new Error('Expected p1 or p2');
     const result = this.result();
     // Accepted actions stay locked while a peer retries an unavailable action.
-    const waiting = this.#battle.getSide(side).isChoiceDone();
-    const request = result.terminated || result.truncated || waiting ? null : this.#requests[side];
-    return freeze(clone({schema: SCHEMA, format: FORMAT, side, turn: this.#battle.turn,
-      request, actions: actionsFor(request), history: this.#history[side], error: this.#errors[side],
+    const owner = this.#battle.getSide(side);
+    const waiting = owner.isChoiceDone();
+    let request = result.terminated || result.truncated || waiting ? null : this.#requests[side];
+    if (this.#config.arena && request?.side) {
+      // A trainer can inspect PP on its own bench. Copy only those counters,
+      // never a referee object, a disabled flag, or any opposing slots.
+      request = clone(request);
+      request.side.pokemon.forEach((member,i) => {
+        member.movePP = owner.pokemon[i].baseMoveSlots.map(slot => slot.pp);
+      });
+    }
+    return freeze(clone({schema: SCHEMA, format: this.#config.format, side, turn: this.#battle.turn,
+      request, actions: this.#config.arena ? require('./arena/menu.cjs').menus(request,this.#config.format) : actionsFor(request), history: this.#history[side], error: this.#errors[side],
       terminated: result.terminated, truncated: result.truncated,
       reward: result.terminated ? result.winner === side ? 1 : result.winner ? -1 : 0 : 0}));
   }
@@ -121,7 +131,9 @@ class BattleEnvironment {
     const views = SIDES.map(side => this.observe(side));
     views.forEach(view => {
       if (view.actions.length) {
-        if (!view.actions.some(a => a.id === choices[view.side])) throw new Error(`Action not advertised for ${view.side}`);
+        const allowed = this.#config.arena ? require('./arena/menu.cjs').advertised(view,choices[view.side]) :
+          view.actions.some(a => a.id === choices[view.side]);
+        if (!allowed) throw new Error(`Action not advertised for ${view.side}`);
       } else if (choices[view.side] !== undefined && choices[view.side] !== null) {
         throw new Error(`${view.side} is not awaiting an action`);
       }
