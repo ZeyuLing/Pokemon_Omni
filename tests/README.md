@@ -1,6 +1,6 @@
 # 验证入口
 
-见[跨世代对战 AI 验证流程](../docs/battle-agent.md#复现)。`battle-ai.test.cjs` 检查信息隔离、合法行动和战术，`battle-ai-formats.cjs` 遍历赛制，`battle-ai-rosters.cjs` 比对设备阵容表，`battle-ai-offline.cjs` 测试离线页面中的对战线程，`battle-ai-rom.cjs` 在 mGBA 中比对 ARM 行动与性能。
+见[跨世代对战 AI 验证流程](../docs/battle-agent.md#复现)。`battle-ai.test.cjs` 检查信息隔离、合法行动和战术，`battle-ai-formats.cjs` 遍历赛制，`battle-ai-rosters.cjs` 比对设备阵容表，`battle-ai-offline.cjs --all` 遍历离线页面中的全部赛制，`battle-ai-browser.cjs` 检查断网交互，`battle-ai-rom.cjs` 在 mGBA 中比对 ARM 行动与性能。
 
 - `tools/test_core.ps1`：Windows 本机 60,392 检查（含等级全矩阵），同源 C 编译 ARM7TDMI/Thumb 对象；需要 Zig 0.13.0。
 - `node tools/legality-reference/test.cjs`：12 个真实 Showdown 参考检查，涵盖喷火龙非法神速、非法特性、EV/IV/等级、赛制禁限及无输入修改。

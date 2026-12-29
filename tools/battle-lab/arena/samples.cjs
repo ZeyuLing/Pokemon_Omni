@@ -2,9 +2,10 @@
 // Capture real player observations at different phases. The cartridge gets
 // the packed public view and a policy seed, never a battle snapshot.
 const fs = require('node:fs');
-const {play,formats} = require('./run.cjs');
+const {play} = require('./run.cjs');
+const {ids} = require('./formats.cjs');
 const {library} = require('./library.cjs');
-const {chooseTeam} = require('./agent.cjs');
+const {chooseOpponent,expertPool} = require('./agent.cjs');
 const {rosterData} = require('./roster.cjs');
 const {VIEW} = require('./encode.cjs');
 const {rules} = require('./menu.cjs');
@@ -19,18 +20,19 @@ function add(label,kind,input,seed,expected,nodes=0,signature=0) {
   record.writeUInt32LE(signature,16);
   Buffer.from(input.buffer,input.byteOffset,input.byteLength).copy(record,20);
   samples.push(record,Buffer.alloc((4-record.length%4)%4));
-  report.push({label,kind,expected,nodes,signature,bytes:record.length});
+  report.push({label,kind,expected,nodes,signature,bytes:record.length,
+    width:input[kind===3 ? 2 : 1],poolSize:kind===3 ? input[0] : undefined});
 }
 const pack = values => values.reduce((a,x,i) => a+x*2**(i*8),0);
-for (const [index,format] of formats.entries()) {
+for (const [index,format] of ids.entries()) {
   const pool = library(format), r = rules(format), live = [], forced = [], preview = [];
-  if (['gen1ou','gen4ou','gen9doublesou'].includes(format)) {
-    const teams = pool.slice(0,3);
+  {
+    const teams = expertPool(format);
     const records = teams.map(team => rosterData(format,team));
     const data = Int16Array.from([records.length,r.gen,r.width,0,...records.flatMap(m => [...m])]);
-    add(format+' roster',3,data,55,chooseTeam(format,55,teams).index);
+    add(format+' roster',3,data,55,chooseOpponent(format,55).index);
   }
-  play({format,teams:[pool[0],pool[Math.floor(pool.length/2)]],seed:[11,23,43,index+1]},
+  play({format,teams:[pool[0],pool[Math.floor(pool.length/2)]],seed:[11,23,43,index+1],maxTurns:1000},
     [{name:'expert',seed:77},{name:'expert',seed:131}],{replay:false,inspect(d) {
       if (d.packed.length !== VIEW) throw Error('bad record');
       if (!d.nodes) preview.push(d);

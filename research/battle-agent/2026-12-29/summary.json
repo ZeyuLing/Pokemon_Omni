@@ -5,15 +5,16 @@
     "node": "v18.12.0",
     "wasm": "c803a20acc86039b44c2b387853aec9702535fed96f6a7ff6feeba30367b2f6a",
     "sha256": {
-      "agent.cjs": "b2ec7cfb8daac68276b6384fec936b8ab637175bc8e817de7d5cdee54baddd09",
+      "agent.cjs": "2d76c28231455b2dc8584611b45fada64776ce24430c6ada0c9d7686784265ca",
       "library.cjs": "f5dd7d3687a4f57fd59a2be0d907951ff9d7e8a55da4453619e7ccf23967619e",
-      "draft.cjs": "9f2856abc2505ce567916e808af50d578db8b18168bc3e0ae94673ee8aeca558",
+      "draft.cjs": "f5a92fed5f56741ddce5becd405411e39d5d51ebcc2d5dad5ecbe2002c87ea26",
       "roster.cjs": "0920cb51f485101ecf0f2f8beacaca671ce33d25b5975d3912862129da5e2226",
-      "encode.cjs": "75d0c9c7650a7e5aeec23617250528a8d8abb720805f18f9491ac9605d6ce911",
-      "scout.cjs": "1aae09f6404bb822eeac40f5339f84afca6bcd088e18f53157bb12f3e4abdad1",
+      "encode.cjs": "d1b109ad3efcf06543612904eeb5fef9886a4f43a2446c4f97f8d2d837d28a16",
+      "scout.cjs": "68d12943c2cd7a11daa6fc984bd3a7c028cc0c423f613665a01ad9a3a9e7c12b",
       "menu.cjs": "c3aef16e5d41188a32038b538e85ba96062e53eb37c2599d52ee246ff4a1f968",
-      "run.cjs": "39d6f7694059267c2b6638cfcdd06149b47b6f03bf0e3a803c0fed7a1af1e46d",
+      "run.cjs": "ac0a7f13ab295aa2f5fafd7f7ce8623ad9ee29fdd1287e593045c97b5d07bee2",
       "schedule.cjs": "cb69fa22389e0256c4614024860756d5deed942675de314d6bb24e5e2e9ad9a0",
+      "finalists.cjs": "6d122f160ae193a9a2f8ac2553b8624e492c93306f9d9e9aff26ce1c386f9b17",
       "bridge.c": "49d561956729d450379ece312174969ca0d2fab50e72bb3f42f563fd7e9c6cc0",
       "build.py": "9c072be5c30a3398dfa3dd696f9f2ca6178fb9eeabd6d9ba46c388a4e98719f8",
       "../../../core/src/ai_damage.c": "67942db1b0a584d20e1a378697488a1361c8e6415dd4e1bc400dc6e9ce87f5d5",
@@ -53,45 +54,46 @@
   "emulator": {
     "openingStackBytes": 13960,
     "emulator": "@wasm-gaming/mgba-wasm@0.1.1",
-    "count": 111,
-    "romSha256": "5f1e69235b291e259de17995fa9f24f5cfb088192caad182bab43073924fdc66",
+    "count": 1373,
+    "formats": 205,
+    "romSha256": "af442f9f8463dc1c9f85acab2b042addd96b6d610bda9c183eaf30363d55f9a5",
     "stackBytes": 8192,
     "summary": {
       "roster": {
-        "n": 3,
-        "median": 16.543269157409668,
-        "p95": 18.128812313079834,
-        "max": 18.128812313079834
-      },
-      "singles": {
-        "n": 36,
-        "median": 127.51650810241699,
-        "p95": 201.09409093856812,
-        "max": 205.60753345489502
-      },
-      "replacement": {
-        "n": 19,
-        "median": 27.356445789337158,
-        "p95": 35.90559959411621,
-        "max": 35.90559959411621
+        "n": 205,
+        "median": 46.88119888305664,
+        "p95": 52.67763137817383,
+        "max": 55.40668964385986
       },
       "preview": {
-        "n": 13,
-        "median": 119.75228786468506,
-        "p95": 148.14549684524536,
-        "max": 148.14549684524536
+        "n": 164,
+        "median": 138.19724321365356,
+        "p95": 150.81441402435303,
+        "max": 156.23295307159424
+      },
+      "singles": {
+        "n": 594,
+        "median": 122.98357486724854,
+        "p95": 199.34415817260742,
+        "max": 247.84982204437256
+      },
+      "replacement": {
+        "n": 194,
+        "median": 26.58003568649292,
+        "p95": 32.35054016113281,
+        "max": 38.24537992477417
       },
       "doubles": {
-        "n": 36,
-        "median": 261.3264322280884,
-        "p95": 429.4937252998352,
-        "max": 432.83671140670776
+        "n": 208,
+        "median": 263.0285620689392,
+        "p95": 380.6030750274658,
+        "max": 478.9170026779175
       },
       "triples": {
-        "n": 4,
-        "median": 432.8066110610962,
-        "p95": 454.99736070632935,
-        "max": 454.99736070632935
+        "n": 8,
+        "median": 415.59648513793945,
+        "p95": 501.930832862854,
+        "max": 501.930832862854
       }
     }
   },

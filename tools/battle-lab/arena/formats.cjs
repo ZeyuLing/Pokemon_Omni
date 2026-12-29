@@ -9,6 +9,9 @@ const variants = [
   'battlestadiumsingles', 'nationaldex', 'nationaldexag', 'bdspbattlefestivaldoubles',
   'nc[0-9]{4}', 'stadium(?:ou|rentals)', 'japaneseou', 'tradebacksou', 'hoennstadium',
   'frlgou', 'orrecolosseum', 'adv200(?:doubles)?', 'platinumou', 'bw1ou', 'gbusingles',
+  'championsvgc2026regm[ab]bo3', '(?:champions)?(?:natdex)?(?:[46]v[46]doubles|lc)?draft',
+  '(?:nationaldex)?ubersuu', 'nationaldexubersunobtainableformes', 'nationaldex35pokes',
+  'dlc1nationaldexag', 'cap',
 ];
 const names = new RegExp('^gen[1-9](?:'+variants.join('|')+')$');
 const ids = Dex.formats.all().filter(f => !f.team && names.test(f.id)).map(f => f.id).sort();

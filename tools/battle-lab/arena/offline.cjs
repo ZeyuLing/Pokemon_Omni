@@ -40,7 +40,7 @@ js.set('/lab/reference.cjs',`module.exports = {version:${JSON.stringify(version)
   ...require('/dist/sim/dex'),...require('/dist/sim/teams'),
   ...require('/dist/sim/team-validator'),...require('/dist/sim/battle')};`);
 for (const f of ['environment','agents','arena/agent','arena/challenge','arena/menu','arena/formats',
-    'arena/encode','arena/roster','arena/scout','arena/draft','arena/library']) {
+    'arena/encode','arena/roster','arena/scout','arena/draft','arena/library','arena/finalists']) {
   js.set('/lab/'+f+'.cjs',read(path.join(__dirname,'..',f+'.cjs')));
 }
 js.set('/legality-reference/validate.cjs',read(path.join(root,'tools/legality-reference/validate.cjs')));

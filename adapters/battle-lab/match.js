@@ -2,11 +2,11 @@
 // The UI gets exactly p1's view. p2 is committed inside challenge() before
 // the browser is notified. The optional p1 assistant has its own Wasm memory.
 const {challenge} = require('/lab/arena/challenge.cjs');
-const {createPolicy,chooseTeam} = require('/lab/arena/agent.cjs');
+const {createPolicy,chooseTeam,expertPool} = require('/lab/arena/agent.cjs');
 const {library} = require('/lab/arena/library.cjs');
 const {rules,advertised} = require('/lab/arena/menu.cjs');
 const {ids} = require('/lab/arena/formats.cjs');
-const {scout,species} = require('/lab/arena/scout.cjs');
+const {scout,species,opponent} = require('/lab/arena/scout.cjs');
 const {Dex,Teams} = require('/lab/reference.cjs');
 
 let current = null, running = false, previous;
@@ -16,8 +16,9 @@ function draft(format,token) {
   const {dex} = rules(format);
   const pool = library(format);
   const options = pool.filter(t => t !== previous);
-  const {index,team} = chooseTeam(format,draw(),options);
-  previous = options[index];
+  const choices = pool.includes(previous) ? options : expertPool(format);
+  const {index,team} = chooseTeam(format,draw(),choices);
+  previous = choices[index];
   const roster = team.map(s => {
     const sp = dex.species.get(s.species);
     return {title:labels.species[sp.num] || sp.name,original:sp.name,types:sp.types,
@@ -27,8 +28,8 @@ function draft(format,token) {
   });
   postMessage({kind:'draft',format,token,roster,raw:JSON.stringify(team,null,2)});
 }
-function trainer(view) {
-  const {dex} = rules(view.format);
+function trainer(view,series) {
+  const {dex,width} = rules(view.format);
   const {me,foe,field} = scout(view);
   const ability = name => name ? labels.abilities[dex.abilities.get(name).num] || name : '';
   const move = name => {
@@ -45,14 +46,14 @@ function trainer(view) {
       title,original:sp.name,detail:sp.forme || '',level:+(m.details.match(/, L(\d+)/)?.[1] || 100),
       hp:m.condition || '',ability:ability(m.ability || m.baseAbility),
       item:m.item ? dex.items.get(m.item).name : '',types:seen?.types || sp.types,
-      tera:m.terastallized || m.tera,teraType:m.teraType,
+      tera:m.terastallized || m.tera,teraType:m.teraType,nature:m.nature || '',
       boosts:seen?.boosts || {},moves:(m.moves || []).map(move),
     };
   };
   const team = view.request.side.pokemon.map(m => describe(m,true));
-  const enemy = view.request.teamPreview ? foe.preview.map(details => describe({details})) : foe.active.map(m => describe(m));
+  const previewList = opponent(foe,width,true).map(m=>describe({...m,condition:''}));
+  const enemy = view.request.teamPreview ? previewList : foe.active.map(m => describe(m));
   const known = foe.seen.filter(mon => !foe.active.includes(mon)).map(mon => describe(mon));
-  const previewList = foe.preview.map(details => describe({details}));
   const menus = view.actions.map((part,i) => (part.options || []).map(x => {
     if (x.kind !== 'move') return x;
     const info = view.request.active[i].moves[x.slot], data = dex.moves.get(info.id);
@@ -61,7 +62,7 @@ function trainer(view) {
     return {...x,move:move(special?.move || info.move),pp:info.pp,type:data.type,base:data.basePower,accuracy:data.accuracy};
   }));
   const effects = side => Object.entries(side.conditions).filter(([,n]) => n).map(([x]) => move(x));
-  return {team,enemy,known,previewList,menus,turn:view.turn,preview:!!view.request.teamPreview,
+  return {team,enemy,known,previewList,menus,series,sheets:!!foe.sheet,turn:view.turn,preview:!!view.request.teamPreview,
     bring:view.actions[0].bring,forced:!!view.request.forceSwitch,error:view.error,
     field:[field.weather === 'none' ? '' : field.weather,field.terrain,field.trickroom ? '戏法空间' : '',
       ...effects(me).map(x=>'我方 '+x),...effects(foe).map(x=>'对方 '+x)].filter(Boolean)};
@@ -76,6 +77,7 @@ function commentary(lines,dex) {
   };
   for (const line of lines) {
     const [,event,ref,arg,value] = line.split('|');
+    if (event === 'series') out.push('第 '+ref+' 局　我方 '+arg+' 比 '+value+' 对方');
     if (event === 'turn') out.push('第 '+ref+' 回合');
     if (event === 'move') out.push(tag(ref)+' 使用了 '+(labels.moves[dex.moves.get(arg).num] || arg));
     if (event === 'switch' || event === 'drag') out.push(tag(ref)+' 上场');
@@ -114,8 +116,8 @@ async function start({format,level,raw}) {
         log.push(...lines.split('\n'));
         notes.push(...commentary(lines.split('\n'),dex));
       }
-    },ask(view) {
-      const info = trainer(view);
+    },ask(view,series) {
+      const info = trainer(view,series);
       return new Promise(resolve => {
         current = command => {
           if (command === 'assist') command = assistant(view).id;

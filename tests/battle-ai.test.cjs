@@ -307,3 +307,93 @@ test('human challenge retries invalid input against the same read-only observati
   assert.equal(result.reason,'quit');
   assert.equal(calls,4);
 });
+
+test('only broadcast sheets disclose moves, items and abilities. They never contain trained stats', () => {
+  const base = 'gen9championsvgc2026regma', format = base+'bo3';
+  const pool = library(format), teams = pool.slice(0,2), r = rules(format);
+  // Candidate rosters can share a template. Mutate only the opponent.
+  const changed = teams.map(t=>structuredClone(t));
+  changed[1][0].evs = {hp:32,def:32,spd:2};
+  paired(config(teams,format),config(changed,format),(a,b)=>{
+    const view = a.observe('p1'), other = b.observe('p1');
+    const {foe} = scout(view);
+    assert.equal(foe.sheet.length,6);
+    assert(view.history.some(s=>s.startsWith('|showteam|p2|')));
+    assert.deepEqual(view,other);
+    assert.deepEqual(encode(view),encode(other));
+    assert.deepEqual(createPolicy(90)(view),createPolicy(90)(other));
+    const data = encode(view);
+    for (const [i,s] of foe.sheet.entries()) {
+      const k = 12+PARTY+10+i*MON;
+      assert(!Object.hasOwn(s,'evs') && !Object.hasOwn(s,'ivs') && !Object.hasOwn(s,'stats'));
+      assert.equal(data[k],r.dex.species.get(s.species).num);
+      assert.equal(data[k+11],r.dex.abilities.get(s.ability).num);
+      assert.equal(data[k+12],r.dex.items.get(s.item).num);
+      assert.equal(data[k+26],15); // All four move slots were broadcast.
+      for (const [j,move] of s.moves.entries()) assert.equal(data[k+35+j*24],r.dex.moves.get(move).num);
+    }
+    a.step({p1:'team 1234',p2:'team 3456'});
+    const revealed = scout(a.observe('p1')).foe;
+    for (const [j,m] of revealed.active.entries()) {
+      assert.equal(m.sheet,true);
+      assert.deepEqual(m.moves,foe.sheet[j+2].moves);
+    }
+  });
+  const closed = new BattleEnvironment(config(teams,base));
+  try {
+    const view = closed.observe('p1');
+    assert(!view.history.some(s=>s.startsWith('|showteam|')));
+    assert(!scout(view).foe.sheet);
+    assert.equal(encode(view)[12+PARTY+10+12],0);
+  } finally { closed.close(); }
+});
+
+test('a series retains both rosters, repeats preview and settles ties and early wins', async()=>{
+  const {challenge,standing} = require('../tools/battle-lab/arena/challenge.cjs');
+  const a = {winner:'p1'}, b = {winner:'p2'}, draw = {winner:null};
+  assert(!standing(3,[a,draw]).ended);
+  assert.equal(standing(3,[a,a]).winner,'p1');
+  assert.equal(standing(3,[a,b,draw]).winner,null);
+  assert.equal(standing(3,[draw,b,draw]).winner,'p2');
+  for (const suffix of ['ma','mb']) {
+    const format = 'gen9championsvgc2026reg'+suffix+'bo3';
+    const player = createPolicy(514);
+    const previews = [], scores = [];
+    const result = await challenge({format,show:()=>{},ask(view,series) {
+      if (view.request.teamPreview) {
+        const {me,foe} = scout(view);
+        previews.push([me.sheet,foe.sheet]);
+        scores.push(series.games);
+      }
+      return player(view).id;
+    }});
+    assert(result.terminated && result.series.ended);
+    assert.equal(result.series.games,previews.length);
+    assert(previews.length>=2 && previews.length<=3);
+    for (const [i,pair] of previews.entries()) {
+      assert.deepEqual(pair,previews[0]);
+      assert.equal(scores[i],i);
+    }
+  }
+});
+
+test('the deployed expert shortlist matches the verified roster composition and paired scorecard', ()=>{
+  const {createHash} = require('node:crypto');
+  const {chooseOpponent,expertPool} = require('../tools/battle-lab/arena/agent.cjs');
+  const results = require('../research/battle-agent/2026-12-29/rosters.json');
+  const finalists = require('../tools/battle-lab/arena/finalists.cjs');
+  const hash = data=>createHash('sha256').update(data).digest('hex');
+  assert.equal(hash(fs.readFileSync(require.resolve('../tools/battle-lab/arena/league.cjs'))),results.source);
+  assert.deepEqual(results.selected,finalists);
+  assert.deepEqual(Object.keys(finalists),formats);
+  for (const f of formats) {
+    const pool = library(f);
+    assert.equal(hash(JSON.stringify(pool)),results.evidence[f].pool);
+    const options = expertPool(f);
+    assert.equal(new Set(options).size,3);
+    assert.deepEqual(options,results.selected[f].map(i=>pool[i]));
+    assert.deepEqual(chooseOpponent(f,55,2),chooseTeam(f,55,options));
+    assert.deepEqual(chooseOpponent(f,55,1),chooseTeam(f,55));
+  }
+  assert.deepEqual(expertPool('gen9lc'),library('gen9lc'));
+});

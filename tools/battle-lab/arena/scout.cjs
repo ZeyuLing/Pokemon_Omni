@@ -10,6 +10,16 @@ const species = details => details.split(',')[0].replace(/-\*$/,'');
 const party = () => ({active:[], seen:[], preview:[], conditions:{}, switches:0, size:6});
 const empty = () => ({boosts:{}, moves:[], uses:{}, recent:[], effects:{}, condition:'100/100', last:'', lastTurn:-1});
 
+// A team sheet is public only if the referee actually broadcast |showteam|.
+// Do not use defaults from unpack() for stats, EVs, IVs, HP or PP.
+function publicSet(p,details) {
+  if (!p.sheet) return {};
+  const matches = p.sheet.filter(m => id(m.species)===id(species(details)));
+  if (matches.length!==1) return {};
+  const {ability,item,moves,nature,teraType} = matches[0];
+  return {sheet:true,ability,item,moves:moves.slice(),nature,teraType};
+}
+
 function scout(view) {
   const sides = {p1:party(),p2:party()}, field = {turn:0,weather:'',terrain:'',trickroom:false,gravity:false};
   const side = ref => sides[ref?.slice(0,2)];
@@ -35,6 +45,13 @@ function scout(view) {
         arg === 'spe' || arg === 'move: Tailwind') disrupted = true;
     if (event === 'teamsize' && p) { p.size = +arg; continue; }
     if (event === 'poke' && p) { p.preview.push(arg); continue; }
+    if (event === 'showteam' && p) {
+      const {Teams} = require('../reference.cjs');
+      const sets = Teams.unpack(line.slice(('|showteam|'+ref+'|').length));
+      if (sets) p.sheet = sets.map(s=>({species:s.species,ability:id(s.ability),item:id(s.item),
+        moves:s.moves.map(id),nature:s.nature || '',teraType:s.teraType || ''}));
+      continue;
+    }
     if (event === '-weather' && arg !== '[upkeep]') field.weather = id(ref);
     if (event === '-fieldstart' || event === '-fieldend') {
       const name = effect(ref), started = event === '-fieldstart';
@@ -61,7 +78,7 @@ function scout(view) {
     if (event === 'switch' || event === 'drag' || event === 'replace') {
       const who = ident(ref), pos = position(ref);
       let mon = p.seen.find(o => o.ident === who && species(o.details) === species(arg));
-      if (!mon) { mon = empty(); p.seen.push(mon); }
+      if (!mon) { mon = {...empty(),...publicSet(p,arg)}; p.seen.push(mon); }
       if (event === 'replace' && m && m !== mon) {
         // Illusion: the outgoing disguise was not necessarily on this team.
         mon.moves = [...new Set([...mon.moves,...m.moves])];
@@ -143,7 +160,8 @@ function scout(view) {
 // In bring-N formats a preview is a list of possibilities, not confirmation
 // that an unseen member was chosen. Stop filling slots once N have appeared.
 function opponent(p, width, preview) {
-  if (preview) return p.preview.map(details => ({...empty(),details,preview:true}));
+  const candidate = details => ({...empty(),...publicSet(p,details),details,preview:true});
+  if (preview) return p.preview.map(candidate);
   const result = Array.from({length:width}, (_,i) => p.active[i] || null);
   for (const mon of p.seen) if (!result.includes(mon)) result.push(mon);
   const missing = p.preview.slice();
@@ -152,7 +170,7 @@ function opponent(p, width, preview) {
     if (at >= 0) missing.splice(at,1);
   }
   if (p.seen.length < p.size)
-    for (const details of missing) result.push({...empty(),details,preview:true});
+    for (const details of missing) result.push(candidate(details));
   return result.slice(0,6);
 }
 module.exports = {scout, opponent, species, id};

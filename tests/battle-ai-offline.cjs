@@ -47,22 +47,33 @@ async function main() {
   }
   const bad = await send({kind:'start',format:'gen9ou',level:2,raw:'[]'});
   assert.equal(bad.kind,'problem');
-  for (const format of formats) {
+  const suite = process.argv.includes('--all') ? ids : [...formats,...ids.filter(id=>id.endsWith('bo3'))];
+  for (const format of suite) {
     let state = await send({kind:'start',format,level:2,raw:''});
     assert.equal(state.kind,'position',format+' '+state.message);
     const invalid = await send({kind:'choose',id:'default'});
     assert.equal(invalid.kind,'invalid');
+    let previews = 0;
     while (state.kind === 'position') {
       assert.deepEqual(Object.keys(state).sort(),['info','kind','log','notes']);
       assert(!('seed' in state.info || 'opponentPlan' in state.info || 'choices' in state.info));
       assert(!state.log.some(line => /^\|(split|request|inputlog)\|/.test(line)));
       assert(state.info.team.length);
+      if (state.info.preview && format.endsWith('bo3')) {
+        assert(state.info.sheets && state.info.series);
+        assert.equal(state.info.series.games,previews++);
+        assert(state.info.enemy.every(mon=>mon.moves.length===4 && mon.item && mon.ability));
+      }
       ++positions;
       state = await send({kind:'choose',id:'assist'});
     }
     assert.equal(state.kind,'end',format+' '+state.message);
     assert.equal(state.result.terminated,true,format);
+    if (format.endsWith('bo3')) {
+      assert.equal(previews,state.result.series.games);
+      assert(previews>=2 && previews<=3);
+    }
   }
-  console.log('Offline worker verified',ids.length,'drafts,',formats.length,'full matches and',positions,'p1 positions.');
+  console.log('Offline worker verified',ids.length,'drafts,',suite.length,'full matches or series and',positions,'p1 positions.');
 }
 main().catch(e => { console.error(e); process.exitCode=1; });

@@ -5,6 +5,7 @@ const {rules,advertised} = require('./menu.cjs');
 const {rosterData} = require('./roster.cjs');
 const {encode,VIEW,PARTY} = require('./encode.cjs');
 const {library} = require('./library.cjs');
+const finalists = require('./finalists.cjs');
 const {validate} = require('../../legality-reference/validate.cjs');
 const {randomSource} = require('../agents.cjs');
 
@@ -32,6 +33,17 @@ function chooseTeam(format,seed,candidates) {
   const index = api.ai_team(teams.length,gen,width,seed);
   if (index < 0) throw Error('No eligible team');
   return {team:structuredClone(teams[index]),index};
+}
+
+// Choose from the same static records on a cartridge and the host. Unknown
+// tournaments retain the full legal pool. Never narrow a caller's own pool.
+function expertPool(format) {
+  const pool = library(format);
+  return finalists[format] ? finalists[format].map(i=>pool[i]) : pool;
+}
+
+function chooseOpponent(format,seed,level=2) {
+  return chooseTeam(format,seed,level===2 ? expertPool(format) : undefined);
 }
 
 // The Wasm instance has no imports. It cannot reach the referee or consult
@@ -65,4 +77,4 @@ function createPolicy(seed,level=2,inspect) {
   if (![0,1,2].includes(level)) throw Error('Expected difficulty 0, 1 or 2');
   return view => view.actions.length ? decide(api,view,Math.floor(random()*0x100000000),level,inspect) : null;
 }
-module.exports = {chooseTeam,createPolicy,decide,runtime,binary};
+module.exports = {chooseTeam,chooseOpponent,expertPool,createPolicy,decide,runtime,binary};

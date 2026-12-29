@@ -11,7 +11,7 @@ const {randomSource,createAgent} = require('../agents.cjs');
 const {verifyReplay} = require('../episode.cjs');
 const {summarize} = require('../evaluate.cjs');
 const {version} = require('../reference.cjs');
-const {createPolicy,chooseTeam,binary} = require('./agent.cjs');
+const {createPolicy,chooseOpponent,binary} = require('./agent.cjs');
 const {library} = require('./library.cjs');
 const {pairings,remixed} = require('./schedule.cjs');
 const {rules} = require('./menu.cjs');
@@ -77,7 +77,7 @@ function benchmark({suite,blocks,seed,baseline,out,replay=true,maxTurns=1000,ban
   const schedule = randomSource((seed^0x4a61c81f)>>>0);
   const manifest = {suite,bank,blocks,seed,baseline,maxTurns,replay,selected,reference:version,node:process.version,
     sha256:Object.fromEntries(['agent.cjs','library.cjs','draft.cjs','roster.cjs','encode.cjs','scout.cjs','menu.cjs','run.cjs',
-      'schedule.cjs','bridge.c','build.py','../../../core/src/ai_damage.c','../../../core/src/ai_team.c',
+      'schedule.cjs','finalists.cjs','bridge.c','build.py','../../../core/src/ai_damage.c','../../../core/src/ai_team.c',
       '../../../core/src/battle_ai.c','../../../core/src/ai_internal.h','../../../core/src/ai_ids.h',
       '../../../core/include/omni/battle_ai.h','../../../adapters/headless/byte_ops.c',
       '../environment.cjs','../agents.cjs','../evaluate.cjs','../episode.cjs','../reference.cjs',
@@ -148,11 +148,11 @@ function main(argv) {
     console.log('Verified',logs.length,'games including reverse policy invocation and all plan weights.');
     return;
   }
-  if (cmd === 'team') return console.log(JSON.stringify(chooseTeam(format,seed).team,null,2));
+  if (cmd === 'team') return console.log(JSON.stringify(chooseOpponent(format,seed).team,null,2));
   if (cmd === 'play') {
     rules(format);
     const random = randomSource(seed), draw = () => Math.floor(random()*0x100000000);
-    const teams = [chooseTeam(format,draw()).team,chooseTeam(format,draw()).team];
+    const teams = [chooseOpponent(format,draw()).team,chooseOpponent(format,draw()).team];
     const log = play({format,teams,seed:Array.from({length:4},() => draw()>>>16),maxTurns},
       [{name:'expert',seed:draw()},{name:v.baseline,seed:draw()}]);
     if (v.out) fs.writeFileSync(v.out,zlib.gzipSync(JSON.stringify([log])),{flag:'wx'});

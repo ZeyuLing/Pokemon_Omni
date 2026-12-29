@@ -56,7 +56,7 @@ node tools/serve_pokedex.cjs
 
 ## 离线挑战对战 AI
 
-可从第 1 至第 9 世代的 175 个赛制中选择，使用自动分配的阵容或导入自己的队伍。AI 自动选队、携带道具、安排首发和每回合指令。NPC 会在玩家输入前锁定行动。单打、双打和三打都可手动对战或全程托管。
+可从第 1 至第 9 世代的 205 个赛制中选择，使用自动分配的阵容或导入自己的队伍。AI 自动选队、携带道具、安排首发和每回合指令。NPC 会在玩家输入前锁定行动。单打、双打和三打都可手动对战或全程托管。19 个赛制的专家阵容经过赛前循环赛筛选。
 
 ```sh
 pnpm --dir tools/legality-reference install --frozen-lockfile --ignore-scripts --no-optional

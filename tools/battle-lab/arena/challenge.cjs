@@ -7,15 +7,13 @@ const {parseArgs} = require('node:util');
 const {randomBytes} = require('node:crypto');
 const {createInterface} = require('node:readline/promises');
 const {BattleEnvironment} = require('../environment.cjs');
-const {Teams} = require('../reference.cjs');
-const {chooseTeam,createPolicy} = require('./agent.cjs');
+const {Dex,Teams} = require('../reference.cjs');
+const {chooseOpponent,createPolicy} = require('./agent.cjs');
 const {advertised} = require('./menu.cjs');
 
 const draw = () => randomBytes(4).readUInt32LE(0);
 
-async function challenge({format,team,level=2,ask,show}) {
-  const cpu = chooseTeam(format,draw()).team;
-  const human = team || chooseTeam(format,draw()).team;
+async function game({format,human,cpu,level,ask,show,series}) {
   const env = new BattleEnvironment({arena:true,format,teams:[human,cpu],
     seed:Array.from({length:4},() => draw()>>>16),maxTurns:1000});
   const ai = createPolicy(draw(),level);
@@ -32,7 +30,7 @@ async function challenge({format,team,level=2,ask,show}) {
       if (player.actions.length) {
         let input;
         do {
-          input = await ask(player);
+          input = await ask(player,series);
           if (input === null || input === 'quit') return {reason:'quit'};
         } while (!advertised(player,input));
         choices.p1 = input;
@@ -40,6 +38,34 @@ async function challenge({format,team,level=2,ask,show}) {
       env.step(choices);
     }
   } finally { env.close(); }
+}
+
+function standing(bestOf,results) {
+  const wins = side => results.filter(r=>r.winner===side).length;
+  const p1 = wins('p1'), p2 = wins('p2'), ties = results.length-p1-p2;
+  const threshold = Math.floor((bestOf-ties)/2)+1;
+  const winner = p1>=threshold ? 'p1' : p2>=threshold ? 'p2' : null;
+  return {bestOf,games:results.length,p1,p2,ties,winner,ended:!!winner || results.length===bestOf};
+}
+
+async function challenge({format,team,level=2,ask,show}) {
+  const cpu = chooseOpponent(format,draw(),level).team;
+  const human = team || chooseOpponent(format,draw()).team;
+  const rules = Dex.formats.getRuleTable(Dex.formats.get(format));
+  const bestOf = +(rules.valueRules.get('bestof') || 1);
+  const results = [];
+  // Keep both full rosters fixed. A fresh game starts with a new independent
+  // battle seed, public team sheets if required, and a new bring-N selection.
+  while (results.length<bestOf) {
+    const series = bestOf>1 ? Object.freeze(standing(bestOf,results)) : undefined;
+    if (series) show('|series|'+(series.games+1)+'|'+series.p1+'|'+series.p2);
+    const result = await game({format,human,cpu,level,ask,show,series});
+    if (!result.terminated || bestOf===1) return result;
+    results.push(result);
+    const score = standing(bestOf,results);
+    if (score.ended) return {...result,series:score,winner:score.winner,reason:score.winner ? 'win' : 'draw'};
+  }
+  throw Error('Invalid series length');
 }
 
 function menu(view) {
@@ -86,4 +112,4 @@ async function main() {
   } finally { ui.close(); }
 }
 if (require.main === module) main().catch(err => { console.error(err.message); process.exitCode = 1; });
-module.exports = {challenge,menu};
+module.exports = {challenge,menu,standing};

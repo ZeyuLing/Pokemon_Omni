@@ -1,0 +1,707 @@
+{
+  "scope": "Same expert on both sides. Paired seat swaps vs 16 disjoint opponent compositions per format.",
+  "method": "95% percentile bootstrap of paired score differences with 5000 resamples of whole formats.",
+  "reference": "0.11.11",
+  "wasm": "c803a20acc86039b44c2b387853aec9702535fed96f6a7ff6feeba30367b2f6a",
+  "source": "c72c8c2a710aae1ba50ce3efb389d6dc38c650ed261342f658b088d8520c4765",
+  "stats": {
+    "screen": {
+      "games": 4516,
+      "decisions": 220462,
+      "rejected": 59
+    },
+    "check": {
+      "games": 1824,
+      "decisions": 91639,
+      "rejected": 19
+    }
+  },
+  "overall": {
+    "random": {
+      "games": 608,
+      "wins": 316,
+      "losses": 291,
+      "draws": 1,
+      "score": 0.5205592105263158
+    },
+    "all": {
+      "games": 608,
+      "wins": 293,
+      "losses": 315,
+      "draws": 0,
+      "score": 0.4819078947368421
+    },
+    "finalists": {
+      "games": 608,
+      "wins": 356,
+      "losses": 252,
+      "draws": 0,
+      "score": 0.5855263157894737
+    }
+  },
+  "gains": {
+    "allVsRandom": {
+      "difference": -0.038651315789473686,
+      "ci95": [
+        -0.11759868421052631,
+        0.03042763157894737
+      ],
+      "better": 8,
+      "same": 1,
+      "worse": 10
+    },
+    "finalistsVsAll": {
+      "difference": 0.10361842105263158,
+      "ci95": [
+        0.05263157894736842,
+        0.15625
+      ],
+      "better": 14,
+      "same": 2,
+      "worse": 3
+    },
+    "finalistsVsRandom": {
+      "difference": 0.0649671052631579,
+      "ci95": [
+        -0.012335526315789474,
+        0.13898026315789475
+      ],
+      "better": 11,
+      "same": 1,
+      "worse": 7
+    }
+  },
+  "selected": {
+    "gen1ou": [
+      0,
+      1,
+      7
+    ],
+    "gen2ou": [
+      4,
+      5,
+      6
+    ],
+    "gen3ou": [
+      2,
+      3,
+      4
+    ],
+    "gen4ou": [
+      3,
+      4,
+      6
+    ],
+    "gen5ou": [
+      0,
+      1,
+      2
+    ],
+    "gen6ou": [
+      1,
+      5,
+      6
+    ],
+    "gen7ou": [
+      0,
+      4,
+      5
+    ],
+    "gen8ou": [
+      0,
+      1,
+      7
+    ],
+    "gen9ou": [
+      3,
+      4,
+      5
+    ],
+    "gen3doublesou": [
+      5,
+      6,
+      7
+    ],
+    "gen4doublesou": [
+      1,
+      2,
+      3
+    ],
+    "gen5doublesou": [
+      1,
+      3,
+      4
+    ],
+    "gen6doublesou": [
+      2,
+      3,
+      6
+    ],
+    "gen7doublesou": [
+      2,
+      3,
+      7
+    ],
+    "gen8doublesou": [
+      0,
+      3,
+      7
+    ],
+    "gen9doublesou": [
+      1,
+      2,
+      7
+    ],
+    "gen6battlespottriples": [
+      1,
+      4,
+      7
+    ],
+    "gen8vgc2022": [
+      1,
+      2,
+      7
+    ],
+    "gen9vgc2025regi": [
+      1,
+      2,
+      3
+    ]
+  },
+  "byFormat": {
+    "gen1ou": {
+      "random": {
+        "games": 32,
+        "wins": 20,
+        "losses": 12,
+        "draws": 0,
+        "score": 0.625
+      },
+      "all": {
+        "games": 32,
+        "wins": 20,
+        "losses": 12,
+        "draws": 0,
+        "score": 0.625
+      },
+      "finalists": {
+        "games": 32,
+        "wins": 22,
+        "losses": 10,
+        "draws": 0,
+        "score": 0.6875
+      }
+    },
+    "gen2ou": {
+      "random": {
+        "games": 32,
+        "wins": 20,
+        "losses": 12,
+        "draws": 0,
+        "score": 0.625
+      },
+      "all": {
+        "games": 32,
+        "wins": 17,
+        "losses": 15,
+        "draws": 0,
+        "score": 0.53125
+      },
+      "finalists": {
+        "games": 32,
+        "wins": 15,
+        "losses": 17,
+        "draws": 0,
+        "score": 0.46875
+      }
+    },
+    "gen3ou": {
+      "random": {
+        "games": 32,
+        "wins": 14,
+        "losses": 18,
+        "draws": 0,
+        "score": 0.4375
+      },
+      "all": {
+        "games": 32,
+        "wins": 15,
+        "losses": 17,
+        "draws": 0,
+        "score": 0.46875
+      },
+      "finalists": {
+        "games": 32,
+        "wins": 24,
+        "losses": 8,
+        "draws": 0,
+        "score": 0.75
+      }
+    },
+    "gen4ou": {
+      "random": {
+        "games": 32,
+        "wins": 15,
+        "losses": 16,
+        "draws": 1,
+        "score": 0.484375
+      },
+      "all": {
+        "games": 32,
+        "wins": 16,
+        "losses": 16,
+        "draws": 0,
+        "score": 0.5
+      },
+      "finalists": {
+        "games": 32,
+        "wins": 16,
+        "losses": 16,
+        "draws": 0,
+        "score": 0.5
+      }
+    },
+    "gen5ou": {
+      "random": {
+        "games": 32,
+        "wins": 11,
+        "losses": 21,
+        "draws": 0,
+        "score": 0.34375
+      },
+      "all": {
+        "games": 32,
+        "wins": 20,
+        "losses": 12,
+        "draws": 0,
+        "score": 0.625
+      },
+      "finalists": {
+        "games": 32,
+        "wins": 22,
+        "losses": 10,
+        "draws": 0,
+        "score": 0.6875
+      }
+    },
+    "gen6ou": {
+      "random": {
+        "games": 32,
+        "wins": 19,
+        "losses": 13,
+        "draws": 0,
+        "score": 0.59375
+      },
+      "all": {
+        "games": 32,
+        "wins": 13,
+        "losses": 19,
+        "draws": 0,
+        "score": 0.40625
+      },
+      "finalists": {
+        "games": 32,
+        "wins": 18,
+        "losses": 14,
+        "draws": 0,
+        "score": 0.5625
+      }
+    },
+    "gen7ou": {
+      "random": {
+        "games": 32,
+        "wins": 13,
+        "losses": 19,
+        "draws": 0,
+        "score": 0.40625
+      },
+      "all": {
+        "games": 32,
+        "wins": 15,
+        "losses": 17,
+        "draws": 0,
+        "score": 0.46875
+      },
+      "finalists": {
+        "games": 32,
+        "wins": 22,
+        "losses": 10,
+        "draws": 0,
+        "score": 0.6875
+      }
+    },
+    "gen8ou": {
+      "random": {
+        "games": 32,
+        "wins": 18,
+        "losses": 14,
+        "draws": 0,
+        "score": 0.5625
+      },
+      "all": {
+        "games": 32,
+        "wins": 16,
+        "losses": 16,
+        "draws": 0,
+        "score": 0.5
+      },
+      "finalists": {
+        "games": 32,
+        "wins": 20,
+        "losses": 12,
+        "draws": 0,
+        "score": 0.625
+      }
+    },
+    "gen9ou": {
+      "random": {
+        "games": 32,
+        "wins": 16,
+        "losses": 16,
+        "draws": 0,
+        "score": 0.5
+      },
+      "all": {
+        "games": 32,
+        "wins": 11,
+        "losses": 21,
+        "draws": 0,
+        "score": 0.34375
+      },
+      "finalists": {
+        "games": 32,
+        "wins": 16,
+        "losses": 16,
+        "draws": 0,
+        "score": 0.5
+      }
+    },
+    "gen3doublesou": {
+      "random": {
+        "games": 32,
+        "wins": 17,
+        "losses": 15,
+        "draws": 0,
+        "score": 0.53125
+      },
+      "all": {
+        "games": 32,
+        "wins": 20,
+        "losses": 12,
+        "draws": 0,
+        "score": 0.625
+      },
+      "finalists": {
+        "games": 32,
+        "wins": 22,
+        "losses": 10,
+        "draws": 0,
+        "score": 0.6875
+      }
+    },
+    "gen4doublesou": {
+      "random": {
+        "games": 32,
+        "wins": 12,
+        "losses": 20,
+        "draws": 0,
+        "score": 0.375
+      },
+      "all": {
+        "games": 32,
+        "wins": 17,
+        "losses": 15,
+        "draws": 0,
+        "score": 0.53125
+      },
+      "finalists": {
+        "games": 32,
+        "wins": 20,
+        "losses": 12,
+        "draws": 0,
+        "score": 0.625
+      }
+    },
+    "gen5doublesou": {
+      "random": {
+        "games": 32,
+        "wins": 10,
+        "losses": 22,
+        "draws": 0,
+        "score": 0.3125
+      },
+      "all": {
+        "games": 32,
+        "wins": 14,
+        "losses": 18,
+        "draws": 0,
+        "score": 0.4375
+      },
+      "finalists": {
+        "games": 32,
+        "wins": 14,
+        "losses": 18,
+        "draws": 0,
+        "score": 0.4375
+      }
+    },
+    "gen6doublesou": {
+      "random": {
+        "games": 32,
+        "wins": 17,
+        "losses": 15,
+        "draws": 0,
+        "score": 0.53125
+      },
+      "all": {
+        "games": 32,
+        "wins": 11,
+        "losses": 21,
+        "draws": 0,
+        "score": 0.34375
+      },
+      "finalists": {
+        "games": 32,
+        "wins": 18,
+        "losses": 14,
+        "draws": 0,
+        "score": 0.5625
+      }
+    },
+    "gen7doublesou": {
+      "random": {
+        "games": 32,
+        "wins": 18,
+        "losses": 14,
+        "draws": 0,
+        "score": 0.5625
+      },
+      "all": {
+        "games": 32,
+        "wins": 16,
+        "losses": 16,
+        "draws": 0,
+        "score": 0.5
+      },
+      "finalists": {
+        "games": 32,
+        "wins": 14,
+        "losses": 18,
+        "draws": 0,
+        "score": 0.4375
+      }
+    },
+    "gen8doublesou": {
+      "random": {
+        "games": 32,
+        "wins": 16,
+        "losses": 16,
+        "draws": 0,
+        "score": 0.5
+      },
+      "all": {
+        "games": 32,
+        "wins": 18,
+        "losses": 14,
+        "draws": 0,
+        "score": 0.5625
+      },
+      "finalists": {
+        "games": 32,
+        "wins": 15,
+        "losses": 17,
+        "draws": 0,
+        "score": 0.46875
+      }
+    },
+    "gen9doublesou": {
+      "random": {
+        "games": 32,
+        "wins": 15,
+        "losses": 17,
+        "draws": 0,
+        "score": 0.46875
+      },
+      "all": {
+        "games": 32,
+        "wins": 13,
+        "losses": 19,
+        "draws": 0,
+        "score": 0.40625
+      },
+      "finalists": {
+        "games": 32,
+        "wins": 24,
+        "losses": 8,
+        "draws": 0,
+        "score": 0.75
+      }
+    },
+    "gen6battlespottriples": {
+      "random": {
+        "games": 32,
+        "wins": 21,
+        "losses": 11,
+        "draws": 0,
+        "score": 0.65625
+      },
+      "all": {
+        "games": 32,
+        "wins": 4,
+        "losses": 28,
+        "draws": 0,
+        "score": 0.125
+      },
+      "finalists": {
+        "games": 32,
+        "wins": 12,
+        "losses": 20,
+        "draws": 0,
+        "score": 0.375
+      }
+    },
+    "gen8vgc2022": {
+      "random": {
+        "games": 32,
+        "wins": 23,
+        "losses": 9,
+        "draws": 0,
+        "score": 0.71875
+      },
+      "all": {
+        "games": 32,
+        "wins": 19,
+        "losses": 13,
+        "draws": 0,
+        "score": 0.59375
+      },
+      "finalists": {
+        "games": 32,
+        "wins": 22,
+        "losses": 10,
+        "draws": 0,
+        "score": 0.6875
+      }
+    },
+    "gen9vgc2025regi": {
+      "random": {
+        "games": 32,
+        "wins": 21,
+        "losses": 11,
+        "draws": 0,
+        "score": 0.65625
+      },
+      "all": {
+        "games": 32,
+        "wins": 18,
+        "losses": 14,
+        "draws": 0,
+        "score": 0.5625
+      },
+      "finalists": {
+        "games": 32,
+        "wins": 20,
+        "losses": 12,
+        "draws": 0,
+        "score": 0.625
+      }
+    }
+  },
+  "evidence": {
+    "gen1ou": {
+      "pool": "f4fcf7952f36d297be41bbc197dfc9d9a87114043c81a808ea55f893d9b78855",
+      "screen": "b1cead697b7d82b328a07abf96bf1bba21288a3511e3865f48f3b1db98363cff",
+      "check": "3b61c3e20f7fa556114a1df26525ab5980ac500c1ec169d0c3809629fea8b00b"
+    },
+    "gen2ou": {
+      "pool": "8f4164ddea55cb0d3308e2814c13b63b18017f44dc69d3bf000801b7b7b04235",
+      "screen": "b3680682792421140ccdee697e4f5c0e43a6815423f1076ffa04e94ef341b7b6",
+      "check": "80b6ebd8ae0e131d1fc7105bb8e86ecedb4db61c9d76c2933192ae048c875e2f"
+    },
+    "gen3ou": {
+      "pool": "6ad14ec90719350306deeb8be13f2ceea97c16441489ef89baf014d311364544",
+      "screen": "40e97816d8a9e7a3f269c0420530cd1bc72457ec03530e0522c072292cf79b33",
+      "check": "f8f251de9ec81635bdab9015292ae9025d4b5fb1317b1356bce21ed5e7fbbf99"
+    },
+    "gen4ou": {
+      "pool": "39643d1bf23325aa56783544568388fbc9618238b488d1d8d20b674467fbb785",
+      "screen": "5158ea0ec620540b2c3395575b3c6fa0afec15155a7c66e8de68caeb95a44fa3",
+      "check": "02394dd66ffe6017b602532ddd9f39f5fc689a04b2c08d8370f3de6fa76b9b45"
+    },
+    "gen5ou": {
+      "pool": "126f9f7370db3b9624ade533ce710ec6f963326071bd9e293abe76e74497d4e8",
+      "screen": "44f569c30bca3dc04d35cb53b230b113f4ef1cac3110ab869e8367048832d9ad",
+      "check": "a55c46a6cc908be8d951fc74e462ce1030c8228510cf5d5a34f25f583e5ac60b"
+    },
+    "gen6ou": {
+      "pool": "ab093125fc812ed1e0d74f214249e708c48efb46b633ec902a53e38f5f13aa18",
+      "screen": "e0e40c8ff7c040017f0d34d7a37d55d17e11169b83102720b30e9ab79ca96013",
+      "check": "04269abbe36341820694689e688e825a8261d231cebce24e62f66b6a54958ff4"
+    },
+    "gen7ou": {
+      "pool": "2b14a16384744462d8c6cb8cc0396d7c559593aa80772f4b59562973d9f1d020",
+      "screen": "50bb0cf5c83743953da6fffed9002884595829478863521ddc1a9cde0fb627b3",
+      "check": "dd10bcd01567d1e55b77b546550161fec6cd1a99dfeb153f9a593514b729dd77"
+    },
+    "gen8ou": {
+      "pool": "94796f1dab425c1ccba9108c75fef9bd60a694c05258f19c266e1f68f50c69e6",
+      "screen": "2c7d2757b91eca0299d496780409cd8b811b897623bd5e76590d14013e571df6",
+      "check": "63daf3c08ae54ccc69eabcd3ffff03334e6a1b5e7fe273aade1b7acef91a9ea6"
+    },
+    "gen9ou": {
+      "pool": "c15206da465114f9aba66fe9609283749aac488629e5a4e15472468701e600b1",
+      "screen": "c1213b821c73648aa9fc6a176c6a12ad916e3f45a9a139d05c16d8bf85e46a99",
+      "check": "90cf377590ac99cdd05b58707dff41a3510efc856fb0608e1d07f1b9065cb6bc"
+    },
+    "gen3doublesou": {
+      "pool": "3a14f9a050bb2e2ea7e3ec14bba88efae0b81ff62e2b210d151b8f7cc02b1a3d",
+      "screen": "0310b94d86d645fbf0f04925edf259d75788c8717165768530c76dfaa4644882",
+      "check": "27645b744fa0ea6e11f5fda66972c5a157adcfa1df915dc515cd65e720e08c6a"
+    },
+    "gen4doublesou": {
+      "pool": "ad1f5fe48d3844d793ef23917e5933fdb3bd9ef04d3d0857264aae6e8e01038f",
+      "screen": "103690a289dea5a8a05f55cc862bc1f63927ee460a77d75eae913ce76a6e42ce",
+      "check": "58802ca26a680a2c17b0c669af601bc6de8e92c9a957c83eeb3d488a21f71241"
+    },
+    "gen5doublesou": {
+      "pool": "b109d3b3a996b5d91de4c239abcf02d92828fe8705e00c279c86cb58b0da826b",
+      "screen": "ebb34eb462d395a3c1e23fa5300351a54b5a383e67c37e454163acd5b157e2cf",
+      "check": "9415f680b7b45252b349a3f77763bd25a424d207c8dee2aff37e9ac682ffc472"
+    },
+    "gen6doublesou": {
+      "pool": "76736ab25b9fa65badce145d53e91ce4aaddd98ffa1e728c6aec836a98bedf04",
+      "screen": "93f021c491813ba0e65123e90b95f5f8eff9f52ba00f1971ac275b1d40519745",
+      "check": "8ae07606096d2066ff9cbb190a0fa3ca04c6343a3df8de05471657473d45608e"
+    },
+    "gen7doublesou": {
+      "pool": "fdd237946feebe41ad7117f01c52dcd94391a531ec37aebebfd6772c3b382600",
+      "screen": "703ad35cce74c9bc326fb7f3cb7df026d5b560036944da23e40a31d034712700",
+      "check": "7c7ddd6c8241875a7fbcb166a8a2daeae7a8f03f21c931adb3fe98ffa0e30304"
+    },
+    "gen8doublesou": {
+      "pool": "4dbd0f3c6dc5eb25feed32a17be78bfe15511e43291b50773c24cf034b208011",
+      "screen": "ade7db7d723bfc525110c7c47a36e41dd247a4e5b28f95aa8160fca58f01d6a0",
+      "check": "14c176c7b59a1febb7bc46a2dc391f5c0d836e67c354ac841ad368243d551c94"
+    },
+    "gen9doublesou": {
+      "pool": "5ae28bf3febabc718564ca84283cb567efb79de5657ac50371d6bfc1c7664a59",
+      "screen": "254c3a0108fd651532d72ca459536e2cc8871dc8202fa2a1014a5e32d0670468",
+      "check": "f5b5799408ca195f15b1089238495393792d6167f0429954860001e0fe712324"
+    },
+    "gen6battlespottriples": {
+      "pool": "29979086d82475b6457b028d4ec4fc956a313d2b8bf8f075cd2fe49c6a126167",
+      "screen": "356921085bb14d7e267deead82ef8f3b721a3beefcb70b563e57f4b82570bbbd",
+      "check": "05709226ad1f5aa28a12e24d254c3f2a7b670e866db84cb62fe78530f6cbc1fa"
+    },
+    "gen8vgc2022": {
+      "pool": "31393d42d9931c77068c755c2519087aee74a3096753020873f609b6b3918728",
+      "screen": "e85d47fb08937264f197034c75d00b70c1ee4a0444c9cd9530c58898cfaccab4",
+      "check": "3155538e33ccff554fdccf54846818c80a3cdcec0961df0836d8ed03bec44dc6"
+    },
+    "gen9vgc2025regi": {
+      "pool": "954705719206fe433a6f00585e6b9dc822aaefe2491c91e01abd39aec8a77af5",
+      "screen": "1a3260be02a2a6b74d37dae4bffe8f6cd1e858b243c9962248c6d2ba2a089e7b",
+      "check": "943b2cd3f0a7dcba32a4102fbbd1c35e787ac1919f41b70989478c517083bb1e"
+    }
+  }
+}

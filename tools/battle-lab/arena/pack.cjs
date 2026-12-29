@@ -10,6 +10,7 @@ const {validate} = require('../../legality-reference/validate.cjs');
 const {version} = require('../reference.cjs');
 const {rules} = require('./menu.cjs');
 const {library} = require('./library.cjs');
+const {expertPool} = require('./agent.cjs');
 const {rosterData} = require('./roster.cjs');
 const {PARTY} = require('./encode.cjs');
 
@@ -51,8 +52,11 @@ function pack(format,candidates=library(format)) {
 
 function main(args) {
   const {values:v} = parseArgs({args,options:{format:{type:'string',default:'gen9ou'},
-    out:{type:'string',default:'build/battle-ai/rosters'},pool:{type:'string'}}});
-  const {header,manifest} = pack(v.format,v.pool ? JSON.parse(fs.readFileSync(v.pool,'utf8')) : undefined);
+    out:{type:'string'},pool:{type:'string'},expert:{type:'boolean'}}});
+  if (v.pool && v.expert) throw Error('Choose either --pool or --expert');
+  v.out ||= v.expert ? 'build/battle-ai/experts' : 'build/battle-ai/rosters';
+  const {header,manifest} = pack(v.format,v.pool ? JSON.parse(fs.readFileSync(v.pool,'utf8')) :
+    v.expert ? expertPool(v.format) : undefined);
   fs.mkdirSync(v.out,{recursive:true});
   const file = path.join(v.out,v.format);
   fs.writeFileSync(file+'.h',header);

@@ -119,7 +119,7 @@ function bar(u) {
     line.append(fill);
     block.append(line,el('div',text(['Lv.'+u.level,'HP '+hp,status[s],u.tera && '太晶化'])));
   }
-  const spec = text([u.item,u.ability,u.teraType && '太晶属性 '+(types[u.teraType] || u.teraType)]);
+  const spec = text([u.item,u.ability,u.nature,u.teraType && '太晶属性 '+(types[u.teraType] || u.teraType)]);
   if (spec) block.append(el('div',spec,'details'));
   const shifts = Object.entries(u.boosts || {}).filter(([,v])=>v).map(([k,v]) =>
     (names[k] || k)+(v>0 ? '+' : '')+v);
@@ -129,7 +129,7 @@ function bar(u) {
 }
 function stage(p) {
   const s = $('stage');
-  s.replaceChildren(el('h3',p.preview ? '对方公开阵容' : '对方在场'));
+  s.replaceChildren(el('h3',p.preview ? p.sheets ? '对方公开队表' : '对方公开阵容' : '对方在场'));
   const enemy = el('div','','turnside enemy');
   enemy.append(...p.enemy.map(bar));
   s.append(enemy);
@@ -141,7 +141,11 @@ function stage(p) {
   if (p.known.length || p.previewList.length) {
     const details = el('details');
     details.append(el('summary','对方已公开的信息'));
-    if (p.previewList.length)
+    if (p.sheets) {
+      const sheet = el('div','','turnside enemy');
+      sheet.append(...p.previewList.map(bar));
+      details.append(el('p','赛前公开队表','muted'),sheet);
+    } else if (p.previewList.length)
       details.append(el('p','选出前预览　'+p.previewList.map(x => x.title+' '+x.detail).join(' / '),'muted'));
     const seen = el('div','','turnside enemy');
     seen.append(...p.known.map(bar));details.append(seen);s.append(details);
@@ -246,6 +250,7 @@ function positionView(p) {
   choices = Array(p.menus.length).fill(null);teamOrder = [];
   $('setup').hidden = true;$('arena').hidden = false;$('leave').hidden = false;
   $('context').textContent = '第 '+format()[3]+' 世代　'+$('format').selectedOptions[0].text+'　/　'+$('level').selectedOptions[0].text;
+  if (p.series) $('context').textContent += '　/　第 '+(p.series.games+1)+' 局　我方 '+p.series.p1+' 比 '+p.series.p2+' 对方';
   $('heading').textContent = p.preview ? '选择首发' : '第 '+p.turn+' 回合'+(p.forced ? '　换人' : '');
   $('progress').textContent = p.error ? '裁判要求重新选择，可用指令已更新。' : '';
   showError();
@@ -333,7 +338,9 @@ function message({data}) {
     position = null;busy = false;playing = false;automate(false);
     const result = data.result;
     const winner = result.winner === 'p1' ? '我方获胜' : result.winner ? '对手获胜' : result.truncated ? '已达回合上限' : '平局';
-    $('heading').textContent = winner+'　·　第 '+result.turn+' 回合';
+    $('heading').textContent = result.series ? winner+'　·　'+result.series.p1+' 比 '+result.series.p2 :
+      winner+'　·　第 '+result.turn+' 回合';
+    if (result.series) $('context').textContent = $('format').selectedOptions[0].text+'　/　系列赛结束';
     $('orders').replaceChildren();$('stage').replaceChildren(el('h2','本局结束'),el('p','可以导出本局玩家视角记录。','muted'));
     $('progress').textContent = '';
     $('buttons').hidden = true;$('leave').hidden = true;$('again').hidden = false;

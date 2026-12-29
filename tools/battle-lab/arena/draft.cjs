@@ -60,7 +60,10 @@ function loadout(r,sp,validator,index) {
       'quickclaw','brightpowder','mysticwater','magnet'].filter(allowed);
     if (items.length) set.item = items[index%items.length];
     if (set.ability === 'poisonheal' && allowed('toxicorb')) set.item = 'toxicorb';
-    if (validator.ruleTable.maxLevel === 5 && gen >= 5) set.item = index%3 ? 'eviolite' : 'oranberry';
+    if (validator.ruleTable.maxLevel === 5 && gen >= 5) {
+      if (!validator.ruleTable.has('itemclause')) set.item = index%3 ? 'eviolite' : 'oranberry';
+      else if (index<2) set.item = index ? 'oranberry' : 'eviolite';
+    }
   }
   const {maxLevel,maxTotalLevel,pickedTeamSize,maxTeamSize} = validator.ruleTable;
   // A legal preview can have illegal bring-N subsets (e.g. Nintendo Cup).

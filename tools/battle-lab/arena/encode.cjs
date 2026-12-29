@@ -109,12 +109,17 @@ function likelyAbility(sp) {
   return list[0] || '';
 }
 
-function estimate(sp,level,gen) {
+function estimate(sp,level,gen,nature) {
   const b = sp.baseStats, bulky = b.spe < 75;
   const value = (k,invest) => Math.floor((2*b[k]+(gen < 3 ? 93 : invest ? 94 : 32))*level/100) +
     (k === 'hp' ? level+10 : 5);
   const result = stats.map(k => value(k,k === 'spe' ? !bulky : k === (b.atk >= b.spa ? 'atk' : 'spa')));
-  if (gen >= 3) {
+  if (gen >= 3 && nature?.exists) {
+    for (const [i,k] of stats.entries()) {
+      if (k===nature.plus) result[i] = Math.floor(result[i]*1.1);
+      if (k===nature.minus) result[i] = Math.floor(result[i]*0.9);
+    }
+  } else if (gen >= 3) {
     const i = bulky ? b.atk >= b.spa ? 0 : 2 : 4;
     result[i] = Math.floor(result[i]*1.1);
   }
@@ -152,7 +157,8 @@ function encodeMon(r, seen, own, active, turn, onField, evidence) {
   if (!own && !seen) return pad([],MON);
   const {dex,gen} = r, details = own?.details || seen.details, sp = dex.species.get(species(details));
   if (!sp.exists) throw Error('Unknown species in observation: '+details);
-  const level = +(details.match(/, L(\d+)/)?.[1] || 100), guess = estimate(sp,level,gen);
+  const level = +(details.match(/, L(\d+)/)?.[1] || 100);
+  const guess = estimate(sp,level,gen,seen?.nature && dex.natures.get(seen.nature));
   if (evidence && onField) refineSpeed(r,evidence.field,evidence.own,seen,guess);
   const condition = own?.condition || seen.condition;
   const [hpText,status] = condition.split(' '), [n,d] = hpText.split('/').map(Number);
@@ -197,7 +203,7 @@ function encodeMon(r, seen, own, active, turn, onField, evidence) {
     const struggle = last === 'struggle' && recent.at(-2) === last;
     const possible = struggle ? ['struggle'] : shown.filter(n => n !== 'struggle');
     known = (1 << possible.length)-1;
-    if (!struggle) {
+    if (!struggle && !seen.sheet) {
       for (const name of prior(r,sp)) if (possible.length < 4 && !possible.includes(name)) possible.push(name);
     }
     moves = possible.map(name => {
@@ -212,7 +218,7 @@ function encodeMon(r, seen, own, active, turn, onField, evidence) {
   const out = [sp.num,level,hp,max,...stat,type(typing[0]),type(typing[1]),
     abilityCode(dex,ability),item ? dex.items.get(item).num : 0,
     ...boosts(b),b?.accuracy || 0,b?.evasion || 0,number(statuses,status),flags,
-    type(own?.terastallized || seen?.tera),type(own?.teraType),sp.weighthg || 0,lastId,known,
+    type(own?.terastallized || seen?.tera),type(own?.teraType || seen?.teraType),sp.weighthg || 0,lastId,known,
     ...transform(dex,sp,item,level,stat,active),...moves.flat()];
   return pad(out,MON);
 }
