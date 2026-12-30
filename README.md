@@ -54,7 +54,11 @@ node tools/serve_pokedex.cjs
 
 此前 v0.2 设计：少年小智从真新镇出发，保留经典旅途与组织事件，在后续周目跨多年成长为青年。政府、联盟与地区组织的政治冲突逐步深入。参见 [剧情方向](docs/19-narrative-direction.md)、[经典开场与人物成长](docs/20-cast-and-opening.md)、[年代与政治结构](docs/21-era-and-political-arc.md)、[经典起点及历史参照研究](research/narrative/2026-09-20-classic-era-review.md)。上一稿的青年研究站助手与救援车开场已撤下。少年小智与皮卡丘的开场已部分落地，后续跨年成长、政治主线与完整动画演出仍未实现，也没有声称已通关全部参考改版或看完全部动画。小智三个年龄阶段的 [美术规格](docs/23-ash-age-design.md) 已起草；本轮新增少年立绘初版；完整行走图与年龄阶段动画仍未完成，地图上仍用占位像素。
 
-## 离线挑战对战 AI
+## 挑战对战 AI
+
+[进入公开挑战页](https://omni-battle-lab.rosy-quail-2713.chatgpt.site) · [VGC 三局两胜](https://omni-battle-lab.rosy-quail-2713.chatgpt.site/#format=gen9championsvgc2026regmabo3&level=2) · [自愿提交与撤回](docs/battle-community.md) · [本地分赛制资料库](docs/battle-corpus.md)
+
+赛前会列出出战人数、等级、队表可见范围和主要条款。对战在浏览器运行，公开页仅在打完后经玩家明确同意才接收研究记录。以下命令可生成完全离线的版本。
 
 可从第 1 至第 9 世代的 205 个赛制中选择，使用自动分配的阵容或导入自己的队伍。AI 自动选队、携带道具、安排首发和每回合指令。NPC 会在玩家输入前锁定行动。单打、双打和三打都可手动对战或全程托管。19 个赛制的专家阵容经过赛前循环赛筛选。
 

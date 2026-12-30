@@ -15,6 +15,49 @@ const {encode,types,PARTY,MON} = require('../tools/battle-lab/arena/encode.cjs')
 const seed = [10,20,30,40];
 const mon = (species,ability,moves,item='') => ({species,ability,moves,item,level:100,evs:{hp:4,atk:252,spe:252}});
 const config = (teams,format='gen4ou') => ({teams,format,seed,arena:true});
+test('masked previews and later formes never infer species from an opponent nickname', () => {
+  const {opponent} = require('../tools/battle-lab/arena/scout.cjs');
+  for (const name of ['Urshifu','PRIVATE','Whimsicott']) {
+    const {foe} = scout({side:'p2',history:[
+      '|poke|p1|Whimsicott, L50|','|poke|p1|Urshifu-*, L50|','|poke|p1|Zacian, L50|',
+      '|switch|p1a: '+name+'|Urshifu-Rapid-Strike, L50|100/100',
+      '|switch|p1b: X|Zacian, L50|100/100','|detailschange|p1b: X|Zacian-Crowned, L50',
+    ]});
+    assert.deepEqual(opponent(foe,2,false).map(x=>x.details),
+      ['Urshifu-Rapid-Strike, L50','Zacian-Crowned, L50','Whimsicott, L50']);
+  }
+});
+test('preflight resolves inherited clauses and respects open team sheet rules', () => {
+  const {briefing} = require('../tools/battle-lab/arena/menu.cjs');
+  const p = rules('gen9championsvgc2026regmabo3').profile;
+  assert(Object.isFrozen(p));
+  assert.deepEqual([p.width,p.bring,p.bestOf,p.itemClause,p.sheets,p.fixed],[2,4,3,true,'open',50]);
+  assert.equal(rules('gen9championsvgc2026regma').sheets,'optional');
+  assert.equal(rules('gen9vgc2025regi').restricted,2);
+  assert.match(briefing(p).join(' '),/三局两胜.*公开队表/);
+  assert.equal(rules('gen9ou').sleepMovesBanned,true);
+  assert.equal(rules('gen8ou').dynamaxBanned,true);
+  assert.equal(rules('gen9nationaldex').teraBanned,true);
+});
+
+test('Nintendo Cup preview reserves a legal level budget, including for imported teams', () => {
+  for (const format of ['gen1nc1997','gen2nc2000']) {
+    const teams = structuredClone(library(format).slice(0,2));
+    teams[0].forEach((m,i) => { m.level = i < 4 ? 55 : 50; });
+    const env = new BattleEnvironment(config(teams,format));
+    try {
+      const p = env.observe('p1');
+      assert.equal(rules(format).sleepClause,true);
+      assert(!advertised(p,'team 123'));
+      assert(advertised(p,'team 156'));
+      const a = createPolicy(88)(p);
+      assert.match(a.id,/5/);
+      assert.match(a.id,/6/);
+      assert(advertised(p,a.id));
+      assert.deepEqual(env.step({p1:a.id,p2:createPolicy(89)(env.observe('p2')).id}).accepted,{p1:true,p2:true});
+    } finally { env.close(); }
+  }
+});
 function paired(a,b,run) {
   const x = new BattleEnvironment(a), y = new BattleEnvironment(b);
   try { run(x,y); } finally { x.close(); y.close(); }

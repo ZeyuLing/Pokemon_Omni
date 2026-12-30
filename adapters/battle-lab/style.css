@@ -10,14 +10,14 @@ body { min-width:0; overflow-wrap:anywhere }
 .wrap { width:min(1120px,92%); margin-inline:auto }
 header { color:white; background:var(--ink); border-bottom:4px solid #41c9ad }
 .bar,.row,.pagehead { display:flex; align-items:center; justify-content:space-between; gap:.75rem; flex-wrap:wrap }
-.bar { min-height:4.25rem; padding:.65rem 0 }
+.bar { min-height:3.8rem; padding:.65rem 0 }
 .brand,.offline,.group { display:flex; flex-wrap:wrap; align-items:center; gap:.55rem }
 .brand svg { color:#7fe7cc }
 .brand strong { font:800 1.4rem/1.2 system-ui; letter-spacing:.1em }
 .brand span { border-left:1px solid #63757d; margin-left:.3rem; padding-left:.9rem; font-weight:600 }
 .offline { color:#d2f9ee; font-size:.9rem }
 .offline::before { width:.55em; height:.55em; content:''; border-radius:50%; background:#61e5be }
-.pagehead { margin:clamp(1.25rem,3.5vw,2.8rem) 0 1rem }
+.pagehead { margin:clamp(1rem,2.5vw,1.6rem) 0 1rem }
 .kicker,.no,.tag { font:700 .8rem/1.5 ui-monospace,Consolas,monospace; letter-spacing:.07em; color:var(--teal) }
 h1 { font-size:clamp(1.65rem,3vw,2.3rem); letter-spacing:-.025em; line-height:1.35; margin-top:.3rem }
 h1:focus { outline:none }
@@ -28,8 +28,9 @@ h3 { font-size:1rem }
 .panel,dialog { background:var(--paper); border:1px solid #cdd9d5; border-radius:.85rem; padding:clamp(1rem,2.15vw,1.65rem); min-width:0 }
 .settings { border-top:4px solid var(--teal) }
 .row { margin-bottom:1rem }
+.setup-title { margin-bottom:0 }
 fieldset { border:0; padding:0; margin:0; min-width:0 }
-legend,label { font-size:.95rem; display:block; font-weight:650; padding:1.25rem 0 .5rem }
+legend,label { font-size:.95rem; display:block; font-weight:650; padding:1rem 0 .45rem }
 button,select,textarea { background:#fff; max-width:100%; min-width:0; min-height:44px; font:inherit; color:inherit; border:1px solid #809793; border-radius:.48rem; padding:.55rem .85rem }
 button,select,summary { cursor:pointer }
 button { font-weight:600; font-size:.94rem; line-height:1.45; transition:background .15s }
@@ -37,9 +38,13 @@ button:enabled:hover { background:#e5f1eb; border-color:#11685f }
 button:disabled { color:#5e6f73; background:#ebefee; border-color:#cedbd7; cursor:default }
 button.primary:enabled,button[aria-pressed=true] { background:var(--teal); border-color:var(--teal); color:white }
 button.primary:enabled:hover,button[aria-pressed=true]:hover { background:#084b47 }
-button.large { width:100%; font-size:1.04rem; padding:.85rem; margin:1.55rem 0 1rem }
+button.large { width:100%; font-size:1.04rem; padding:.85rem; margin:1.05rem 0 .7rem }
 :focus-visible { outline:3px solid #a44500; outline-offset:3px }
 select,textarea { width:100% }
+select { appearance:none; padding-right:2rem; background:linear-gradient(45deg,transparent 50%,var(--teal) 50%) right 1.17rem center / .35rem .35rem no-repeat,linear-gradient(135deg,var(--teal) 50%,transparent 50%) right .83rem center / .35rem .35rem no-repeat,#fff }
+#brief { color:#294b52; margin:.8rem 0 0; padding:.75rem .9rem; border-left:3px solid var(--teal); background:#eff7f4; font-size:.9rem }
+#brief p { margin-top:.25rem }
+#brief strong { color:var(--teal); font-size:1rem }
 textarea { resize:vertical; font: .94rem/1.6 monospace }
 #generations { display:grid; gap:.38rem; grid-template-columns:repeat(3,minmax(0,1fr)) }
 #generations button { padding:.25rem; font: bold 1rem/1.2 ui-monospace,monospace }
@@ -87,6 +92,12 @@ dialog { width:min(24rem,92%); color:var(--ink) }
 dialog::backdrop { background:#071e29aa }
 dialog p { margin:1rem 0 }
 footer { padding:1.65rem 0 2.6rem }
+@media (min-width:48rem) {
+  .action { display:grid; grid-template-columns:minmax(0,1fr) auto minmax(9rem,11rem); gap:.6rem; align-items:center }
+  .action label { padding:0 }
+  .action > .choices,.action > details { grid-column:1/-1; margin:.35rem 0 }
+  .action > .choices:has(>button:nth-child(4):last-child) { grid-template-columns:repeat(2,minmax(0,1fr)) }
+}
 @media (max-width:53rem) {
   .grid,#arena { grid-template-columns:1fr }
   .settings { display:grid; grid-template-columns:minmax(0,1fr); gap:.2rem }

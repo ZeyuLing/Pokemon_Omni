@@ -1,5 +1,6 @@
 'use strict';
 const $ = id => document.getElementById(id);
+const community = /* COMMUNITY */ null;
 const el = (tag,text='',style='') => {
   const node = document.createElement(tag);
   if (style) node.className = style;
@@ -66,6 +67,8 @@ function setupState() {
 function refresh() {
   showError();
   generated = '';
+  const lines = formats.find(([id])=>id===format())[2];
+  $('brief').replaceChildren(...lines.map((line,i) => el(i ? 'p' : 'strong',line)));
   ++token;
   if (!isManual()) {
     $('progress').textContent = '正在按赛制校验阵容…';
@@ -104,7 +107,7 @@ $('start').onclick = () => {
   $('history').replaceChildren();
   $('rawLog').textContent = '';
   $('progress').textContent = '正在准备对战…';
-  engine.postMessage({kind:'start',format:format(),level:Number($('level').value),
+  engine.postMessage({kind:'start',format:format(),level:Number($('level').value),capture:!!community,
     raw:isManual() ? $('raw').value : generated});
 };
 
@@ -161,12 +164,24 @@ function updateSubmit() {
 }
 function preview(p) {
   const list = el('div','','choices');
+  const budget = el('p','','muted');
+  const total = order => order.reduce((sum,i)=>sum+p.team[i].level,0);
+  // Only suggest picks which still allow a complete legal lineup.
+  function fits(i) {
+    if (!p.maxTotalLevel) return true;
+    const chosen = [...teamOrder,i];
+    const rest = p.team.map((m,k)=>k).filter(k=>!chosen.includes(k))
+      .sort((a,b)=>p.team[a].level-p.team[b].level);
+    return total(chosen.concat(rest.slice(0,p.bring-chosen.length))) <= p.maxTotalLevel;
+  }
   const update = () => {
+    if (p.maxTotalLevel) budget.textContent = '上场总等级 '+total(teamOrder)+' / '+p.maxTotalLevel;
     [...list.children].forEach((b,i) => {
       const pos = teamOrder.indexOf(i), mon = p.team[i];
       b.setAttribute('aria-pressed',String(pos !== -1));
+      b.disabled = pos === -1 && teamOrder.length < p.bring && !fits(i);
       b.replaceChildren(el('b',(pos === -1 ? '' : (pos+1)+' · ')+mon.title+' '+mon.detail),
-        el('span',text([mon.ability,mon.item])),el('span',mon.moves.join(' / ')));
+        el('span',text([p.maxTotalLevel && 'Lv.'+mon.level,mon.ability,mon.item])),el('span',mon.moves.join(' / ')));
     });
     updateSubmit();
   };
@@ -176,9 +191,11 @@ function preview(p) {
     else { showError('已选满，先点已选成员取消，再换人。'); return; }
     showError();update();
   })));
-  $('orders').append(el('h2','按出场顺序选 '+p.bring+' 只'),list,button('按阵容顺序补齐',()=>{
+  $('orders').append(el('h2','按出场顺序选 '+p.bring+' 只'));
+  if (p.maxTotalLevel) $('orders').append(budget);
+  $('orders').append(list,button('按阵容顺序补齐',()=>{
     for (let i=0;i<p.team.length && teamOrder.length<p.bring;++i)
-      if (!teamOrder.includes(i)) teamOrder.push(i);
+      if (!teamOrder.includes(i) && fits(i)) teamOrder.push(i);
     showError();update();
   }));
   update();
@@ -219,7 +236,7 @@ function order(p,i) {
         if (x.target) {
           const ally = x.target<0, at = Math.abs(x.target)-1;
           const name = (ally ? p.team : p.enemy)[at]?.title || '空位';
-          label += ' → '+(ally ? '我' : '敌')+(at+1)+' '+name;
+          label += ' · '+(ally ? '我' : '敌')+(at+1)+' '+name;
         }
         help = text([types[x.type] || x.type,x.base && '威力 '+x.base,x.pp != null && 'PP '+x.pp]);
       } else if (x.kind==='switch' || x.kind==='revive') {
@@ -268,7 +285,7 @@ function choose(id) {
   clearTimeout(timer);
   busy = true;updateSubmit();showError();
   $('progress').textContent = '裁判结算中…';
-  engine.postMessage({kind:'choose',id});
+  engine.postMessage({kind:'choose',id,auto:automatic});
 }
 $('submit').onclick = () => choose(position.preview ? 'team '+teamOrder.map(n=>n+1).join('') : choices.join(', '));
 $('assist').onclick = () => choose('assist');
@@ -289,10 +306,11 @@ $('cancel').onclick = () => $('confirm').close();
 $('confirm').onclose = schedule;
 $('quit').onclick = () => { automate(false);$('confirm').close();home(); };
 function home() {
+  community?.reset();
   playing = false; position = null;busy = false;
   automate(false);
   $('setup').hidden = false;$('arena').hidden = true;$('leave').hidden = true;
-  $('context').textContent = 'BATTLE LAB　/　01';
+  $('context').textContent = 'BATTLE LAB';
   $('heading').textContent = '挑战对战 AI';
   $('heading').focus();showError();
   init(true);
@@ -314,8 +332,8 @@ function message({data}) {
   }
   switch (data.kind) {
   case 'ready': {
-    const chosen = format() || 'gen9ou';
     formats = data.formats;
+    const chosen = format() || community?.initial(formats) || 'gen9ou';
     $('generations').replaceChildren(...Array.from({length:9},(_,i)=>{
       const b = button(String(i+1),()=>selectGen(i+1),i===8);
       b.setAttribute('aria-label','第 '+(i+1)+' 世代');
@@ -335,6 +353,7 @@ function message({data}) {
   case 'invalid':
     busy = false;showError(data.message);$('progress').textContent = '';automate(false);break;
   case 'end': {
+    community?.finish(data.tape);
     position = null;busy = false;playing = false;automate(false);
     const result = data.result;
     const winner = result.winner === 'p1' ? '我方获胜' : result.winner ? '对手获胜' : result.truncated ? '已达回合上限' : '平局';

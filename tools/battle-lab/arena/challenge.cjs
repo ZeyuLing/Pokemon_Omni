@@ -7,16 +7,19 @@ const {parseArgs} = require('node:util');
 const {randomBytes} = require('node:crypto');
 const {createInterface} = require('node:readline/promises');
 const {BattleEnvironment} = require('../environment.cjs');
-const {Dex,Teams} = require('../reference.cjs');
+const {Teams} = require('../reference.cjs');
 const {chooseOpponent,createPolicy} = require('./agent.cjs');
-const {advertised} = require('./menu.cjs');
+const {rules,briefing,advertised} = require('./menu.cjs');
+const {encodeTeam,encodeAction} = require('./recording.cjs');
 
 const draw = () => randomBytes(4).readUInt32LE(0);
 
-async function game({format,human,cpu,level,ask,show,series}) {
+async function game({format,human,cpu,level,ask,show,series,tape}) {
+  const seed = Array.from({length:4},() => draw()>>>16);
   const env = new BattleEnvironment({arena:true,format,teams:[human,cpu],
-    seed:Array.from({length:4},() => draw()>>>16),maxTurns:1000});
-  const ai = createPolicy(draw(),level);
+    seed,maxTurns:1000});
+  const policy = draw(), ai = createPolicy(policy,level);
+  const steps = [];
   let cursor = 0;
   try {
     for (;;) {
@@ -24,17 +27,31 @@ async function game({format,human,cpu,level,ask,show,series}) {
       const locked = ai(opponent);
       show(player.history.slice(cursor).join('\n'));
       cursor = player.history.length;
-      if (player.terminated || player.truncated) return env.result();
+      if (player.terminated || player.truncated) {
+        const result = env.result();
+        if (tape && player.terminated) {
+          if (tape.team === undefined) {
+            try { tape.team = encodeTeam(format,human,env.configuration().teams[0]); }
+            catch { tape.team = null; } // Unsupported imports stay local.
+          }
+          tape.games.push({seed,policy,steps,turn:result.turn,winner:result.winner});
+        }
+        return result;
+      }
       const choices = {};
+      let aided = 0;
       if (locked) choices.p2 = locked.id;
       if (player.actions.length) {
         let input;
         do {
-          input = await ask(player,series);
+          const reply = await ask(player,series);
+          aided = reply?.aided || 0;
+          input = reply?.id ?? reply;
           if (input === null || input === 'quit') return {reason:'quit'};
         } while (!advertised(player,input));
         choices.p1 = input;
       }
+      if (tape) steps.push([aided,encodeAction(player,choices.p1),encodeAction(opponent,choices.p2)]);
       env.step(choices);
     }
   } finally { env.close(); }
@@ -48,21 +65,24 @@ function standing(bestOf,results) {
   return {bestOf,games:results.length,p1,p2,ties,winner,ended:!!winner || results.length===bestOf};
 }
 
-async function challenge({format,team,level=2,ask,show}) {
-  const cpu = chooseOpponent(format,draw(),level).team;
+async function challenge({format,team,level=2,ask,show,onComplete}) {
+  const {bestOf} = rules(format);
+  const roster = draw(), cpu = chooseOpponent(format,roster,level).team;
   const human = team || chooseOpponent(format,draw()).team;
-  const rules = Dex.formats.getRuleTable(Dex.formats.get(format));
-  const bestOf = +(rules.valueRules.get('bestof') || 1);
+  const tape = onComplete ? {format,level,roster,games:[]} : null;
   const results = [];
   // Keep both full rosters fixed. A fresh game starts with a new independent
   // battle seed, public team sheets if required, and a new bring-N selection.
   while (results.length<bestOf) {
     const series = bestOf>1 ? Object.freeze(standing(bestOf,results)) : undefined;
     if (series) show('|series|'+(series.games+1)+'|'+series.p1+'|'+series.p2);
-    const result = await game({format,human,cpu,level,ask,show,series});
-    if (!result.terminated || bestOf===1) return result;
+    const result = await game({format,human,cpu,level,ask,show,series,tape});
+    if (!result.terminated) return result;
     results.push(result);
     const score = standing(bestOf,results);
+    // A completed first map must not reveal a locked roster during a series.
+    if (score.ended && tape && tape.team !== null) onComplete(tape);
+    if (bestOf===1) return result;
     if (score.ended) return {...result,series:score,winner:score.winner,reason:score.winner ? 'win' : 'draw'};
   }
   throw Error('Invalid series length');
@@ -100,6 +120,7 @@ async function main() {
   }
   const ui = createInterface({input:process.stdin,output:process.stdout});
   try {
+    console.log(briefing(rules(v.format)).join('\n'));
     console.log('你是 p1。输入菜单中的指令，输入 quit 退出。');
     const result = await challenge({format:v.format,team,level:+v.level,show:line => { if (line) console.log(line); },
       ask:async view => {

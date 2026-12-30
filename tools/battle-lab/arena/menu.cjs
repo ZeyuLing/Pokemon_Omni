@@ -8,10 +8,43 @@ function rules(id) {
   const f = Dex.formats.get(id);
   if (!f.exists || f.id !== id || f.team || !widths[f.gameType]) throw Error('Unsupported bring-your-own-team format: ' + id);
   const table = Dex.formats.getRuleTable(f), dex = Dex.forFormat(f);
-  const r = {id, dex, gen: dex.gen, width: widths[f.gameType], bring: table.pickedTeamSize,
-    sleepClause: table.has('sleepclausemod')};
+  // Resolve inherited clauses once before team generation. Keep the public
+  // brief serializable and independent of either trainer's party or actions.
+  const sleepClause = table.has('sleepclausemod') || table.has('stadiumsleepclause');
+  const profile = Object.freeze({
+    id, gen:dex.gen, width:widths[f.gameType], bring:table.pickedTeamSize,
+    minTeam:table.minTeamSize, maxTeam:table.maxTeamSize, preview:table.has('teampreview'),
+    minLevel:table.minLevel, maxLevel:table.maxLevel, fixed:table.adjustLevel || 0,
+    ceiling:table.adjustLevelDown || 0, maxTotalLevel:table.maxTotalLevel || 0,
+    bestOf:Number(table.valueRules.get('bestof') || 1), sleepClause,
+    sleepMovesBanned:table.has('sleepmovesclause'), speciesClause:table.has('speciesclause'),
+    itemClause:table.has('itemclause'), restricted:table.has('limittworestricted') ? 2 :
+      table.has('limitonerestricted') ? 1 : 0,
+    sheets:table.has('forceopenteamsheets') ? 'open' : table.has('openteamsheets') ? 'optional' : 'closed',
+    teraBanned:table.has('terastalclause'), dynamaxBanned:table.has('dynamaxclause'),
+    monoType:table.has('sametypeclause'), monoColor:table.has('samecolorclause'),
+  });
+  const r = Object.freeze({...profile,profile,dex});
   formats.set(id, r);
   return r;
+}
+
+function briefing(p) {
+  const level = p.fixed ? '统一 Lv.'+p.fixed : p.ceiling ? '高于 Lv.'+p.ceiling+' 时下调' :
+    'Lv.'+p.minLevel+'–'+p.maxLevel;
+  const entry = p.minTeam === p.maxTeam ? p.maxTeam+' 只' : p.minTeam+'–'+p.maxTeam+' 只';
+  const team = p.bring ? '选 '+p.bring+' 只' : '全员出战';
+  const clauses = [p.speciesClause && '同种限一',p.itemClause && '道具不重复',
+    p.restricted && '受限宝可梦最多 '+p.restricted+' 只',p.monoType && '共用属性',p.monoColor && '同色',
+    p.maxTotalLevel && '上场总等级 ≤ '+p.maxTotalLevel,
+    p.sleepMovesBanned ? '禁用催眠招式' : p.sleepClause && '睡眠条款',
+    p.dynamaxBanned && '禁用极巨化',p.teraBanned && '禁用太晶化'];
+  const info = p.sheets === 'open' ? '公开队表' : p.preview ? '预览阵容，隐藏配招' : '无赛前预览';
+  return [
+    [['','单打','双打','三打'][p.width],p.bestOf === 3 ? '三局两胜' : '单局',level].join(' · '),
+    ['报名 '+entry,team,info].join(' · '),
+    clauses.filter(Boolean).join(' · '),
+  ].filter(Boolean);
 }
 
 function targets(kind, width, actor) {
@@ -41,9 +74,10 @@ function switchCount(request) {
 // disclose trapping, hidden disables or another player's committed choices.
 function menus(request, format) {
   if (!request || request.wait) return [];
-  const {width, dex} = rules(format), team = request.side.pokemon;
+  const {width, dex, maxTotalLevel} = rules(format), team = request.side.pokemon;
   if (request.teamPreview) return [{kind:'team', count:team.length,
-    bring:Math.min(team.length,request.maxChosenTeamSize || team.length)}];
+    bring:Math.min(team.length,request.maxChosenTeamSize || team.length),
+    ...(maxTotalLevel ? {maxTotalLevel,levels:team.map(m => +(m.details.match(/, L(\d+)/)?.[1] || 100))} : {})}];
   const forced = request.forceSwitch, required = switchCount(request);
   return Array.from({length:width}, (_,i) => {
     const mon = team[i], a = request.active?.[i], options = [];
@@ -99,8 +133,10 @@ function advertised(view, command) {
   if (!actions.length || typeof command !== 'string') return false;
   if (actions[0].kind === 'team') {
     const slots = command.slice(5);
-    return command.startsWith('team ') && /^[1-6]+$/.test(slots) && slots.length === actions[0].bring &&
-      new Set(slots).size === slots.length && [...slots].every(x => +x <= actions[0].count);
+    const {bring,count,maxTotalLevel,levels} = actions[0];
+    return command.startsWith('team ') && /^[1-6]+$/.test(slots) && slots.length === bring &&
+      new Set(slots).size === slots.length && [...slots].every(x => +x <= count) &&
+      (!maxTotalLevel || [...slots].reduce((sum,x)=>sum+levels[x-1],0) <= maxTotalLevel);
   }
   const tokens = command.split(', ');
   if (tokens.length !== actions.length) return false;
@@ -108,4 +144,4 @@ function advertised(view, command) {
   return parts.every(Boolean) && compatible(parts) && (!view.request.forceSwitch ||
     parts.filter(p => ['switch','revive'].includes(p.kind)).length === switchCount(view.request));
 }
-module.exports = {rules, menus, advertised, compatible, switchCount};
+module.exports = {rules, briefing, menus, advertised, compatible, switchCount};

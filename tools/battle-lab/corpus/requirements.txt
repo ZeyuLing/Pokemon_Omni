@@ -1,0 +1,3 @@
+duckdb==1.4.4
+ijson==3.4.0.post0
+requests==2.32.3

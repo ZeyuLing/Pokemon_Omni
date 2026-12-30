@@ -1,0 +1,17 @@
+<section id="contribute" hidden aria-labelledby="research">
+  <h3 id="research">把这场对战分享给研究团队</h3>
+  <p id="counts" class="muted"></p>
+  <div id="proposal">
+    <p>记录包含赛制、双方完整阵容与配置、操作、辅助标记、随机种子和结果。导入的队伍也会包含未上场成员。</p>
+    <p>记录不含昵称、聊天或粘贴原文。只有项目团队可查看，用于复盘、评测和经审核的模型训练。</p>
+    <details><summary>查看待提交数据</summary><pre id="inspect" tabindex="0"></pre></details>
+    <label class="consent"><input type="checkbox" id="allow">我同意将本场记录用于上述研究</label>
+    <button type="button" id="send" disabled>提交本场记录</button>
+  </div>
+  <p id="sent" role="status"></p>
+  <div id="proof" hidden>
+    <p>请保存撤回码。返回组队后，仍可在页底凭此码撤回。</p>
+    <code id="receipt"></code>
+    <div class="group"><button id="copy" type="button">复制撤回码</button><button id="undo" type="button">撤回本场</button></div>
+  </div>
+</section>

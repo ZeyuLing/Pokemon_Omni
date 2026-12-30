@@ -96,6 +96,29 @@ static int pair_bonus(const Mon *m, const Mon *partner) {
     return bonus;
 }
 
+/* A level cap applies to the selected subset, not to every registered member.
+ * Reserve enough budget for the cheapest remaining legal completion before
+ * scoring each candidate. With at most six members no allocation is needed. */
+static int fits_budget(const View *v, int mask, int count) {
+    int i, left = v->max_total_level;
+    if (!left || count > v->bring) return 1;
+    for (i = 0; i < AI_PARTY; ++i) {
+        if (mask & (1 << i)) left -= v->side[0].mon[i].level;
+    }
+    while (count++ < v->bring) {
+        int cheapest = -1;
+        for (i = 0; i < AI_PARTY; ++i) {
+            const Mon *m = &v->side[0].mon[i];
+            if (!m->species || (mask & (1 << i))) continue;
+            if (cheapest < 0 || m->level < v->side[0].mon[cheapest].level) cheapest = i;
+        }
+        if (cheapest < 0) return 0;
+        left -= v->side[0].mon[cheapest].level;
+        mask |= 1 << cheapest;
+    }
+    return left >= 0;
+}
+
 /* Select the leads and bring-N subset against public preview species. Marginal
  * coverage keeps a second answer to the same threat from crowding out checks
  * to other threats. The full permutation is also usable for ordinary 6v6. */
@@ -126,6 +149,7 @@ int omni_ai_preview(const View *v, uint8_t order[AI_PARTY]) {
             const Mon *m = &v->side[0].mon[i];
             int score = 0;
             if (!m->species || (used & (1 << i))) continue;
+            if (!fits_budget(v,used | (1 << i),pos+1)) continue;
             for (j = 0; j < AI_PARTY; ++j)
                 score += max_i(0,match[i][j] - covered[j]) + match[i][j] / 3;
             if (pos < v->width) score += lead(m,v->width) * 5;

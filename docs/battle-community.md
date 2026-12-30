@@ -1,0 +1,49 @@
+# 公开挑战与对局复盘
+
+[打开挑战页](https://omni-battle-lab.rosy-quail-2713.chatgpt.site) · [第九世代 OU](https://omni-battle-lab.rosy-quail-2713.chatgpt.site/#format=gen9ou&level=2) · [VGC 三局两胜](https://omni-battle-lab.rosy-quail-2713.chatgpt.site/#format=gen9championsvgc2026regmabo3&level=2)
+
+## 开赛前
+
+选好赛制和强度后可复制链接，链接只带赛制编号和难度。可自动分配阵容，也可导入 Showdown 文本或 JSON 队伍。玩家能检查赛制概要和自己的完整队伍。导入不符合报名要求时，裁判会给出错误。
+
+[规则解析](../tools/battle-lab/arena/menu.cjs) 从锁定版本的裁判展开继承的条款，得到本场的只读规则。规则在生成阵容之前确定。选队器过滤禁用配置，按名额、道具、等级和受限成员数构造候选，整队再次验合法性。带入 6 只选 4 只时会分别选择首发与后排。总等级有限制时保留后续位置的最低等级预算。特殊机制依照当回合裁判给该玩家的合法菜单开放。普通可选公开队表局默认关闭分享，强制公开队表局只读已公布的信息。三局两胜整组沿用双方完整队伍，各局重新选出。没有联赛计时。
+
+[对战流程](../tools/battle-lab/arena/challenge.cjs) 在索取本轮玩家选择前锁定 NPC 指令。对战线程持有结算所需的完整状态，传给策略的只有本方视角。随机种子、对方指令和未展示配置不会作为当局策略输入。浏览器由挑战者控制，不能据此认证对战者身份、水平或排除改动客户端。这里不提供可信天梯。
+
+## 提交与撤回
+
+对局和推理运行在浏览器。离线文件没有收集功能。公开版默认也不提交，提前退出、未完系列赛、全托管或无法编码的导入配置没有提交入口。完成对战后，可先展开检查数据，勾选同意，再按“提交本场记录”。
+
+- 研究记录包括赛制、难度、版本、双方队伍的全部配置、每局种子、选择、辅助标记与胜负。未上场成员也包括在内。内置队用阵容索引与生成种子表示，自带队用结构化编号表示。没有粘贴原文、昵称或聊天。敏感战术请留在本机。
+- 研究库仅供项目方读取。应用表不记录 IP，托管平台可独立处理网络请求。站点没有公开读取对局的 API。浏览器生成 48 位十六进制撤回码，服务端只存摘要。请立即保存，离开本局后不会在浏览器保留副本。响应未确认时可原码重试。
+- 提交后可直接撤回，或到主页下方“对战数据与撤回”输入撤回码。持码即可请求删除。后续处理前须同步最新同意状态。已有的汇总与模型结果可能无法逐一撤销。
+
+## 发布构建
+
+使用锁定的依赖和 [AI 构建环境](battle-agent.md)。含 SQLite 的本地测试使用 Node 22.13 或更高版本，浏览器测试使用 Playwright 与 Chromium。
+
+```sh
+pnpm --dir tools/legality-reference install --frozen-lockfile --ignore-scripts --no-optional
+python3 tools/battle-lab/arena/build.py --arm
+node tools/battle-lab/arena/offline.cjs --community
+node build/battle-ai/community/build.mjs
+OMNI_FULL_REPLAY=1 node tests/battle-community.test.cjs
+node tests/battle-community-browser.cjs
+```
+
+`build/battle-ai/challenge.html` 可直接离线打开。`build/battle-ai/community/` 包含公开页、版本清单、Worker 和 [D1 迁移](../adapters/battle-lab/site/drizzle/0000_matches.sql)。线上以独立 Sites 工程发布，绑定 `DB`，只复制这部分构建输入。不要上传工作树、研究库、开发日志、私有凭证或 ROM。发布前核对 `revision.json` 中的 Worker 代码摘要和赛制表，升级后旧页面提交会收到版本冲突。保留旧构建对应源码以便复盘。
+
+## 研究准入
+
+收集器只接收同源、结构完整且明确同意的 JSON，限制 96,000 字节和全站每分钟 120 次新写入，按版本与对局摘要去重。提交凭据不能证明真人操作。全自动、托管回合、无效选择、终局后信息和程序生成的测试记录都不能作为真人选择标签。
+
+使用 Sites 所有者的数据库工具先核对 `DB.matches`。按 `model_projection.next_offset` 连续读取，直到最后一页为 `null`。将完整的结构化页对象组成 JSON 数组，暂存于受限本地目录。任何截断、缺页、重复编号、来源变化或导出期间表格变动都应重新拉取。工具有页数和长度限制，截断时降低每页行数。仍不完整时停止导入。含撤回码摘要的中间文件用完立即清理。
+
+```sh
+node tools/battle-lab/arena/community.cjs --pages pokemon_data/_staging/owner-pages.json
+node tools/battle-lab/arena/community.cjs --row "$row" --examples
+```
+
+第一条命令校验同意版本与内容摘要，再从头运行每一局，核对每个 NPC 指令、可见菜单、终局及系列赛结果。通过的记录放入 `pokemon_data/<赛制>/community/pending/`，审核索引位于 `pokemon_data/_sources/community.json`。完整快照中已消失的先前记录随同步清理，当前版本无法复验的记录不留在待审区。应用新构建前先用对应版本复盘旧记录。第二条命令的 `row` 指向上一步生成的单条待审 JSON，仅在复验后输出手动且被裁判接受的选择，以及该步行动前的单侧可见输入。
+
+这些记录不会自动训练。按[审核原则](battle-data-review.md)逐场检查异常、辅助和对局质量。后续实验按整场系列赛分组，隔离同局和重复队伍，保留独立评测集。与原策略使用相同阵容、换边和多随机种子对照，通过公平性、设备预算及跨赛制回归后才考虑更新。已有[公开回放](battle-corpus.md)的来源和许可单独管理。

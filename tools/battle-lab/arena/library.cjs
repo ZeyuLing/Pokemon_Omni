@@ -250,9 +250,8 @@ const cache = new Map();
 function library(format) {
   if (cache.has(format)) return cache.get(format);
   const r = rules(format), {gen,width,dex} = r, validator = new TeamValidator(format);
-  const table = validator.ruleTable, size = Math.min(6,table.maxTeamSize);
-  const quota = table.has('limittworestricted') ? 2 : table.has('limitonerestricted') ? 1 :
-    /ubers$|anythinggoes$/.test(format) ? 4 : 0;
+  const size = Math.min(6,r.maxTeam);
+  const quota = r.restricted || (/ubers$|anythinggoes$/.test(format) ? 4 : 0);
   function legal(text) {
     return text.trim().split(/\n+/).map(line => make(line,gen)).filter(set => {
       const mon = dex.species.get(set.species);
@@ -274,7 +273,7 @@ function library(format) {
         const mon = dex.species.get(set.species);
         const item = dex.items.get(set.item || ''), key = item.megaStone ? 'mega' : item.zMove ? 'z' : '';
         if (species.has(mon.num) || (key && limited.has(key)) ||
-            (table.has('itemclause') && item.id && items.has(item.id))) return;
+            (r.itemClause && item.id && items.has(item.id))) return;
         species.add(mon.num); items.add(item.id); limited.add(key);
         team.push(set);
       }
@@ -286,8 +285,8 @@ function library(format) {
       teams.push(team); seen.add(key);
     }
   }
-  if (table.has('sametypeclause') || table.has('samecolorclause')) {
-    const typed = table.has('sametypeclause');
+  if (r.monoType || r.monoColor) {
+    const typed = r.monoType;
     const groups = typed ? ['Water','Steel','Flying','Ground'] : ['Blue','Red','Green','Brown'];
     for (const group of groups) {
       const matches = mon => typed ? mon.types.includes(group) : mon.color === group;

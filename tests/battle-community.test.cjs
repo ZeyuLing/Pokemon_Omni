@@ -1,0 +1,130 @@
+'use strict';
+// Node 22.13+ after offline.cjs --community and community/build.mjs.
+const test=require('node:test');
+const assert=require('node:assert/strict');
+const {randomBytes}=require('node:crypto');
+const fs=require('node:fs');
+const path=require('node:path');
+const {preview}=require('./community-server.cjs');
+const {challenge}=require('../tools/battle-lab/arena/challenge.cjs');
+const {library}=require('../tools/battle-lab/arena/library.cjs');
+const {createPolicy}=require('../tools/battle-lab/arena/agent.cjs');
+const {ids}=require('../tools/battle-lab/arena/formats.cjs');
+const {rules}=require('../tools/battle-lab/arena/menu.cjs');
+const {replay,verifyRow,rowsFromPages,syncPages}=require('../tools/battle-lab/arena/community.cjs');
+
+async function capture(format,custom=false,mode=-1) {
+  const ai=createPolicy(2026,1);
+  const team=structuredClone(library(format)[0]);
+  if (custom) team.forEach((s,i)=>{s.name='PRIVATE'+i; s.comment='PRIVATE';});
+  let tape, n=0;
+  const result=await challenge({format,level:2,team,show(){},ask(view){
+    assert(!tape,'transcript disclosed before end');
+    return {id:ai(view).id,aided:mode<0 ? n++%3 : mode};
+  },onComplete(t){assert(!tape);tape=t;}});
+  assert(result.terminated,format);
+  assert(tape,'No tape for '+format);
+  assert(!JSON.stringify(tape).includes('PRIVATE'));
+  return tape;
+}
+test('no record for cancellation or a partial series',async()=>{
+  const format='gen9championsvgc2026regmabo3', ai=createPolicy(77);
+  const result=await challenge({format,level:2,ask:(v,score)=>score.games?'quit':ai(v).id,
+    show(){},onComplete(){assert.fail('released partial series');}});
+  assert.equal(result.reason,'quit');
+});
+test('structural limits, same-origin requests, consent, replay, retries and withdrawal',async()=>{
+  const s=await preview();
+  try {
+    const {CONSENT}=await import('../adapters/battle-lab/site/contract.mjs');
+    const tape=await capture('gen9ou',true);
+    const receipt=randomBytes(24).toString('hex');
+    const record={build:s.revision.build,receipt,consent:CONSENT,tape};
+    const count=()=>s.db.prepare('SELECT count(*) AS n FROM matches').get().n;
+    async function post(data,status,method='POST',origin=s.url) {
+      const response=await s.request(new Request(s.url+'/api/matches',{method,
+        headers:{Origin:origin,'Content-Type':'application/json'},body:data===null?undefined:JSON.stringify(data)}));
+      assert.equal(response.status,status);
+      assert(!JSON.stringify(await response.json()).includes(receipt));
+    }
+    await post(record,403,'POST','https://example.org');
+    await post(null,405,'GET');
+    await post({...record,consent:false},400);
+    await post({...record,build:'old'},409);
+    await post({...record,trainerName:'PRIVATE'},400);
+    await post({...record,tape:{...tape,team:'PRIVATE'}},400);
+    await post({...record,tape:{...tape,format:'__proto__'}},400);
+    await post({...record,tape:{...tape,chat:'a'.repeat(100000)}},400);
+    await post({...record,tape:await capture('gen4ou',false,2)},422);
+    assert.equal(count(),0);
+    await post(record,200);
+    await post(record,200);
+    await post({...record,receipt:randomBytes(24).toString('hex')},429);
+    assert.equal(count(),1);
+    const row=s.db.prepare('SELECT * FROM matches').get();
+    assert(!JSON.stringify(row).includes(receipt));
+    const report=await verifyRow(row,s.revision,true);
+    assert(report.acceptedManual>0 && report.acceptedManual===report.examples.length);
+    assert(report.examples.every(x=>!x.policy && !x.seed && !x.opponent && !x.team));
+    assert.equal(report.status,'pending-review');
+    await assert.rejects(()=>verifyRow({...row,tape:row.tape+' '},s.revision),/Corrupt/);
+    const bad=structuredClone(tape);
+    const step=bad.games[0].steps.find(x=>x[2].length);
+    step[2][0]=72;
+    assert.throws(()=>replay(bad),/NPC action/);
+    const owner={project_id:'test',binding_name:'DB',table_name:'matches',offset:0,has_more:false,
+      rows:[row],model_projection:{truncated:false,next_offset:null}};
+    assert.equal(rowsFromPages([owner]).length,1);
+    assert.throws(()=>rowsFromPages([{...owner,project_id:null}]),/Missing/);
+    assert.throws(()=>rowsFromPages([{...owner,has_more:true}]),/Incomplete/);
+    assert.throws(()=>rowsFromPages([{...owner,model_projection:{truncated:true}}]),/Incomplete/);
+    const root=fs.mkdtempSync(path.resolve('build/battle-ai/test-export-'));
+    try {
+      const file=path.join(root,row.format,'community','pending',row.id+'.json');
+      assert.deepEqual(await syncPages(root,[owner],s.revision),
+        {rows:1,verified:1,quarantined:0,approvedForTraining:0});
+      const pending=fs.readFileSync(file,'utf8');
+      assert(!pending.includes(row.receipt_hash));
+      assert.equal((await verifyRow(JSON.parse(pending),s.revision)).id,row.id);
+      await assert.rejects(()=>syncPages(root,[{...owner,project_id:'another',rows:[]}],s.revision),/Different/);
+      await assert.rejects(()=>syncPages(root,[{...owner,rows:[],model_projection:
+        {...owner.model_projection,truncated_values:1}}],s.revision),/Incomplete/);
+      assert.equal(fs.readFileSync(file,'utf8'),pending);
+      assert.equal((await syncPages(root,[{...owner,rows:[{...row,consent:'changed'}]}],s.revision)).quarantined,1);
+      assert(!fs.existsSync(file));
+      await syncPages(root,[owner],s.revision);
+      assert(fs.existsSync(file));
+      await syncPages(root,[{...owner,rows:[]}],s.revision);
+      assert(!fs.existsSync(file));
+    } finally { fs.rmSync(root,{recursive:true,force:true}); }
+    await post({receipt:randomBytes(24).toString('hex')},200,'DELETE');
+    assert.equal(count(),1);
+    await post({receipt},200,'DELETE');
+    await post({receipt},200,'DELETE');
+    assert.equal(count(),0);
+  } finally { s.close(); }
+});
+test('recorded library and imported teams reproduce results and all NPC choices',async()=>{
+  const {inspectTape}=await import('../adapters/battle-lab/site/contract.mjs');
+  const all=process.env.OMNI_FULL_REPLAY==='1';
+  const suite=all?ids:['gen1nc1997','gen2ou','gen3ou','gen4ou','gen5ou','gen6triples','gen7ou',
+    'gen8vgc2022','gen9championsvgc2026regmabo3','gen9vgc2025regi','gen9ou'];
+  const formats=Object.fromEntries(ids.map(f=>[f,rules(f).bestOf]));
+  const failed=[];
+  for (const fmt of suite) {
+    try {
+      const tape=await capture(fmt,true);
+      assert(Array.isArray(tape.team));
+      const counts=inspectTape(tape,formats);
+      const report=replay(tape);
+      assert(report.score.ended && counts.manual>0);
+      if (!all || fmt==='gen9ou') {
+        const built=await capture(fmt);
+        assert(Number.isInteger(built.team));
+        assert(replay(built).score.ended);
+      }
+    } catch(e) { failed.push(fmt+': '+e.message); }
+  }
+  assert.deepEqual(failed,[]);
+  console.log(suite.length,'formats verified');
+});

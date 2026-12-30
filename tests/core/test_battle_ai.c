@@ -225,6 +225,24 @@ static void doubles(void) {
     assert(chosen() == 0);
 }
 
+static void budget(void) {
+    uint8_t order[AI_PARTY];
+    int i, total = 0;
+    setup();
+    v.gen = 1;
+    v.bring = 3;
+    v.max_total_level = 155;
+    for (i=0; i<AI_PARTY; ++i) {
+        me[i] = fighter(AI_NORMAL,100);
+        me[i].level = i < 4 ? 55 : 50;
+    }
+    assert(omni_ai_preview(&v,order) == AI_PARTY);
+    for (i=0; i<v.bring; ++i) total += me[order[i]].level;
+    assert(total == 155);
+    v.max_total_level = 154;
+    assert(!omni_ai_preview(&v,order));
+}
+
 int main(void) {
     setup();
     assert(!omni_ai_choose(NULL,0,&d));
@@ -233,6 +251,7 @@ int main(void) {
     mechanics();
     decisions();
     doubles();
+    budget();
     printf("PASS: AI tactics and legal plans. View %zu bytes. Decision %zu bytes.\n",sizeof(v),sizeof(d));
     return 0;
 }

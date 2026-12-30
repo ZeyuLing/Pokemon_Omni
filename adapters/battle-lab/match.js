@@ -4,10 +4,32 @@
 const {challenge} = require('/lab/arena/challenge.cjs');
 const {createPolicy,chooseTeam,expertPool} = require('/lab/arena/agent.cjs');
 const {library} = require('/lab/arena/library.cjs');
-const {rules,advertised} = require('/lab/arena/menu.cjs');
+const {rules,briefing,advertised} = require('/lab/arena/menu.cjs');
 const {ids} = require('/lab/arena/formats.cjs');
 const {scout,species,opponent} = require('/lab/arena/scout.cjs');
 const {Dex,Teams} = require('/lab/reference.cjs');
+
+const equipment = {
+  leftovers:'吃剩的东西',choiceband:'讲究头带',choicescarf:'讲究围巾',choicespecs:'讲究眼镜',
+  lifeorb:'生命宝珠',lumberry:'木子果',focussash:'气势披带',toxicorb:'剧毒宝珠',rockyhelmet:'凸凸头盔',
+  heavydutyboots:'厚底靴',assaultvest:'突击背心',airballoon:'气球',blackglasses:'黑色眼镜',
+  boosterenergy:'驱劲能量',wellspringmask:'水井面具',safetygoggles:'防尘护目镜',covertcloak:'密探斗篷',
+  sitrusberry:'文柚果',clearamulet:'清净坠饰',mysticwater:'神秘水滴',weaknesspolicy:'弱点保险',
+  mentalherb:'心灵香草',powerherb:'强力香草',whiteherb:'白色香草',blacksludge:'黑色污泥',
+  dragonfang:'龙之牙',magnet:'磁铁',thickclub:'粗骨头',charcoal:'木炭',rustedsword:'腐朽的剑',
+  expertbelt:'达人带',eviolite:'进化奇石',oranberry:'橙橙果',quickclaw:'先制之爪',brightpowder:'光粉',
+  scizorite:'巨钳螳螂进化石',charizarditex:'喷火龙进化石 X',mawilite:'大嘴娃进化石',
+  metagrossite:'巨金怪进化石',manectite:'雷电兽进化石',diancite:'蒂安希进化石',alakazite:'胡地进化石',
+  electriumz:'电 Z',flyiniumz:'飞行 Z',rockiumz:'岩石 Z',psychiumz:'超能力 Z',
+};
+const effectsZh = {grassyterrain:'青草场地',mistyterrain:'薄雾场地',electricterrain:'电气场地',
+  psychicterrain:'精神场地',raindance:'下雨',sunnyday:'晴天',snow:'下雪',hail:'冰雹',sandstorm:'沙暴',
+  primordialsea:'大雨',desolateland:'大晴天',deltastream:'乱流'};
+function itemName(dex,id) {
+  if (!id) return '';
+  const item = dex.items.get(id);
+  return equipment[item.id] || item.name;
+}
 
 let current = null, running = false, previous;
 const draw = () => crypto.getRandomValues(new Uint32Array(1))[0];
@@ -22,7 +44,7 @@ function draft(format,token) {
   const roster = team.map(s => {
     const sp = dex.species.get(s.species);
     return {title:labels.species[sp.num] || sp.name,original:sp.name,types:sp.types,
-      item:s.item ? dex.items.get(s.item).name : '',detail:sp.forme || '',
+      item:itemName(dex,s.item),detail:sp.forme || '',
       ability:s.ability ? labels.abilities[dex.abilities.get(s.ability).num] || s.ability : '',
       moves:s.moves.map(name => labels.moves[dex.moves.get(name).num] || name)};
   });
@@ -45,7 +67,7 @@ function trainer(view,series) {
     return {
       title,original:sp.name,detail:sp.forme || '',level:+(m.details.match(/, L(\d+)/)?.[1] || 100),
       hp:m.condition || '',ability:ability(m.ability || m.baseAbility),
-      item:m.item ? dex.items.get(m.item).name : '',types:seen?.types || sp.types,
+      item:itemName(dex,m.item),types:seen?.types || sp.types,
       tera:m.terastallized || m.tera,teraType:m.teraType,nature:m.nature || '',
       boosts:seen?.boosts || {},moves:(m.moves || []).map(move),
     };
@@ -63,9 +85,10 @@ function trainer(view,series) {
   }));
   const effects = side => Object.entries(side.conditions).filter(([,n]) => n).map(([x]) => move(x));
   return {team,enemy,known,previewList,menus,series,sheets:!!foe.sheet,turn:view.turn,preview:!!view.request.teamPreview,
-    bring:view.actions[0].bring,forced:!!view.request.forceSwitch,error:view.error,
+    bring:view.actions[0].bring,maxTotalLevel:view.actions[0].maxTotalLevel || 0,
+    forced:!!view.request.forceSwitch,error:view.error,
     field:[field.weather === 'none' ? '' : field.weather,field.terrain,field.trickroom ? '戏法空间' : '',
-      ...effects(me).map(x=>'我方 '+x),...effects(foe).map(x=>'对方 '+x)].filter(Boolean)};
+      ...effects(me).map(x=>'我方 '+x),...effects(foe).map(x=>'对方 '+x)].filter(Boolean).map(x=>effectsZh[x] || x)};
 }
 
 function commentary(lines,dex) {
@@ -99,7 +122,7 @@ function commentary(lines,dex) {
   return out;
 }
 
-async function start({format,level,raw}) {
+async function start({format,level,raw,capture}) {
   if (running) return;
   running = true;
   try {
@@ -111,7 +134,9 @@ async function start({format,level,raw}) {
     function send(kind,body) {
       postMessage({kind,...body,notes:notes.splice(0),log:log.splice(0)});
     }
-    const result = await challenge({format,level,team,show(lines) {
+    let tape;
+    const onComplete = capture ? value => { tape = value; } : undefined;
+    const result = await challenge({format,level,team,onComplete,show(lines) {
       if (lines) {
         log.push(...lines.split('\n'));
         notes.push(...commentary(lines.split('\n'),dex));
@@ -119,26 +144,27 @@ async function start({format,level,raw}) {
     },ask(view,series) {
       const info = trainer(view,series);
       return new Promise(resolve => {
-        current = command => {
+        current = (command,auto) => {
+          const aided = command === 'assist' ? auto ? 2 : 1 : 0;
           if (command === 'assist') command = assistant(view).id;
           if (command !== 'quit' && !advertised(view,command)) {
             send('invalid',{message:'这组指令不能同时选择，请检查换入位置和特殊机制。'});
             return;
           }
           current = null;
-          resolve(command);
+          resolve(capture && command !== 'quit' ? {id:command,aided} : command);
         };
         send('position',{info});
       });
     }});
-    send('end',{result});
+    send('end',tape ? {result,tape} : {result});
   } finally { running = false; current = null; }
 }
 self.onmessage = async ({data}) => {
   try {
     if (data.kind === 'draft') draft(data.format,data.token);
     else if (data.kind === 'start') await start(data);
-    else if (data.kind === 'choose' && current) current(data.id);
+    else if (data.kind === 'choose' && current) current(data.id,data.auto);
   } catch (e) { postMessage({kind:'problem',message:e.message}); }
 };
-postMessage({kind:'ready',formats:ids.map(id => [id,Dex.formats.get(id).name])});
+postMessage({kind:'ready',formats:ids.map(id => [id,Dex.formats.get(id).name,briefing(rules(id))])});

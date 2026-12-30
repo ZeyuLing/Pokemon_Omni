@@ -16,7 +16,7 @@
 </div></header>
 <main class="wrap">
   <div class="pagehead">
-    <div><p class="kicker" id="context">BATTLE LAB　/　01</p>
+    <div><p class="kicker" id="context">BATTLE LAB</p>
     <h1 tabindex="-1" id="heading">挑战对战 AI</h1></div>
     <button id="leave" hidden>结束对战</button>
   </div>
@@ -24,12 +24,13 @@
   <p id="error" role="alert" hidden></p>
   <div id="setup" class="grid">
     <section class="panel settings">
-      <h2>对战设置</h2>
+      <div class="row setup-title"><h2>对战设置</h2><!-- INVITE --></div>
       <fieldset id="switches" disabled>
         <legend>规则世代</legend>
         <div id="generations" class="group"></div>
         <label for="format">赛制</label>
-        <select id="format"></select>
+        <select id="format" aria-describedby="brief"></select>
+        <div id="brief" role="status"></div>
         <label for="level">对手强度</label>
         <select id="level">
           <option value="2">专家　·　联合搜索</option>
@@ -37,7 +38,7 @@
           <option value="0">基础　·　即时收益</option>
         </select>
       </fieldset>
-      <button class="primary large" id="start" disabled>开始对战　→</button>
+      <button class="primary large" id="start" disabled>开始对战</button>
       <p class="muted">对手独立组队。每轮先锁定 AI 的行动，再等待你的指令。对局数据只在本机处理。</p>
     </section>
     <section class="panel roster" id="roster" aria-busy="true">
@@ -62,6 +63,7 @@
         <button id="assist">交给 AI 一回合</button>
         <button id="auto" aria-pressed="false">自动对战</button>
       </div>
+      <!-- SUBMISSION -->
       <button class="primary large" id="again" hidden>返回组队</button>
     </section>
     <aside class="panel journal">
@@ -76,6 +78,7 @@
     <div class="group"><button id="cancel" autofocus>继续对战</button><button id="quit">结束并返回</button></div>
   </dialog>
   <footer>Omni Battle Lab　·　规则参考 Pokémon Showdown 0.11.11
+    <!-- WITHDRAW -->
     <details><summary>开源许可</summary><pre><!-- LICENSE --></pre></details>
   </footer>
 </main>

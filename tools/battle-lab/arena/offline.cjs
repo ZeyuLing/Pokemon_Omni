@@ -4,6 +4,7 @@
 // our policy/adapters and localized labels. No replay archive or game assets.
 const path = require('node:path');
 const fs = require('node:fs');
+const {createHash} = require('node:crypto');
 const {createRequire} = require('node:module');
 const {gzipSync} = require('node:zlib');
 const {Dex,version} = require('../reference.cjs');
@@ -39,7 +40,7 @@ js.set('ts-chacha20',read(chacha));
 js.set('/lab/reference.cjs',`module.exports = {version:${JSON.stringify(version)},
   ...require('/dist/sim/dex'),...require('/dist/sim/teams'),
   ...require('/dist/sim/team-validator'),...require('/dist/sim/battle')};`);
-for (const f of ['environment','agents','arena/agent','arena/challenge','arena/menu','arena/formats',
+for (const f of ['environment','agents','arena/agent','arena/challenge','arena/recording','arena/menu','arena/formats',
     'arena/encode','arena/roster','arena/scout','arena/draft','arena/library','arena/finalists']) {
   js.set('/lab/'+f+'.cjs',read(path.join(__dirname,'..',f+'.cjs')));
 }
@@ -69,3 +70,29 @@ const out = path.join(path.dirname(binary),'challenge.html');
 fs.writeFileSync(out,html);
 console.log(JSON.stringify({out,formats:ids.length,reference:version,modules:js.size,
   wasm:wasm.length,html:Buffer.byteLength(html)}));
+
+// Both builds execute the same Worker bytes. Only the hosted document has
+// opt-in collection controls and a same-origin network permission.
+if (process.argv.includes('--community')) {
+  const build = createHash('sha256').update(code).digest('hex');
+  const formats = Object.fromEntries(ids.map(id=>[id,rules(id).bestOf]));
+  const dest = path.join(path.dirname(binary),'community');
+  const asset = file => local('site/'+file);
+  fs.mkdirSync(path.join(dest,'drizzle'),{recursive:true});
+  for (const file of ['collector.mjs','contract.mjs','build.mjs','drizzle/0000_matches.sql'])
+    fs.writeFileSync(path.join(dest,file),asset(file));
+  const consent = asset('contract.mjs').match(/export const CONSENT = '([^']+)'/)[1];
+  const page = html.replace('离线对战实验室','对战实验室')
+    .replace('本机离线','本机决策')
+    .replace('对局数据只在本机处理。','对局默认留在本机，结束后可自愿提交。')
+    .replace("default-src 'none';","default-src 'none'; connect-src 'self';")
+    .replace('<!-- INVITE -->','<button id="invite" type="button" disabled>复制挑战链接</button>')
+    .replace('<!-- SUBMISSION -->',()=>asset('submission.html'))
+    .replace('<!-- WITHDRAW -->',()=>asset('withdraw.html'))
+    .replace('</style>',()=>asset('sharing.css')+'</style>')
+    .replace('/* COMMUNITY */ null',()=>'('+asset('sharing.js')+')("'+build+'","'+consent+'")');
+  fs.writeFileSync(path.join(dest,'arena.html'),page);
+  fs.writeFileSync(path.join(dest,'revision.json'),JSON.stringify({build,formats,version})+'\n');
+  fs.writeFileSync(path.join(dest,'.gitignore'),'dist/\nnode_modules/\n');
+  console.log(JSON.stringify({dest,build,bytes:Buffer.byteLength(page)}));
+}

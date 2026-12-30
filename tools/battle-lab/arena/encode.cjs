@@ -18,7 +18,7 @@ const pad = (x,n) => {
   while (x.length < n) x.push(0);
   return x;
 };
-const MOVE = 24, MON = 35+MOVE*4, PARTY = 10+6*MON, MENU = 1+72*4+4*MOVE, VIEW = 12+2*PARTY+3*MENU;
+const MOVE = 24, MON = 35+MOVE*4, PARTY = 10+6*MON, MENU = 1+72*4+4*MOVE, VIEW = 13+2*PARTY+3*MENU;
 
 function moveData(r, name, pp = 1, variant = null, owner = {}) {
   if (!name) return pad([],MOVE);
@@ -255,6 +255,7 @@ function encode(view, level = 2) {
     request.maxChosenTeamSize || team.length,...partyData(me,us,us.filter(m => m[2]).length),
     ...partyData(foe,them,Math.max(0,foe.size-foe.seen.filter(m => m.fainted).length))];
   for (let i=0; i<3; ++i) data.push(...menuData(r,request,actions[i],i));
+  data.push(preview ? r.maxTotalLevel : 0);
   return record(data,VIEW);
 }
 

@@ -1,0 +1,485 @@
+[
+  {
+    "dataset": "jakegrigsby/metamon-parsed-replays",
+    "revision": "f80c25b5fdc7ee9c288419a2e7af284704109b46",
+    "license": "cc-by-nc-4.0",
+    "files": [
+      {
+        "name": "README.md",
+        "bytes": 6049,
+        "git_blob": "38b2a854e99b884c79dd0cc88b5c168e7d9f79ea"
+      },
+      {
+        "name": "gen1nu.tar.gz",
+        "bytes": 22087393,
+        "sha256": "d69ac9d63f249f2283bcd0bab233ea96a4566249c734f9481857f0b82e058d7d"
+      },
+      {
+        "name": "gen1ou.tar.gz",
+        "bytes": 1259848040,
+        "sha256": "d8d1ac27e7ff3ca822e150a48bf99c064e3bb19011e5d12345dc82ad54b9e3c3"
+      },
+      {
+        "name": "gen1ubers.tar.gz",
+        "bytes": 44862303,
+        "sha256": "755452bac05c1cc59bef822e67cfaee1eeae305d9b06d386848924fa668c0d01"
+      },
+      {
+        "name": "gen1uu.tar.gz",
+        "bytes": 33110869,
+        "sha256": "31d49879f687094dd3989825fd6b52ed222c3544d32fcef5f987b8076fea4c5e"
+      },
+      {
+        "name": "gen2nu.tar.gz",
+        "bytes": 19019114,
+        "sha256": "6fe368154eb4346e405bd7beb1153d6e771c1f03a4fc3ebb171a418a4b25217e"
+      },
+      {
+        "name": "gen2ou.tar.gz",
+        "bytes": 722764636,
+        "sha256": "5ef4a435dddfbcb69be710b0d899318bb69d8e95b70ea17e5490362e51c9d183"
+      },
+      {
+        "name": "gen2ubers.tar.gz",
+        "bytes": 34166953,
+        "sha256": "ee2357c301309c9924082d904f27dcb21853ca228406058b379178af468d441e"
+      },
+      {
+        "name": "gen2uu.tar.gz",
+        "bytes": 33259762,
+        "sha256": "3488c2ec07cb31206aef189fcea27ba283f94cfee7bbef7bd0ef30835e110494"
+      },
+      {
+        "name": "gen3nu.tar.gz",
+        "bytes": 19621414,
+        "sha256": "fede97034ef57985670643b28e5c3f8079d2049e8f83d87d8daa0e97c629f890"
+      },
+      {
+        "name": "gen3ou.tar.gz",
+        "bytes": 2690654395,
+        "sha256": "c86dbd72b50190c619e94deca715302d1691426fe23749b93a19284340113ed4"
+      },
+      {
+        "name": "gen3ubers.tar.gz",
+        "bytes": 80847204,
+        "sha256": "eb8749a973c9a4f394ca1e7885a71a25337c8c18f9ca4afac9f63e8e8b826e1d"
+      },
+      {
+        "name": "gen3uu.tar.gz",
+        "bytes": 33235913,
+        "sha256": "03bd84436ed299df7db459bd9c83ff4306fa4362a7106de595a0f8a4ab256357"
+      },
+      {
+        "name": "gen4nu.tar.gz",
+        "bytes": 20493851,
+        "sha256": "016f1c358f3125dc27733c73f583e2558b6da394a6c75884b84da987fd75b682"
+      },
+      {
+        "name": "gen4ou.tar.gz",
+        "bytes": 1907162183,
+        "sha256": "c093851a58bbf3932aaa00795a64d9df090c264902bfe5551b413e9b3bd70717"
+      },
+      {
+        "name": "gen4ubers.tar.gz",
+        "bytes": 131529040,
+        "sha256": "76b354b4677f0ea233c9b32588e00d0b514043a6d6bd5dfa511036c5ba9eaed8"
+      },
+      {
+        "name": "gen4uu.tar.gz",
+        "bytes": 80711591,
+        "sha256": "b210fbb7510af1b720cebfc2bd1931071cbdbf699758f9a6b59abd2ac3ac3283"
+      },
+      {
+        "name": "gen9ou.tar.gz",
+        "bytes": 20391119136,
+        "sha256": "f1cebcd5ba3215946270c31e16c30092aa47b4114941bb7b298ec584c02ab32e"
+      },
+      {
+        "name": "replay_stats.tar.gz",
+        "bytes": 3529622,
+        "sha256": "5eec16930ac04022795923f68258362ef8ec819f01a5813cc02d392a2c17e3f3"
+      },
+      {
+        "name": "revealed_teams.tar.gz",
+        "bytes": 1013431326,
+        "sha256": "2fcf08885bdcf4e51bfee9a75e42ed8b84974923b43b299143dca541b8ee0a84"
+      }
+    ]
+  },
+  {
+    "dataset": "jakegrigsby/metamon-raw-replays",
+    "revision": "792a86b5cdbcab9696032e947483b218453a0d4f",
+    "license": "unspecified",
+    "files": [
+      {
+        "name": "README.md",
+        "bytes": 2414,
+        "git_blob": "cec656bfbf45b30c42433d9e5f78c526d96b7a76"
+      },
+      {
+        "name": "data/train-00000-of-00046.parquet",
+        "bytes": 120230600,
+        "sha256": "8d63af71f07158e76a08d18980dc85eebe75765df6d7b4f3909d8f87aadd2448"
+      },
+      {
+        "name": "data/train-00001-of-00046.parquet",
+        "bytes": 120446936,
+        "sha256": "95a984b593e7bcc6847fc3a3c7aa96563c4b14a0bb8bade896e333d0572c84c5"
+      },
+      {
+        "name": "data/train-00002-of-00046.parquet",
+        "bytes": 120430148,
+        "sha256": "8c2e07d1800ea2b84ffd64a43f3fbe627ab27e7a860eb69cb42efe14bbcc97ea"
+      },
+      {
+        "name": "data/train-00003-of-00046.parquet",
+        "bytes": 120288517,
+        "sha256": "bf1ce2563ad24631524fbd78962252f398e7b649c49d06cba785fccf74e4480f"
+      },
+      {
+        "name": "data/train-00004-of-00046.parquet",
+        "bytes": 120378458,
+        "sha256": "1f9dba0578fd10fd96d93bb220a75ba096023784e8d710d461de5e82e01be96c"
+      },
+      {
+        "name": "data/train-00005-of-00046.parquet",
+        "bytes": 120222141,
+        "sha256": "f721d1ee3ee41251691f94ca5477c080a26f339bd7bfb8363b6a1cbdd62f0705"
+      },
+      {
+        "name": "data/train-00006-of-00046.parquet",
+        "bytes": 120155023,
+        "sha256": "2eede31d39b51341e7c8b142fc4fdd294af28b6d5e5b1921b589f00b1b37cde1"
+      },
+      {
+        "name": "data/train-00007-of-00046.parquet",
+        "bytes": 120479218,
+        "sha256": "b556e82e97377752688bedf59d1b3319fc7bc02ee0ab5f49146d40e193cbf4e4"
+      },
+      {
+        "name": "data/train-00008-of-00046.parquet",
+        "bytes": 120237587,
+        "sha256": "4b628b93ac29ce809162ea015d92b3586d53ba31a4abeac912d412080547fe9d"
+      },
+      {
+        "name": "data/train-00009-of-00046.parquet",
+        "bytes": 120680646,
+        "sha256": "08cb4cc84223d3769caf2c1b17c9972a9cebea4a369223643b748f1ef496d437"
+      },
+      {
+        "name": "data/train-00010-of-00046.parquet",
+        "bytes": 120374267,
+        "sha256": "202047c97eff849081ffd3b586b0a45bcd94e6c37a202e2a8e517ea40990f861"
+      },
+      {
+        "name": "data/train-00011-of-00046.parquet",
+        "bytes": 120335075,
+        "sha256": "0e1fdfbd8a51ec1517c6b83d96e754752148bfbc2924447482cafbaff9146420"
+      },
+      {
+        "name": "data/train-00012-of-00046.parquet",
+        "bytes": 120663318,
+        "sha256": "4c19108c335e3621556b9c8e04e2c38a35431411cca691f1e68365af794c1f42"
+      },
+      {
+        "name": "data/train-00013-of-00046.parquet",
+        "bytes": 120237191,
+        "sha256": "78dc6c2854dfc968c296a07227a772c6b620bdf167935592683383b3185030f8"
+      },
+      {
+        "name": "data/train-00014-of-00046.parquet",
+        "bytes": 120727011,
+        "sha256": "3fadc7ba722f423799f47ca053fce8f5c57ad914202f1fcbf1f62db72032472d"
+      },
+      {
+        "name": "data/train-00015-of-00046.parquet",
+        "bytes": 120253691,
+        "sha256": "427f4ddeedf6845d626ef6ed500452b8448f4278ddb60354c8df1d95c6f5a715"
+      },
+      {
+        "name": "data/train-00016-of-00046.parquet",
+        "bytes": 120012298,
+        "sha256": "cdb3c53796228343e44c0c816c5dc5f598df6436dfcfaee493fea7e4935cd6f1"
+      },
+      {
+        "name": "data/train-00017-of-00046.parquet",
+        "bytes": 119965590,
+        "sha256": "dc78a681de84f95aaddad639d367eac1b4fe5c0623b7a334bc8345c7555b1e64"
+      },
+      {
+        "name": "data/train-00018-of-00046.parquet",
+        "bytes": 120177385,
+        "sha256": "74844775e99bfc87aed12befd676f0164d41f498b662d328e8796deb8f2635ff"
+      },
+      {
+        "name": "data/train-00019-of-00046.parquet",
+        "bytes": 120329552,
+        "sha256": "551a3470e8c378468526c9dffdcfd786120f122a1025c6ebce5cada439811987"
+      },
+      {
+        "name": "data/train-00020-of-00046.parquet",
+        "bytes": 120653683,
+        "sha256": "c32615477960aa864a5366dffa833c79a7277ad0622eae7668183e4835283408"
+      },
+      {
+        "name": "data/train-00021-of-00046.parquet",
+        "bytes": 120520611,
+        "sha256": "a67aac4908e1b4ae8d7f2920b1a4b7c670cde346baa98b1ed4b77c2d64fd6096"
+      },
+      {
+        "name": "data/train-00022-of-00046.parquet",
+        "bytes": 120295796,
+        "sha256": "72b00cc4a85fd19852010f1aa8a0f4e4ff50409d55eecb028e773828009d4540"
+      },
+      {
+        "name": "data/train-00023-of-00046.parquet",
+        "bytes": 120395308,
+        "sha256": "695ddf94e9e59c92dd6288a005e9fb12da8b52276ccb34c6b81bced968b21903"
+      },
+      {
+        "name": "data/train-00024-of-00046.parquet",
+        "bytes": 120307187,
+        "sha256": "bb6e3099416b70b426c0d44b7f22e6fe0472ea685b976bd458124bcdb0df0926"
+      },
+      {
+        "name": "data/train-00025-of-00046.parquet",
+        "bytes": 119925972,
+        "sha256": "cfe0498ab23d8f78fe60e62b3c9da13cd77f4c122ff605b68c126f4c7d66be4e"
+      },
+      {
+        "name": "data/train-00026-of-00046.parquet",
+        "bytes": 120601667,
+        "sha256": "9ef54e026aabe2313b228d08ea15e2d6920dbd138d0f6a7179e065eca54f1571"
+      },
+      {
+        "name": "data/train-00027-of-00046.parquet",
+        "bytes": 120300628,
+        "sha256": "1da06d59221c08e03c14f0883833e281b65e5f6433210a6728080992aed0418d"
+      },
+      {
+        "name": "data/train-00028-of-00046.parquet",
+        "bytes": 120205316,
+        "sha256": "baa4796a273e4110e9b978b7cef0aa4571526d08831c4b92ddbbbc0edefebb07"
+      },
+      {
+        "name": "data/train-00029-of-00046.parquet",
+        "bytes": 120273883,
+        "sha256": "6fa0ef2bb8aa5eabddecd6c12c903877121a7cfad92063f87fae0e9409f2e1e8"
+      },
+      {
+        "name": "data/train-00030-of-00046.parquet",
+        "bytes": 120017113,
+        "sha256": "92dc30b198b24aca3494af192344cb356768208dc28d2cee634c41fb6c1df668"
+      },
+      {
+        "name": "data/train-00031-of-00046.parquet",
+        "bytes": 119991461,
+        "sha256": "05cff48b63a9bf84be1092ee1013ea0d22c2f4bbeb25172eda3e428d855cde4f"
+      },
+      {
+        "name": "data/train-00032-of-00046.parquet",
+        "bytes": 120509038,
+        "sha256": "aff2f8c15c0b7940cefe81c0037171de6abb2453f47289f916bb717e36857f8e"
+      },
+      {
+        "name": "data/train-00033-of-00046.parquet",
+        "bytes": 120324230,
+        "sha256": "fbfca7ff86abaf9cb3bdd9f37a7950ad3ff3802568b2d70e9a34a7ff1804c50b"
+      },
+      {
+        "name": "data/train-00034-of-00046.parquet",
+        "bytes": 120057488,
+        "sha256": "d22da0fe6116a11180ac935fa29734e99f7b67fc6298326d48b06e9737d1083c"
+      },
+      {
+        "name": "data/train-00035-of-00046.parquet",
+        "bytes": 119000363,
+        "sha256": "7d4060267c884b491f1af541ef601aa453f0b2f74149171cfbfda350e2147341"
+      },
+      {
+        "name": "data/train-00036-of-00046.parquet",
+        "bytes": 131306343,
+        "sha256": "5ee30335f09c430ad48edb08760cf6f068102450332c246018ff5456630ccb15"
+      },
+      {
+        "name": "data/train-00037-of-00046.parquet",
+        "bytes": 175201046,
+        "sha256": "a86d4082b5f1cc4187df85d950f6d89631fa1ff0da99123ccf730571f69a2ab4"
+      },
+      {
+        "name": "data/train-00038-of-00046.parquet",
+        "bytes": 122420462,
+        "sha256": "90ae7a0de9192463bad6c6b35406c6727c0db48f87f83a0f9ce3ecfc2db00b27"
+      },
+      {
+        "name": "data/train-00039-of-00046.parquet",
+        "bytes": 122543599,
+        "sha256": "dd18bdd3f5936d0dddea2f269007b8da736266017ca9728c346443e7ae5d59be"
+      },
+      {
+        "name": "data/train-00040-of-00046.parquet",
+        "bytes": 122298950,
+        "sha256": "6152ea71c58d8ab1a3f1297662e82a96d82a90ff1614a49862b6111cc8d22712"
+      },
+      {
+        "name": "data/train-00041-of-00046.parquet",
+        "bytes": 130501637,
+        "sha256": "170584c459a5f97dc56cb37a9db869c85deba8c5738b85a14b6788724a1dbd35"
+      },
+      {
+        "name": "data/train-00042-of-00046.parquet",
+        "bytes": 141242473,
+        "sha256": "f9d2341e6984b64e0c949d5f8cd9846a1bedbe8f765ba90880045f0612fb24b3"
+      },
+      {
+        "name": "data/train-00043-of-00046.parquet",
+        "bytes": 141379980,
+        "sha256": "4a4f57f9bdd0935058f567ddd649aafba580bc8fcf5c4aba44236443b6c92b41"
+      },
+      {
+        "name": "data/train-00044-of-00046.parquet",
+        "bytes": 141762367,
+        "sha256": "559a6a5c3d31609eed9ab9e1026c0b5fa38dbc19b827c42d5eb97e47f550d6dd"
+      },
+      {
+        "name": "data/train-00045-of-00046.parquet",
+        "bytes": 140880760,
+        "sha256": "4c9554301a1c667e019e6291f6509d80707ab3db7de03594089a51a2aacf9f54"
+      }
+    ]
+  },
+  {
+    "dataset": "cameronangliss/vgc-battle-logs-sv",
+    "revision": "dc95950317df207d1e2e118ef3dddd051a5d97d7",
+    "license": "mit",
+    "files": [
+      {
+        "name": "README.md",
+        "bytes": 3965,
+        "git_blob": "aaf29e473c7fecc013d38d585234b5b5e29b2819"
+      },
+      {
+        "name": "logs_gen9vgc2023regd.json",
+        "bytes": 4442392,
+        "git_blob": "4433807937edc9eee42c0322997855f2420acd5c"
+      },
+      {
+        "name": "logs_gen9vgc2024regf.json",
+        "bytes": 124193133,
+        "sha256": "2a7a9df60d3c22c4232ddbd92c26b98dd5881121d8f4414b271db8a8794f8b72"
+      },
+      {
+        "name": "logs_gen9vgc2024regfbo3.json",
+        "bytes": 495875,
+        "git_blob": "6b83964cc0c5be4c3fb90b1d704da4e980b86e60"
+      },
+      {
+        "name": "logs_gen9vgc2024regg.json",
+        "bytes": 173017999,
+        "sha256": "09c582cf1edb2f4144cee729ecdf823d08cdcc26fdfacb31d1ca6cd5300e9602"
+      },
+      {
+        "name": "logs_gen9vgc2024reggbo3.json",
+        "bytes": 393913,
+        "git_blob": "f68fe44562300979cc86b5e52eb7a716330d0c4c"
+      },
+      {
+        "name": "logs_gen9vgc2024regh.json",
+        "bytes": 115898892,
+        "sha256": "9e0887e571d6a0ba941b6e789a803cbda652381497bff52c97bdd27716bb705e"
+      },
+      {
+        "name": "logs_gen9vgc2024reghbo3.json",
+        "bytes": 309252,
+        "git_blob": "74c3f620f29407ca2e65dcd3ec9d6c9535514c02"
+      },
+      {
+        "name": "logs_gen9vgc2025regg.json",
+        "bytes": 118039120,
+        "sha256": "9867345579d028668d0459727f3ecd46855c7572000ab4276f569fca73d5a736"
+      },
+      {
+        "name": "logs_gen9vgc2025reggbo3.json",
+        "bytes": 1369754471,
+        "sha256": "afb85122af5d61e08829733cfbb3eec05436cb0f6a7f54b338603144c550ef8b"
+      },
+      {
+        "name": "logs_gen9vgc2025regh.json",
+        "bytes": 56442553,
+        "sha256": "152043f43338604792d3adabf564ae69e63abe6738c4421ecdc2ea94304753df"
+      },
+      {
+        "name": "logs_gen9vgc2025reghbo3.json",
+        "bytes": 1113740811,
+        "sha256": "a86801214729678b8cbb586d2cc8bf11c929d6dd085b0bdf00387326fe7e608b"
+      },
+      {
+        "name": "logs_gen9vgc2025regi.json",
+        "bytes": 118630158,
+        "sha256": "5b020cd547644f346aafdc60a055afd26787e538b37b9970dc0e263778f072eb"
+      },
+      {
+        "name": "logs_gen9vgc2025regibo3.json",
+        "bytes": 1330744372,
+        "sha256": "e08d53f1e389bd24dec3472cc21065590aa59693554b039c923def78ffffe9b7"
+      },
+      {
+        "name": "logs_gen9vgc2025regjbo3.json",
+        "bytes": 57530615,
+        "sha256": "7fd6826d904b1fdd48e26a4f1e4372934f18a0a68f38607f22a752bcbe1d0011"
+      },
+      {
+        "name": "logs_gen9vgc2026regf.json",
+        "bytes": 114149038,
+        "sha256": "899c3bfd57a42a30c3e2e9d8d40c6db71d3a610a58becbb3bbab93268455f651"
+      },
+      {
+        "name": "logs_gen9vgc2026regfbo3.json",
+        "bytes": 1632304205,
+        "sha256": "76184929caa5bac238eca89551957d81c5cd11fd794805b4670d590b99423bf2"
+      },
+      {
+        "name": "logs_gen9vgc2026regi.json",
+        "bytes": 28932968,
+        "sha256": "ba3dec1e74ae8f24c038dd2109266ac90ad0c0ad26a0626ac1c96ceb27904c1a"
+      },
+      {
+        "name": "logs_gen9vgc2026regibo3.json",
+        "bytes": 417609623,
+        "sha256": "ce39d692b4a922116cdbece7edf975684473ffe039602b77fb695b0de584f0a7"
+      }
+    ]
+  },
+  {
+    "dataset": "cameronangliss/vgc-battle-logs",
+    "revision": "74f260510b1dbcaf4c42c8bf653f726b51d476ef",
+    "license": "mit",
+    "files": [
+      {
+        "name": "README.md",
+        "bytes": 2404,
+        "git_blob": "201f3f51c7e94739798747f341005ab975564a28"
+      },
+      {
+        "name": "logs_gen9championsvgc2026regma.json",
+        "bytes": 49775900,
+        "sha256": "0a2746fa6a54310331862016e7966fa0f39a63299cbb969156d3088de5e7ae11"
+      },
+      {
+        "name": "logs_gen9championsvgc2026regmabo3.json",
+        "bytes": 550300390,
+        "sha256": "bc77293be7c0005051ab2c699f1701e20b9037f721fc84644b69a6427e9c8e64"
+      },
+      {
+        "name": "logs_gen9championsvgc2026regmb.json",
+        "bytes": 2334303,
+        "git_blob": "d1b21bf07cabf3a8eb5c1f0cf3f9a4a660832972"
+      },
+      {
+        "name": "logs_gen9championsvgc2026regmbbo3.json",
+        "bytes": 27450376,
+        "sha256": "77601daa765044182bdb0f2eabd46f9ed16b4b89cb5c2db921e402b99409215c"
+      }
+    ]
+  }
+]

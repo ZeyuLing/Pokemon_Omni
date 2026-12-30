@@ -5,6 +5,7 @@
 *.o
 *.map
 build/
+/pokemon_data/
 dist/
 .cache/
 __pycache__/

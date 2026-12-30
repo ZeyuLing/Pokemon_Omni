@@ -77,8 +77,9 @@ function scout(view) {
     }
     if (event === 'switch' || event === 'drag' || event === 'replace') {
       const who = ident(ref), pos = position(ref);
-      let mon = p.seen.find(o => o.ident === who && species(o.details) === species(arg));
-      if (!mon) { mon = {...empty(),...publicSet(p,arg)}; p.seen.push(mon); }
+      let mon = p.seen.find(o => o.ident === who &&
+        (species(o.details) === species(arg) || o.entry === species(arg)));
+      if (!mon) { mon = {...empty(),entry:species(arg),...publicSet(p,arg)}; p.seen.push(mon); }
       if (event === 'replace' && m && m !== mon) {
         // Illusion: the outgoing disguise was not necessarily on this team.
         mon.moves = [...new Set([...mon.moves,...m.moves])];
@@ -166,7 +167,12 @@ function opponent(p, width, preview) {
   for (const mon of p.seen) if (!result.includes(mon)) result.push(mon);
   const missing = p.preview.slice();
   for (const mon of p.seen) {
-    const at = missing.findIndex(d => id(species(d)) === id(species(mon.details)) || ident(mon.ident)?.slice(4) === species(d));
+    // Nicknames are arbitrary and can even be another species' name. Match
+    // the public switch-in identity, including forms masked at team preview.
+    const entry = id(mon.entry || species(mon.details));
+    let at = missing.findIndex(d => id(species(d)) === entry);
+    if (at < 0) at = missing.findIndex(d => entry.startsWith(id(species(d))) &&
+      (d.split(',')[0].endsWith('-*') || (mon.entry || species(mon.details)).startsWith(species(d)+'-')));
     if (at >= 0) missing.splice(at,1);
   }
   if (p.seen.length < p.size)

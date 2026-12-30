@@ -67,6 +67,7 @@ typedef struct {
     int16_t required_switches, sleep_clause, level, bring; /* level: 0 basic, 1 hard, 2 expert */
     OmniAiParty side[2]; /* self, public opponent model */
     OmniAiMenu menu[AI_WIDTH];
+    int16_t max_total_level; /* preview only, 0 for unrestricted */
 } OmniAiView;
 
 typedef struct {
