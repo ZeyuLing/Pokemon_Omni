@@ -1,7 +1,8 @@
 #!/usr/bin/env node
 'use strict';
-// Post-selection check of the two changes together. No results from this
-// schedule enter the roster tournament or the series policy on device.
+// Repeat the original VGC schedule after fixing the BO3 selection failure.
+// This is a regression check. Use the fresh validate panel in series-rosters
+// to estimate generalization independently of the diagnosis.
 const fs=require('node:fs');
 const path=require('node:path');
 const assert=require('node:assert/strict');
@@ -17,6 +18,8 @@ const {rules}=require('./menu.cjs');
 const {library}=require('./library.cjs');
 const vgc=require('../../../research/battle-agent/2026-12-30/rosters-vgc.json');
 const series=require('../../../research/battle-agent/2026-12-30/series.json');
+const previous=require('../../../research/battle-agent/2026-12-30/holdout.json');
+const bestOfThree=require('./finalists-bo3.cjs');
 
 const sha=x=>createHash('sha256').update(x).digest('hex');
 const digest=x=>sha(JSON.stringify(x));
@@ -29,7 +32,7 @@ const sides=['p1','p2'], count=128;
 const draw=rng=>Math.floor(rng()*0x100000000);
 const {values:v,positionals:[stage]}=parseArgs({allowPositionals:true,options:{
   part:{type:'string',default:'0'},parts:{type:'string',default:'1'},
-  out:{type:'string',default:'build/battle-ai/holdout'},
+  out:{type:'string',default:'build/battle-ai/holdout-final'},reuse:{type:'string'},
 }});
 const file=f=>path.join(v.out,f+'.json');
 
@@ -85,10 +88,24 @@ function evaluate(format) {
   const bestOf=rules(format).bestOf;
   const pool=digest(library(format));
   assert.equal(pool,vgc.evidence[format].pool);
+  const entries=(bestOf===3?bestOfThree:vgc.deployed)[format];
+  const cached=v.reuse?JSON.parse(fs.readFileSync(path.join(v.reuse,format+'.json'))):null;
+  if (cached) {
+    assert.equal(digest(cached),previous.byFormat[format].hash);
+    assert.equal(cached.pool,pool);
+    assert.equal(cached.opponents,digest(rivals));
+    assert.equal(cached.wasm,wasm);
+    assert.equal(cached.reference,version);
+  }
   for (const rival of rivals) {
     const pick=draw(rng);
     const before=chooseTeam(format,pick).team, after=chooseOpponent(format,pick,2).team;
-    if (!vgc.deployed[format]) assert.deepEqual(before,after);
+    if (!entries) assert.deepEqual(before,after);
+    // Only the registration shortlist changed. Preserve the original
+    // decision tree whenever the exact chosen roster stayed the same.
+    const earlier=vgc.deployed[format];
+    const was=cached && earlier ? chooseTeam(format,pick,earlier.map(j=>library(format)[j])).team : before;
+    const reusable=cached && digest(was)===digest(after);
     const both=[];
     const draws=Array.from({length:bestOf},()=>({
       seed:Array.from({length:4},()=>draw(rng)>>>16),policies:[draw(rng),draw(rng)],
@@ -96,7 +113,8 @@ function evaluate(format) {
     for (const seat of [0,1]) {
       const seeds=draws.map(({seed,policies})=>({seed,policies:seat?[...policies].reverse():policies}));
       const run=(team,adapt)=>play(format,seat?[rival,team]:[team,rival],seeds,seat,adapt);
-      const old=run(before,false), current=run(after,true);
+      const saved=cached?.rounds[rounds.length][seat];
+      const old=saved?saved[0]:run(before,false), current=reusable?saved[1]:run(after,true);
       if (bestOf===1 && digest(before)===digest(after)) assert.deepEqual(current,old);
       both.push([old,current]);
     }
@@ -124,15 +142,17 @@ function report() {
   for (const format of schedule) {
     const data=JSON.parse(fs.readFileSync(file(format)));
     assert(data.wasm===wasm && data.source===source && data.format===format && data.reference===version);
+    assert.equal(data.opponents,previous.byFormat[format].opponents);
     assert.equal(data.rounds.length,count);
     assert.equal(data.pool,vgc.evidence[format].pool);
     assert(data.rounds.every(b=>b.length===2&&b.every(pair=>pair.length===2)));
     all.push(...data.rounds);
     (rules(format).bestOf>1?bo3:single).push(...data.rounds);
     byFormat[format]={...summarize(data.rounds),opponents:data.opponents,hash:digest(data)};
+    assert.equal(byFormat[format].before,previous.byFormat[format].before);
   }
   const result={reference:version,wasm,source,
-    design:'Locked rosters and loss-aware BO3 preview vs full bank and static preview. Same adaptive expert rival. 128 new synthetic opponent compositions per affected format, two seats. 5000 bootstrap samples of opponent blocks. No human data.',
+    design:'Regression on the original 128 opponent compositions per affected format with both seats. The BO3 failure was diagnosed on this schedule. Independent results are in rosters-bo3.json. No human data.',
     combined:summarize(all),single:summarize(single),bo3:summarize(bo3),byFormat};
   fs.writeFileSync(file('summary'),JSON.stringify(result,null,2)+'\n');
   console.log(result.combined);

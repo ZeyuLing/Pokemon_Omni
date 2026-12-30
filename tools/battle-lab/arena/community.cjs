@@ -6,7 +6,9 @@ const path = require('node:path');
 const {createHash} = require('node:crypto');
 const {isDeepStrictEqual,parseArgs} = require('node:util');
 const {BattleEnvironment} = require('../environment.cjs');
-const {chooseOpponent,createSeriesPolicy} = require('./agent.cjs');
+const {chooseOpponent,chooseTeam,createSeriesPolicy,binary} = require('./agent.cjs');
+const {library} = require('./library.cjs');
+const {version} = require('../reference.cjs');
 const {decodeTeam,decodeAction,encodeAction} = require('./recording.cjs');
 const {standing} = require('./challenge.cjs');
 const {rules} = require('./menu.cjs');
@@ -16,10 +18,21 @@ const {ids} = require('./formats.cjs');
 const digest = s=>createHash('sha256').update(s).digest('hex');
 function check(ok,message) { if (!ok) throw Error(message); }
 
-function replay(tape,extract=false) {
+// The second public release used single-game finalists even in BO3. Keep
+// replaying its opt-in rows with the roster table actually used on that page.
+// This is a narrow compatibility path, never a fallback for unknown builds.
+const previousBuild='b6100a77571dd3fbdea5654b566098af72a2a106317f889215a2dd4e8bcc2279';
+const previousWasm='c4261f8ac1ac75d6be13e6900e47876c4c3ad31f4f87a3847d0fefb4597de7bb';
+function replayOpponent(format,roster,level,legacy) {
+  if (!legacy || rules(format).bestOf===1 || level!==2) return chooseOpponent(format,roster,level).team;
+  const indices=require('./finalists-vgc.cjs')[format], pool=library(format);
+  return chooseTeam(format,roster,indices?.map(index=>pool[index])).team;
+}
+
+function replay(tape,extract=false,legacy=false) {
   const {format,level,roster,games} = tape, {bestOf} = rules(format);
   const home = decodeTeam(format,tape.team);
-  const cpu = chooseOpponent(format,roster,level).team;
+  const cpu = replayOpponent(format,roster,level,legacy);
   const coach = createSeriesPolicy(format,level);
   const results=[], examples=[];
   let acceptedManual=0, rejected=0;
@@ -56,14 +69,17 @@ function replay(tape,extract=false) {
 
 async function verifyRow(row,revision,extract=false) {
   const {CONSENT,LIMIT,inspectTape} = await import('../../../adapters/battle-lab/site/contract.mjs');
-  check(row.consent===CONSENT && row.build===revision.build,'Consent or build mismatch');
+  const legacy=row.build===previousBuild;
+  const compatible=legacy ? revision.version===version && version==='0.11.11' &&
+    digest(fs.readFileSync(binary))===previousWasm : row.build===revision.build;
+  check(row.consent===CONSENT && typeof row.build==='string' && compatible,'Consent or build mismatch');
   check(typeof row.tape==='string' && Buffer.byteLength(row.tape)<=LIMIT &&
     digest(row.build+'\n'+row.tape)===row.id,'Corrupt row');
   const tape=JSON.parse(row.tape);
   const counts=inspectTape(tape,revision.formats);
   check(ids.includes(tape.format) && row.format===tape.format && counts.manual>0 &&
     Object.keys(counts).every(k=>row[k]===counts[k]),'Format or interaction counts changed');
-  const report=replay(tape,extract);
+  const report=replay(tape,extract,legacy);
   return {id:row.id,format:tape.format,build:row.build,consent:row.consent,
     status:'pending-review',counts,...report};
 }

@@ -5,7 +5,7 @@ const path=require('node:path');
 const {chromium}=require(process.env.OMNI_PLAYWRIGHT_PATH || 'playwright');
 const {preview}=require('./community-server.cjs');
 
-async function run(server,browser,width) {
+async function run(server,browser,width,challenge='gen9ou') {
   const ctx=await browser.newContext({viewport:{width,height:980},hasTouch:width<600,
     locale:'zh-CN',reducedMotion:'reduce'});
   const page=await ctx.newPage(), errors=[], calls=[];
@@ -48,7 +48,8 @@ async function run(server,browser,width) {
       assert.match(await loc('#brief').innerText(),clause);
       await fit();
     }
-    await loc('#format').selectOption('gen9ou');
+    await loc('#format').selectOption(challenge);
+    await loc('#level').selectOption('2');
     await wait('#start:enabled');
     await click('#start');
     await click('#orders button:has-text("按阵容顺序补齐")');
@@ -61,6 +62,7 @@ async function run(server,browser,width) {
     await click('#auto');
     await wait('#again:visible');
     await wait('#contribute');
+    if (challenge.endsWith('bo3')) assert.match(await loc('#context').textContent(),/系列赛结束/);
     await screenshot('result');
     await fit();
     assert.deepEqual(calls,[]);
@@ -74,6 +76,12 @@ async function run(server,browser,width) {
     assert.match(await loc('#sent').innerText(),/已收到/);
     assert.equal(count(),1);
     const row=server.db.prepare('SELECT * FROM matches').get();
+    assert.equal(row.format,challenge);
+    assert.equal(row.level,undefined);
+    const {games,level}=JSON.parse(row.tape);
+    assert.equal(level,2);
+    if (challenge.endsWith('bo3')) assert(games.length===2||games.length===3);
+    else assert.equal(games.length,1);
     assert.equal(row.manual,1);
     assert.equal(row.aided,1);
     assert(row.automatic>0);
@@ -100,7 +108,7 @@ async function run(server,browser,width) {
     assert.deepEqual(calls,['POST /api/matches','DELETE /api/matches']);
     assert.equal(count(),0);
     assert.deepEqual(errors,[]);
-    console.log('Verified opt-in and withdrawal',width);
+    console.log('Verified opt-in and withdrawal',width,challenge);
   } catch (e) {
     await screenshot('failure');
     console.error('Browser failures',errors,'status',await loc('#error').textContent());
@@ -112,7 +120,16 @@ async function run(server,browser,width) {
   try {
     const b=await chromium.launch({executablePath:process.env.OMNI_CHROMIUM_PATH,headless:true,
       timeout:240000,args:['--disable-gpu','--disable-dev-shm-usage','--disable-background-networking']});
-    try { for (const width of [1360,390,320]) await run(server,b,width); }
+    try {
+      if (process.argv.includes('--series')) {
+        const formats=Object.keys(require('../tools/battle-lab/arena/finalists-bo3.cjs'));
+        const widths=[1360,390,320,412];
+        assert(formats.length>0);
+        for (const [i,format] of formats.entries()) await run(server,b,widths[i%widths.length],format);
+      } else {
+        for (const width of [1360,390,320]) await run(server,b,width);
+      }
+    }
     finally { await b.close(); }
   } finally { server.close(); }
 })().catch(e=>{console.error(e);process.exitCode=1;});

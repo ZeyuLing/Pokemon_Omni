@@ -1,0 +1,102 @@
+{
+  "scope": "Local package. The test cartridge runs the C policy, not the complete referee.",
+  "reference": "0.11.11",
+  "formats": 222,
+  "bestOfThree": 11,
+  "corpusFormats": 45,
+  "workerSha256": "43291d9ac1a7865cec67be44bdc952169d540269cb392f307b2abbe569ac6eb8",
+  "wasm": "c4261f8ac1ac75d6be13e6900e47876c4c3ad31f4f87a3847d0fefb4597de7bb",
+  "offline": {
+    "bytes": 4185099,
+    "sha256": "7a3ab2408d7ff00298bd5a98024a5c801ea70eb75f81b0e0ddcd53ed868be837"
+  },
+  "community": {
+    "bytes": 4192321,
+    "sha256": "06e39e716431199488b38c966e66f8563fc734b318a80acbe0a67ac60d14c7f4"
+  },
+  "rosters": {
+    "formats": 29,
+    "libraryTeams": 231,
+    "libraryBytes": 367752,
+    "expertTeams": 87,
+    "expertBytes": 138504
+  },
+  "wasmBytes": 49829,
+  "armObjects": {
+    "ai_team.arm.o": {
+      "text": 2564,
+      "data": 0,
+      "bss": 0
+    },
+    "ai_damage.arm.o": {
+      "text": 7574,
+      "data": 0,
+      "bss": 0
+    },
+    "battle_ai.arm.o": {
+      "text": 18842,
+      "data": 0,
+      "bss": 0
+    }
+  },
+  "emulator": {
+    "openingStackBytes": 13968,
+    "emulator": "@wasm-gaming/mgba-wasm@0.1.1",
+    "count": 1500,
+    "formats": 222,
+    "romSha256": "abc8cc8bb60d73b60012d0b825abe1174164476311a081c43effcaa4a617d6f4",
+    "stackBytes": 8192,
+    "summary": {
+      "roster": {
+        "n": 222,
+        "median": 46.85431718826294,
+        "p95": 52.136778831481934,
+        "max": 55.40668964385986
+      },
+      "preview": {
+        "n": 191,
+        "median": 132.93904066085815,
+        "p95": 148.66924285888672,
+        "max": 156.36372566223145
+      },
+      "singles": {
+        "n": 596,
+        "median": 120.41395902633667,
+        "p95": 198.22698831558228,
+        "max": 247.84982204437256
+      },
+      "replacement": {
+        "n": 211,
+        "median": 26.086866855621338,
+        "p95": 31.865358352661133,
+        "max": 38.24537992477417
+      },
+      "doubles": {
+        "n": 272,
+        "median": 258.2048177719116,
+        "p95": 359.52603816986084,
+        "max": 478.9170026779175
+      },
+      "triples": {
+        "n": 8,
+        "median": 415.59648513793945,
+        "p95": 501.930832862854,
+        "max": 501.930832862854
+      }
+    }
+  },
+  "bundle": {
+    "entries": [
+      ".gitignore",
+      "arena.html",
+      "build.mjs",
+      "collector.mjs",
+      "contract.mjs",
+      "drizzle/0000_matches.sql",
+      "revision.json"
+    ],
+    "bytes": 3165134,
+    "sha256": "d19347dd0b57fb425aa3bff56f0ffe1c4378aefbf7a68ed14762ac0af569fe49",
+    "serverSha256": "7ebdeed9927f9739b361319c74899d063c8e29c8690335c3d1c7ccb9e6d681db"
+  }
+}

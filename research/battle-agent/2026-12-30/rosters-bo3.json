@@ -1,0 +1,983 @@
+{
+  "source": "7366c54aff6571ff6582a3776193562e605485812e5c3531e164b3bc1bb9228a",
+  "wasm": "c4261f8ac1ac75d6be13e6900e47876c4c3ad31f4f87a3847d0fefb4597de7bb",
+  "reference": "0.11.11",
+  "prior": "1d3cc5f66ff750c6623f0af056144fe26ca4476ee537cb421273b7e11b616646",
+  "schedules": {
+    "screen": 48,
+    "check": 128,
+    "validate": 160
+  },
+  "stats": {
+    "screen": {
+      "series": 8448,
+      "decisions": 384881,
+      "games": 20041
+    },
+    "check": {
+      "series": 4634,
+      "decisions": 208525,
+      "games": 10922
+    },
+    "validate": {
+      "series": 8014,
+      "decisions": 360206,
+      "games": 18805
+    }
+  },
+  "diagnostics": {
+    "gen9vgc2024reggbo3": {
+      "pairs": 256,
+      "scores": {
+        "baseline": 142,
+        "shortlistOnly": 121,
+        "memoryOnly": 147,
+        "combined": 105
+      },
+      "comparisons": {
+        "baseline": {
+          "delta": -0.14453125,
+          "interval": [
+            -0.25,
+            -0.0390625
+          ]
+        },
+        "shortlistOnly": {
+          "delta": -0.0625,
+          "interval": [
+            -0.12890625,
+            0
+          ]
+        },
+        "memoryOnly": {
+          "delta": -0.1640625,
+          "interval": [
+            -0.265625,
+            -0.0546875
+          ]
+        }
+      },
+      "stats": {
+        "games": 1122,
+        "series": 484,
+        "decisions": 21005
+      },
+      "hash": "16ea30912c290d2d8a4b70b15dd00c12b9678553c4bc77ea45a2cccc445217f7"
+    }
+  },
+  "selected": {
+    "gen9vgc2024reggbo3": [
+      0,
+      2,
+      3
+    ],
+    "gen9vgc2024reghbo3": [
+      2,
+      3,
+      4
+    ],
+    "gen9vgc2025reghbo3": [
+      2,
+      3,
+      4
+    ],
+    "gen9vgc2025regjbo3": [
+      1,
+      2,
+      3
+    ]
+  },
+  "byFormat": {
+    "gen9championsvgc2026regmabo3": {
+      "shortlist": {
+        "indices": [
+          2,
+          3,
+          4
+        ],
+        "frequencies": [
+          51,
+          344,
+          629
+        ],
+        "score": 197512
+      },
+      "points": [
+        30,
+        39,
+        52,
+        54,
+        62,
+        42,
+        41,
+        37
+      ],
+      "check": {
+        "pairs": 256,
+        "scores": {
+          "bank": 142,
+          "candidate": 132
+        },
+        "comparisons": {
+          "bank": {
+            "delta": -0.0390625,
+            "interval": [
+              -0.12890625,
+              0.05078125
+            ]
+          }
+        }
+      },
+      "validation": {
+        "pairs": 320,
+        "scores": {
+          "baseline": 168,
+          "previous": 178,
+          "bank": 178,
+          "deployed": 178
+        },
+        "comparisons": {
+          "baseline": {
+            "delta": 0.03125,
+            "interval": [
+              -0.040625,
+              0.1
+            ]
+          },
+          "previous": {
+            "delta": 0,
+            "interval": [
+              0,
+              0
+            ]
+          },
+          "bank": {
+            "delta": 0,
+            "interval": [
+              0,
+              0
+            ]
+          }
+        }
+      },
+      "evidence": {
+        "screen": "801e704845850c2cfde11f10b7372604899550b70cf5e8a195f768dffbbc0265",
+        "check": "b0753ed437d722371cd7fad762bdf0eaee6d6378ee328ee70a25c330b07e5c18",
+        "validate": "d0366e3361fc140e441ebbb8f2f930a9c35f9a33bda26f9dd180fdb0242f37d1"
+      }
+    },
+    "gen9championsvgc2026regmbbo3": {
+      "shortlist": {
+        "indices": [
+          3,
+          5,
+          6
+        ],
+        "frequencies": [
+          125,
+          498,
+          401
+        ],
+        "score": 187681.33333333334
+      },
+      "points": [
+        42,
+        33,
+        38,
+        50,
+        41,
+        64,
+        52,
+        46
+      ],
+      "check": {
+        "pairs": 256,
+        "scores": {
+          "bank": 139,
+          "candidate": 148
+        },
+        "comparisons": {
+          "bank": {
+            "delta": 0.03515625,
+            "interval": [
+              -0.05078125,
+              0.12109375
+            ]
+          }
+        }
+      },
+      "validation": {
+        "pairs": 320,
+        "scores": {
+          "baseline": 154,
+          "previous": 181,
+          "bank": 181,
+          "deployed": 181
+        },
+        "comparisons": {
+          "baseline": {
+            "delta": 0.084375,
+            "interval": [
+              0.015625,
+              0.15625
+            ]
+          },
+          "previous": {
+            "delta": 0,
+            "interval": [
+              0,
+              0
+            ]
+          },
+          "bank": {
+            "delta": 0,
+            "interval": [
+              0,
+              0
+            ]
+          }
+        }
+      },
+      "evidence": {
+        "screen": "0c1bc499ab0a05448cd6b824568573e004f3b0ee48df88ac90da294ccff3162b",
+        "check": "163507c438e40c87db036687676acb38c2946016d92ff364f158097907d5452c",
+        "validate": "2681bb80b8855bc5f90aebfd62cff28088ee6cb7c23699344b37b54db3539b8c"
+      }
+    },
+    "gen9vgc2024regfbo3": {
+      "shortlist": {
+        "indices": [
+          0,
+          1,
+          3
+        ],
+        "frequencies": [
+          0,
+          7,
+          1017
+        ],
+        "score": 211710.66666666666
+      },
+      "points": [
+        66,
+        50,
+        46,
+        72,
+        29,
+        36,
+        35,
+        20
+      ],
+      "check": {
+        "pairs": 256,
+        "scores": {
+          "bank": 188,
+          "candidate": 182
+        },
+        "comparisons": {
+          "bank": {
+            "delta": -0.0234375,
+            "interval": [
+              -0.0625,
+              0.01171875
+            ]
+          }
+        }
+      },
+      "validation": {
+        "pairs": 320,
+        "scores": {
+          "baseline": 211,
+          "previous": 247,
+          "bank": 247,
+          "deployed": 247
+        },
+        "comparisons": {
+          "baseline": {
+            "delta": 0.1125,
+            "interval": [
+              0.04375,
+              0.18125
+            ]
+          },
+          "previous": {
+            "delta": 0,
+            "interval": [
+              0,
+              0
+            ]
+          },
+          "bank": {
+            "delta": 0,
+            "interval": [
+              0,
+              0
+            ]
+          }
+        }
+      },
+      "evidence": {
+        "screen": "441a22bdd351c15c08c8e65eccc3d83bf118ff4a2801680ff6b3c32de5ff0ea2",
+        "check": "c388e7f6c53b5231e6e6562d74fd7664e1decdb9c52fe2fcc490b927d5183ede",
+        "validate": "da40d10a24ff706b886fa3919308a84195ad8d2863a0511ebcba45fc45a50561"
+      }
+    },
+    "gen9vgc2024reggbo3": {
+      "shortlist": {
+        "indices": [
+          0,
+          2,
+          3
+        ],
+        "frequencies": [
+          0,
+          47,
+          977
+        ],
+        "score": 272834
+      },
+      "points": [
+        63,
+        48,
+        66,
+        81,
+        49,
+        50,
+        48,
+        49
+      ],
+      "check": {
+        "pairs": 256,
+        "scores": {
+          "bank": 146,
+          "candidate": 193
+        },
+        "comparisons": {
+          "bank": {
+            "delta": 0.18359375,
+            "interval": [
+              0.09375,
+              0.2734375
+            ]
+          }
+        }
+      },
+      "validation": {
+        "pairs": 320,
+        "scores": {
+          "baseline": 154,
+          "previous": 164,
+          "bank": 172,
+          "deployed": 235
+        },
+        "comparisons": {
+          "baseline": {
+            "delta": 0.253125,
+            "interval": [
+              0.1625,
+              0.346875
+            ]
+          },
+          "previous": {
+            "delta": 0.221875,
+            "interval": [
+              0.125,
+              0.31875
+            ]
+          },
+          "bank": {
+            "delta": 0.196875,
+            "interval": [
+              0.1125,
+              0.284375
+            ]
+          }
+        }
+      },
+      "evidence": {
+        "screen": "ee43ba14ecd5d0c60fe7e4f2e477b39b839266b292713013505334879fe63217",
+        "check": "2f1ceaa2694b03f39fa0384e66a00486d3fda8d64494fd65e400702f984e3c44",
+        "validate": "a4f360abcdc319c2ba3da1e83ec67c3a56c3ed42a31819b36873368d09147ba6"
+      }
+    },
+    "gen9vgc2024reghbo3": {
+      "shortlist": {
+        "indices": [
+          2,
+          3,
+          4
+        ],
+        "frequencies": [
+          690,
+          268,
+          66
+        ],
+        "score": 301905.3333333333
+      },
+      "points": [
+        47,
+        56,
+        86,
+        78,
+        65,
+        24,
+        10,
+        15
+      ],
+      "check": {
+        "pairs": 256,
+        "scores": {
+          "bank": 157,
+          "candidate": 210
+        },
+        "comparisons": {
+          "bank": {
+            "delta": 0.20703125,
+            "interval": [
+              0.12109375,
+              0.29296875
+            ]
+          }
+        }
+      },
+      "validation": {
+        "pairs": 320,
+        "scores": {
+          "baseline": 182,
+          "previous": 207,
+          "bank": 207,
+          "deployed": 262
+        },
+        "comparisons": {
+          "baseline": {
+            "delta": 0.25,
+            "interval": [
+              0.1625,
+              0.33125
+            ]
+          },
+          "previous": {
+            "delta": 0.171875,
+            "interval": [
+              0.09375,
+              0.246875
+            ]
+          },
+          "bank": {
+            "delta": 0.171875,
+            "interval": [
+              0.09375,
+              0.246875
+            ]
+          }
+        }
+      },
+      "evidence": {
+        "screen": "dfb2688e5dcaacc492894b219bc2a0ededdc3e527b22890a711a230e65e700a0",
+        "check": "eef98931d05117894a935044016b43ba287f37b49a886698743b5ff02396acb5",
+        "validate": "6757e8376ece0ac9563c3f8b4403a842a80f36547f8a8d672097962eb7e05a8f"
+      }
+    },
+    "gen9vgc2025reggbo3": {
+      "shortlist": {
+        "indices": [
+          0,
+          2,
+          5
+        ],
+        "frequencies": [
+          105,
+          919,
+          0
+        ],
+        "score": 219554.6666666667
+      },
+      "points": [
+        72,
+        33,
+        72,
+        65,
+        38,
+        50,
+        42,
+        51
+      ],
+      "check": {
+        "pairs": 256,
+        "scores": {
+          "bank": 167,
+          "candidate": 180
+        },
+        "comparisons": {
+          "bank": {
+            "delta": 0.05078125,
+            "interval": [
+              -0.05078125,
+              0.15234375
+            ]
+          }
+        }
+      },
+      "validation": {
+        "pairs": 320,
+        "scores": {
+          "baseline": 169,
+          "previous": 172,
+          "bank": 172,
+          "deployed": 172
+        },
+        "comparisons": {
+          "baseline": {
+            "delta": 0.009375,
+            "interval": [
+              -0.053125,
+              0.071875
+            ]
+          },
+          "previous": {
+            "delta": 0,
+            "interval": [
+              0,
+              0
+            ]
+          },
+          "bank": {
+            "delta": 0,
+            "interval": [
+              0,
+              0
+            ]
+          }
+        }
+      },
+      "evidence": {
+        "screen": "8aeff719f6936e1e1aeaa4f3e7a98c78f876ff4cd4e7a39e00cc22167aee3745",
+        "check": "c291e43f27c8eafd7550a0e2f68aba4c648b11129901788fe467e54af22225c4",
+        "validate": "e80240aef0fe2ee1b1b3e0aa6b1ae338a28a43c9743e3fff415438042ce8ac3f"
+      }
+    },
+    "gen9vgc2025reghbo3": {
+      "shortlist": {
+        "indices": [
+          2,
+          3,
+          4
+        ],
+        "frequencies": [
+          690,
+          268,
+          66
+        ],
+        "score": 259240
+      },
+      "points": [
+        35,
+        49,
+        81,
+        65,
+        61,
+        26,
+        23,
+        24
+      ],
+      "check": {
+        "pairs": 256,
+        "scores": {
+          "bank": 167,
+          "candidate": 201
+        },
+        "comparisons": {
+          "bank": {
+            "delta": 0.1328125,
+            "interval": [
+              0.05078125,
+              0.21875
+            ]
+          }
+        }
+      },
+      "validation": {
+        "pairs": 320,
+        "scores": {
+          "baseline": 180,
+          "previous": 207,
+          "bank": 207,
+          "deployed": 265
+        },
+        "comparisons": {
+          "baseline": {
+            "delta": 0.265625,
+            "interval": [
+              0.1875,
+              0.346875
+            ]
+          },
+          "previous": {
+            "delta": 0.18125,
+            "interval": [
+              0.1125,
+              0.253125
+            ]
+          },
+          "bank": {
+            "delta": 0.18125,
+            "interval": [
+              0.1125,
+              0.253125
+            ]
+          }
+        }
+      },
+      "evidence": {
+        "screen": "1472b2d57d61c5ab0f3a50274a86c80cef65ff9de8b1fabe9db501e56bc1bec3",
+        "check": "40e9b050e55beff9400600099d302be699cd42986a94900acc75bbf3d140e977",
+        "validate": "540db821d3145df35aaa6a03ef743a472ec5e0067e3ff70adca4b0633c72a209"
+      }
+    },
+    "gen9vgc2025regibo3": {
+      "shortlist": {
+        "indices": [
+          0,
+          1,
+          2
+        ],
+        "frequencies": [
+          531,
+          95,
+          398
+        ],
+        "score": 248494.6666666667
+      },
+      "points": [
+        74,
+        68,
+        70,
+        69,
+        60,
+        62,
+        63,
+        45
+      ],
+      "check": {
+        "pairs": 256,
+        "scores": {
+          "bank": 197,
+          "candidate": 190
+        },
+        "comparisons": {
+          "bank": {
+            "delta": -0.02734375,
+            "interval": [
+              -0.1328125,
+              0.078125
+            ]
+          }
+        }
+      },
+      "validation": {
+        "pairs": 320,
+        "scores": {
+          "baseline": 224,
+          "previous": 234,
+          "bank": 234,
+          "deployed": 234
+        },
+        "comparisons": {
+          "baseline": {
+            "delta": 0.03125,
+            "interval": [
+              -0.028125,
+              0.09375
+            ]
+          },
+          "previous": {
+            "delta": 0,
+            "interval": [
+              0,
+              0
+            ]
+          },
+          "bank": {
+            "delta": 0,
+            "interval": [
+              0,
+              0
+            ]
+          }
+        }
+      },
+      "evidence": {
+        "screen": "0db654c13f7e24574f98be40c08f01f8049ce28514a9edcc6c6946672e4bc232",
+        "check": "7ab3eeb98edb973d5ec49511ac340b5e23788ce423ba1ecfb26a2e2b3d903268",
+        "validate": "0fd21aec6f3416bef58776598d15e7b000f624b47348167c27079b4e0aab48da"
+      }
+    },
+    "gen9vgc2025regjbo3": {
+      "shortlist": {
+        "indices": [
+          1,
+          2,
+          3
+        ],
+        "frequencies": [
+          0,
+          2,
+          1022
+        ],
+        "score": 271705.3333333333
+      },
+      "points": [
+        68,
+        69,
+        71,
+        80,
+        55,
+        41,
+        47,
+        41
+      ],
+      "check": {
+        "pairs": 256,
+        "scores": {
+          "bank": 203,
+          "candidate": 217
+        },
+        "comparisons": {
+          "bank": {
+            "delta": 0.0546875,
+            "interval": [
+              0.01953125,
+              0.09375
+            ]
+          }
+        }
+      },
+      "validation": {
+        "pairs": 320,
+        "scores": {
+          "baseline": 210,
+          "previous": 231,
+          "bank": 231,
+          "deployed": 259
+        },
+        "comparisons": {
+          "baseline": {
+            "delta": 0.153125,
+            "interval": [
+              0.075,
+              0.23125
+            ]
+          },
+          "previous": {
+            "delta": 0.0875,
+            "interval": [
+              0.040625,
+              0.1375
+            ]
+          },
+          "bank": {
+            "delta": 0.0875,
+            "interval": [
+              0.040625,
+              0.1375
+            ]
+          }
+        }
+      },
+      "evidence": {
+        "screen": "64f68c2f8f5f8a1432028352a6d6267c53f051e03e8ed5ab426c2113236bddaa",
+        "check": "65e51420004cc6d8bb919bc9b79b4d22c6d027b0158c191e6ce77fc04731ec8e",
+        "validate": "c05248287f0633c4fa9eb2b55b3625031287bed9891356eec81e19e47dfc1497"
+      }
+    },
+    "gen9vgc2026regfbo3": {
+      "shortlist": {
+        "indices": [
+          0,
+          2,
+          3
+        ],
+        "frequencies": [
+          0,
+          105,
+          919
+        ],
+        "score": 241453.3333333333
+      },
+      "points": [
+        54,
+        52,
+        66,
+        76,
+        17,
+        38,
+        37,
+        26
+      ],
+      "check": {
+        "pairs": 256,
+        "scores": {
+          "bank": 189,
+          "candidate": 190
+        },
+        "comparisons": {
+          "bank": {
+            "delta": 0.00390625,
+            "interval": [
+              -0.0390625,
+              0.046875
+            ]
+          }
+        }
+      },
+      "validation": {
+        "pairs": 320,
+        "scores": {
+          "baseline": 210,
+          "previous": 237,
+          "bank": 237,
+          "deployed": 237
+        },
+        "comparisons": {
+          "baseline": {
+            "delta": 0.084375,
+            "interval": [
+              0.009375,
+              0.1625
+            ]
+          },
+          "previous": {
+            "delta": 0,
+            "interval": [
+              0,
+              0
+            ]
+          },
+          "bank": {
+            "delta": 0,
+            "interval": [
+              0,
+              0
+            ]
+          }
+        }
+      },
+      "evidence": {
+        "screen": "4fdd329b66397b32ae3147e816d7c0bb96a3521f0ae67d748a4ee72b99110d3d",
+        "check": "624ba9f7dc7f77887512fbb4ed40b7b603645996b5912de4dc3cf81db6d3effa",
+        "validate": "f1879750df0b2b8e23560f7222292a6b37e0d614853a93ca21c6b1dfbb887a73"
+      }
+    },
+    "gen9vgc2026regibo3": {
+      "shortlist": {
+        "indices": [
+          0,
+          1,
+          2
+        ],
+        "frequencies": [
+          531,
+          95,
+          398
+        ],
+        "score": 266431.3333333333
+      },
+      "points": [
+        75,
+        78,
+        73,
+        74,
+        59,
+        57,
+        66,
+        48
+      ],
+      "check": {
+        "pairs": 256,
+        "scores": {
+          "bank": 195,
+          "candidate": 201
+        },
+        "comparisons": {
+          "bank": {
+            "delta": 0.0234375,
+            "interval": [
+              -0.078125,
+              0.12109375
+            ]
+          }
+        }
+      },
+      "validation": {
+        "pairs": 320,
+        "scores": {
+          "baseline": 220,
+          "previous": 246,
+          "bank": 246,
+          "deployed": 246
+        },
+        "comparisons": {
+          "baseline": {
+            "delta": 0.08125,
+            "interval": [
+              0.015625,
+              0.14375
+            ]
+          },
+          "previous": {
+            "delta": 0,
+            "interval": [
+              0,
+              0
+            ]
+          },
+          "bank": {
+            "delta": 0,
+            "interval": [
+              0,
+              0
+            ]
+          }
+        }
+      },
+      "evidence": {
+        "screen": "003134d8c94e98249d6cbb221d2fa503b0a78f2784c1ad21e60f28b0f31edb3d",
+        "check": "2f21dfff730494336fbbd53c6b11fd2d9590224d80c911a7df8cb9d7e61ce054",
+        "validate": "55de07f3e16b674d2c79689fb9fbf4c1a0afbf02425be1df5975afa1d1a26794"
+      }
+    }
+  },
+  "design": "Paired synthetic BO3, both seats. Screen legal team trios with the device selector. Require a five-point gain with positive 95% paired lower bound on separate check opponents. Validate on 160 additional lineups per ruleset. Intervals use 5000 opponent-block draws.",
+  "validation": {
+    "pairs": 3520,
+    "scores": {
+      "baseline": 2082,
+      "previous": 2304,
+      "bank": 2312,
+      "deployed": 2516
+    },
+    "comparisons": {
+      "baseline": {
+        "delta": 0.12329545454545454,
+        "interval": [
+          0.1002840909090909,
+          0.14573863636363638
+        ]
+      },
+      "previous": {
+        "delta": 0.060227272727272727,
+        "interval": [
+          0.046306818181818185,
+          0.07443181818181818
+        ]
+      },
+      "bank": {
+        "delta": 0.05795454545454545,
+        "interval": [
+          0.044602272727272727,
+          0.0715909090909091
+        ]
+      }
+    }
+  }
+}

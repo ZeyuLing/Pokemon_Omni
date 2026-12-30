@@ -556,12 +556,43 @@ test('new VGC shortlists clear two separate opponent panels before deployment', 
       assert.equal(review.stats.games,256);
       if (review.shortlist>review.full) selected[f]=report.selected[f];
     }
+    if (rules(f).bestOf===3) continue;
     const options=selected[f] ? selected[f].map(i=>pool[i]) : pool;
     assert.deepEqual(expertPool(f),options);
     assert.deepEqual(chooseOpponent(f,456,2),chooseTeam(f,456,options));
     assert.deepEqual(chooseOpponent(f,456,1),chooseTeam(f,456));
   }
   assert.deepEqual(deployed,selected);
+});
+
+test('a BO3 roster is narrowed only by a separate series win-rate comparison', ()=>{
+  const {chooseOpponent,expertPool}=require('../tools/battle-lab/arena/agent.cjs');
+  const report=require('../research/battle-agent/2026-12-30/rosters-bo3.json');
+  const deployed=require('../tools/battle-lab/arena/finalists-bo3.cjs');
+  const {createHash}=require('node:crypto');
+  const hash=data=>createHash('sha256').update(data).digest('hex');
+  assert.equal(hash(fs.readFileSync(require.resolve('../tools/battle-lab/arena/series-rosters.cjs'))),report.source);
+  assert.equal(hash(fs.readFileSync(binary)),report.wasm);
+  const expected=require('../tools/battle-lab/arena/formats.cjs').ids.filter(f=>rules(f).bestOf===3);
+  assert.deepEqual(Object.keys(report.byFormat),expected);
+  const selected={};
+  for (const f of expected) {
+    const {check,shortlist,validation}=report.byFormat[f];
+    const pool=library(f);
+    assert.equal(shortlist.frequencies.reduce((s,n)=>s+n,0),1024);
+    assert.equal(check.pairs,256);
+    assert.equal(validation.pairs,320);
+    const advantage=(check.scores.candidate-check.scores.bank)/check.pairs;
+    if (advantage>=0.05 && check.comparisons.bank.interval[0]>0) selected[f]=shortlist.indices;
+    const active=selected[f]?selected[f].map(i=>pool[i]):pool;
+    assert.deepEqual(expertPool(f),active);
+    assert.deepEqual(chooseOpponent(f,4378,2),chooseTeam(f,4378,active));
+    assert.deepEqual(chooseOpponent(f,4378,1),chooseTeam(f,4378));
+    if (!selected[f]) assert.equal(validation.scores.bank,validation.scores.deployed);
+  }
+  assert.deepEqual(deployed,selected);
+  assert.deepEqual(report.selected,selected);
+  assert(report.validation.comparisons.baseline.interval[0]>0);
 });
 
 test('BO3 measurements match this binary and cover every best-of-three format', ()=>{

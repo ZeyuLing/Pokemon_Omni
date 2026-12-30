@@ -6,6 +6,7 @@ const {rosterData} = require('./roster.cjs');
 const {encode,VIEW,PARTY} = require('./encode.cjs');
 const {library} = require('./library.cjs');
 const finalists = {...require('./finalists.cjs'),...require('./finalists-vgc.cjs')};
+const seriesFinalists = require('./finalists-bo3.cjs');
 const {validate} = require('../../legality-reference/validate.cjs');
 const {randomSource} = require('../agents.cjs');
 
@@ -39,7 +40,10 @@ function chooseTeam(format,seed,candidates) {
 // tournaments retain the full legal pool. Never narrow a caller's own pool.
 function expertPool(format) {
   const pool = library(format);
-  return finalists[format] ? finalists[format].map(i=>pool[i]) : pool;
+  // Single-game results are a poor proxy when both sides adjust between
+  // games. Only an actual BO3 evaluation may narrow the registration pool.
+  const selected = (rules(format).bestOf===3 ? seriesFinalists : finalists)[format];
+  return selected ? selected.map(i=>pool[i]) : pool;
 }
 
 function chooseOpponent(format,seed,level=2) {

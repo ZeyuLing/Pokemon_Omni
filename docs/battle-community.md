@@ -10,7 +10,7 @@
 
 [对战流程](../tools/battle-lab/arena/challenge.cjs) 在索取本轮玩家选择前锁定 NPC 指令。对战线程持有结算所需的完整状态，传给策略的只有本方视角。随机种子、对方指令和未展示配置不会作为当局策略输入。浏览器由挑战者控制，不能据此认证对战者身份、水平或排除改动客户端。这里不提供可信天梯。
 
-公开页第 2 版包含 222 个可选赛制，覆盖本地资料库的 45 个分区。部分下架规则的出处和复现范围见[历史赛制](battle-archived-rules.md)。页面上的赛制概要列出主要条款，完整报名限制仍由裁判检查。
+公开页第 2 版包含 222 个可选赛制，覆盖本地资料库的 45 个分区。部分下架规则的出处和复现范围见[历史赛制](battle-archived-rules.md)。页面上的赛制概要列出主要条款，完整报名限制仍由裁判检查。仓库中的下一版只调整了 4 个三局两胜赛制的专家阵容范围，见[选队对照](battle-agent.md#按整组比赛筛选阵容)。
 
 ## 提交与撤回
 
@@ -31,9 +31,12 @@ node tools/battle-lab/arena/offline.cjs --community
 node build/battle-ai/community/build.mjs
 OMNI_FULL_REPLAY=1 node tests/battle-community.test.cjs
 node tests/battle-community-browser.cjs
+node tests/battle-community-browser.cjs --series
 ```
 
 `build/battle-ai/challenge.html` 可直接离线打开。`build/battle-ai/community/` 包含公开页、版本清单、Worker 和 [D1 迁移](../adapters/battle-lab/site/drizzle/0000_matches.sql)。线上以独立 Sites 工程发布，绑定 `DB`，只复制这部分构建输入。不要上传工作树、研究库、开发日志、私有凭证或 ROM。发布前核对 `revision.json` 中的 Worker 代码摘要和赛制表，升级后旧页面提交会收到版本冲突。保留旧构建对应源码以便复盘。
+
+完成[设备验证](battle-agent.md#复现)后，执行 `python3 tools/battle-lab/arena/release.py`。它比对两份页面的对战线程、内嵌策略、设备选队数据与评测摘要，打包 7 个公开构建文件，再在空目录重建并比对服务端代码。`build/battle-ai/community-source.tar.gz` 是源码包，原站的托管设置与数据库保持独立。可在[构建核对记录](../research/battle-agent/2026-12-30/device.json)中查询摘要和字节数。
 
 ## 研究准入
 
@@ -47,5 +50,7 @@ node tools/battle-lab/arena/community.cjs --row "$row" --examples
 ```
 
 第一条命令校验同意版本与内容摘要，再从头运行每一局，核对每个 NPC 指令、可见菜单、终局及系列赛结果。通过的记录放入 `pokemon_data/<赛制>/community/pending/`，审核索引位于 `pokemon_data/_sources/community.json`。完整快照中已消失的先前记录随同步清理，当前版本无法复验的记录不留在待审区。应用新构建前先用对应版本复盘旧记录。第二条命令的 `row` 指向上一步生成的单条待审 JSON，仅在复验后输出手动且被裁判接受的选择，以及该步行动前的单侧可见输入。
+
+复盘工具同时认识公开第 2 版的对战线程摘要 `b6100a77…` 与当前构建。旧版记录须匹配完整摘要、裁判版本和 Wasm 校验值，再按旧名单重建对手。没有自动猜测版本的逻辑。12 份第 2 版合成记录覆盖全部 11 个三局两胜赛制及第九世代 OU，复验后逐步可见输入和选择与第 2 版一致。
 
 这些记录不会自动训练。按[审核原则](battle-data-review.md)逐场检查异常、辅助和对局质量。后续实验按整场系列赛分组，隔离同局和重复队伍，保留独立评测集。与原策略使用相同阵容、换边和多随机种子对照，通过公平性、设备预算及跨赛制回归后才考虑更新。已有[公开回放](battle-corpus.md)的来源和许可单独管理。

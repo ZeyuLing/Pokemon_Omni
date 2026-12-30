@@ -4,7 +4,7 @@
 
 ## 直接挑战
 
-[公开挑战页](https://omni-battle-lab.rosy-quail-2713.chatgpt.site) 和下述离线文件共用本机裁判与策略。公开版支持分享赛制链接及[赛后自愿提交和撤回](battle-community.md)。
+[公开挑战页](https://omni-battle-lab.rosy-quail-2713.chatgpt.site) 和下述离线文件共用本机裁判与 C 策略。公开版支持分享赛制链接及[赛后自愿提交和撤回](battle-community.md)。第 2 版与当前离线文件在 4 个三局两胜赛制使用不同的专家候选名单。
 
 构建后双击 `build/battle-ai/challenge.html`。选择世代、赛制和对手强度，可让系统分配己方阵容，也可粘贴 Showdown 文本或 JSON 数组。可逐步操作、托管一回合或托管整场。双打和三打每个位置都要选择指令。出场前可先选首发，再按原顺序补齐后排。记录从玩家视角导出。页面不联网，不上传对局，不训练模型。浏览器需支持 WebAssembly、Worker 和 gzip 解压流。
 
@@ -76,6 +76,27 @@ WebAssembly 模块没有导入函数。决策入参只有 5,522 字节的只读�
 
 [首次组合验证](../research/battle-agent/2026-12-30/holdout.json) 对上述 17 个有变化的赛制各加入 128 套新对手，交换位置。对手在 BO3 全程使用会调整的专家。4,352 组对照共 16,272 小局，旧版得 2,581 分，组合版得 2,876 分。得分率提高 6.78 个百分点，按对手分组重抽样的约 95% 区间为 4.69 至 8.85。16 个赛制的点估计提高，但 2024 G BO3 从 142/256 跌至 105/256。单局选队表现不足以说明整组 BO3 的效果。
 
+### 按整组比赛筛选阵容
+
+把 2024 G 的两个改动拆开，在同一批 256 场系列赛里只换候选名单得 121 分，只加局间调整得 147 分，同时启用得 105 分。旧名单没有保留原库的 3 号队，128 次报名中 99 次选到了 7 号队。评估一组候选时，需要考虑设备实际会选哪一队，以及对手在下一局的反应。
+
+[三局两胜评测](../research/battle-agent/2026-12-30/rosters-bo3.json)在全部 11 个赛制逐项重新筛选。每个赛制先用 48 套新对手，八队各换边打完整系列赛，共 8,448 场系列赛。对每种三队组合，用 1,024 个种子实测 C 选队频率，按该频率计算总得分，同时计入表现最差四分之一对局和均匀抽队时的得分。双方均可在局间调整。
+
+每项再用 128 套不同的对手换边，要求候选相对完整库提升至少 5 个百分点，且按整套对手配对重抽样的 95% 区间下界大于零。只有 2024 G、2024 H、2025 H、2025 J 四个 BO3 赛制达到条件，采用[系列赛名单](../tools/battle-lab/arena/finalists-bo3.cjs)。其余七项保留完整库。加上原有 19 项和额外六个单局 VGC 名单，共 29 项。
+
+名单确定后，每项另取 160 套未参与筛选的对手，换边形成 3,520 组配对。每组使用相同的对手、裁判和策略种子。对手始终开启局间调整。相同选队与策略的结果只需计算一次，合计模拟 8,014 场系列赛、18,805 小局。
+
+| 我方策略 | 系列赛得分 | 得分率 |
+| --- | ---: | ---: |
+| 完整库，不做局间调整 | 2,082 | 59.15% |
+| 第 2 版，沿用单局名单并做局间调整 | 2,304 | 65.45% |
+| 完整库，做局间调整 | 2,312 | 65.68% |
+| 按系列赛筛选，做局间调整 | 2,516 | 71.48% |
+
+与第 2 版相比提升 6.02 个百分点，按整套对手重抽样 5,000 次的约 95% 区间为 4.63 至 7.44。四项有改动的赛制都提高，其余七项不变。2024 G 独立对照从 164/320 提高到 235/320。对手由同一类专家控制，阵容由已有配置重组，没有用真人比赛训练或估计真人胜率。
+
+[另一次回归](../research/battle-agent/2026-12-30/regression.json)沿用首次组合验证的 17 项赛程。4,352 组配对中，完整库基线得 2,581 分，第 2 版得 2,876 分，修正后得 3,051 分。原先失分的 2024 G 从 105/256 回升至 199/256。这批对手参与了问题诊断，不能重复算进上面的独立验证。
+
 ### 固定阵容比较战术
 
 [结果与摘要](../research/battle-agent/2026-12-30/summary.json) 收录每个赛制的胜负、重放摘要、源码和依赖校验值。每组四场，交换双方座位和所持阵容，组内裁判种子固定。分数按胜 1、和 0.5、负 0 计算。区间按整组自助重抽样 2,000 次估计。基线 `basic` 和 `hard` 与专家共享部分估算代码，`power` 是仓库原有的 Gen 4 威力启发式。
@@ -93,14 +114,14 @@ WebAssembly 模块没有导入函数。决策入参只有 5,522 字节的只读�
 
 ## 设备验证
 
-ARM7TDMI Thumb 三个策略目标文件的 `text` 合计 28,980 字节，`data`、`bss` 都是 0。此数排除了阵容表、裁判、对接代码、链接运行库和游戏素材。WebAssembly 模块含调用接口，共 49,829 字节。26 个赛制的 207 套候选全量导出为 329,544 字节的决策表，保留 78 套专家候选需 124,176 字节。两个版本分别用 78 组选队结果与原生 C 逐一比对。只编译一个赛制的三队需 4,776 字节。
+[当前设备与页面核对记录](../research/battle-agent/2026-12-30/device.json)显示，ARM7TDMI Thumb 三个策略目标文件的 `text` 合计 28,980 字节，`data`、`bss` 都是 0。此数排除了阵容表、裁判、对接代码、链接运行库和游戏素材。WebAssembly 模块含调用接口，共 49,829 字节。29 个赛制的 231 套候选全量导出为 367,752 字节的决策表，保留 87 套专家候选需 138,504 字节。两张表分别用 87 组选队结果与原生 C 逐一比对。只编译一个赛制的三队需 4,776 字节。
 
 在 mGBA WASM 0.1.1 运行[独立测试卡](../tests/core/ai_cartridge.c)。222 个赛制的 1,500 个输入均匹配 WebAssembly 行动。出招和换人还比对了搜索节点数和所有候选索引、分数与权重的校验值。计时器测量从调用到返回的模拟时钟周期，排除局面编码和校验。栈水位为 8,192 字节，另跑一轮实际开场战斗后为 13,968 字节。开场测试先锁定 NPC 招式，再改变玩家未公开的招式，并核对实际结算和已见招式。
 
 | 任务 | 样本 | 中位数 ms | P95 ms | 最大 ms |
 | --- | ---: | ---: | ---: | ---: |
 | 按赛制选队 | 222 | 46.9 | 52.1 | 55.4 |
-| 预览选出与首发 | 191 | 132.9 | 148.7 | 156.2 |
+| 预览选出与首发 | 191 | 132.9 | 148.7 | 156.4 |
 | 单打 | 596 | 120.4 | 198.2 | 247.8 |
 | 双打 | 272 | 258.2 | 359.5 | 478.9 |
 | 三打 | 8 | 415.6 | 501.9 | 501.9 |
@@ -125,7 +146,7 @@ clang -std=c99 -pedantic -Wall -Wextra -Werror -O1 -g -fsanitize=address,undefin
 build/battle-ai/test
 ```
 
-单文件页面含参考裁判、数据、策略和界面，本次构建为 4,184,963 字节。直接提取 HTML 内的对战线程在隔离环境执行，完成 222 次配队和 222 场单局或系列赛，检查了 5,497 个玩家决策局面。
+单文件页面含参考裁判、数据、策略和界面，本次构建为 4,185,099 字节。直接提取 HTML 内的对战线程在隔离环境执行，完成 222 次配队和 222 场单局或系列赛，检查了 5,504 个玩家决策局面。
 
 使用 Playwright 和 Chromium 执行 `node tests/battle-ai-browser.cjs` 可核对本地文件在断网下的键盘、触屏、导入、托管、暂停、记录导出、双打和三局两胜。允许用 `OMNI_PLAYWRIGHT_PATH` 指定已有的 Playwright 模块，`OMNI_CHROMIUM_PATH` 指定浏览器可执行文件。Chromium 130 在 1,300 和 390 像素宽度均已通过，包括 200% 字号检查。手机宽度使用浏览器触屏模拟，没有测试实体手机。
 
@@ -140,7 +161,7 @@ cmp build/battle-ai/league/finalists.cjs tools/battle-lab/arena/finalists.cjs
 cmp build/battle-ai/league/summary.json research/battle-agent/2026-12-30/rosters.json
 ```
 
-扩展名单、系列赛调整及组合效果用以下命令验证。各赛制可按上述方式分片运行。组合评测使用新的一批对手，不参与名单筛选。
+扩展名单和系列赛调整用以下命令验证。各赛制可按上述方式分片运行。
 
 ```sh
 ai=tools/battle-lab/arena
@@ -153,9 +174,24 @@ cmp build/battle-ai/league-vgc/summary.json research/battle-agent/2026-12-30/ros
 node "$ai/series-eval.cjs" check
 node "$ai/series-eval.cjs" report
 cmp build/battle-ai/series-96/summary.json research/battle-agent/2026-12-30/series.json
-node "$ai/holdout.cjs" check
-node "$ai/holdout.cjs" report
-cmp build/battle-ai/holdout/summary.json research/battle-agent/2026-12-30/holdout.json
+```
+
+首次组合验证对应提交 `46d4915` 的 `holdout.cjs`。在该版本运行 `check` 和 `report` 可复现历史结果。当前版本只需其中 2024 G 的[合成对局计分记录](../research/battle-agent/2026-12-30/prior-series.json)做诊断，读取前会与原报告的摘要比对。以下命令在未运行过实验的工作树复现新名单、独立验证和回归。若已有原版完整赛程，可在回归的 `check` 命令后加 `--reuse build/battle-ai/holdout`，复用已核实且选队、策略都相同的对局。
+
+```sh
+ai=tools/battle-lab/arena
+evidence=research/battle-agent/2026-12-30
+mkdir -p build/battle-ai/holdout
+cp -n "$evidence/prior-series.json" build/battle-ai/holdout/gen9vgc2024reggbo3.json
+for phase in diagnose screen check validate report
+do
+  node "$ai/series-rosters.cjs" "$phase"
+done
+cmp build/battle-ai/bo3-league/summary.json "$evidence/rosters-bo3.json"
+cmp build/battle-ai/bo3-league/finalists-bo3.cjs "$ai/finalists-bo3.cjs"
+node "$ai/holdout.cjs" check --out build/battle-ai/regression
+node "$ai/holdout.cjs" report --out build/battle-ai/regression
+cmp build/battle-ai/regression/summary.json "$evidence/regression.json"
 ```
 
 以下命令重放正式评测。每次写入新目录以保护已有日志。复跑可另选输出目录，或先归档旧的验证目录。
@@ -183,3 +219,5 @@ python3 tools/battle-lab/arena/cartridge.py
 node tests/battle-ai-rom.cjs
 python3 tools/battle-lab/arena/report.py --out build/battle-ai/summary.json
 ```
+
+已有的 `summary.json` 保留第 2 版固定阵容评测的源码与测试卡摘要。本轮只调整 BO3 报名候选，固定阵容评测的 19 个赛制都不在变更范围内。无需重跑该评测也能核对当前构建。完成上方选队表、测试卡及[公开页构建](battle-community.md#发布构建)后运行 `python3 tools/battle-lab/arena/release.py`，输出 `build/battle-ai/device.json` 和独立的网站源码包。

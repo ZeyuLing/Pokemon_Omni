@@ -2,7 +2,7 @@
 // Node 22.13+ after offline.cjs --community and community/build.mjs.
 const test=require('node:test');
 const assert=require('node:assert/strict');
-const {randomBytes}=require('node:crypto');
+const {randomBytes,createHash}=require('node:crypto');
 const fs=require('node:fs');
 const path=require('node:path');
 const {preview}=require('./community-server.cjs');
@@ -64,6 +64,15 @@ test('structural limits, same-origin requests, consent, replay, retries and with
     const row=s.db.prepare('SELECT * FROM matches').get();
     assert(!JSON.stringify(row).includes(receipt));
     const report=await verifyRow(row,s.revision,true);
+    const withVersion=build=>({...row,build,id:createHash('sha256').update(build+'\n'+row.tape).digest('hex')});
+    await assert.rejects(()=>verifyRow(withVersion('0'.repeat(64)),s.revision),/build mismatch/);
+    // Gen 9 OU pilots and the replay ABI are identical to the second release.
+    const earlier=withVersion('b6100a77571dd3fbdea5654b566098af72a2a106317f889215a2dd4e8bcc2279');
+    const sameRuntime=createHash('sha256').update(fs.readFileSync('build/battle-ai/agent.wasm')).digest('hex')===
+      'c4261f8ac1ac75d6be13e6900e47876c4c3ad31f4f87a3847d0fefb4597de7bb';
+    if (sameRuntime) assert.deepEqual((await verifyRow(earlier,s.revision,true)).examples,report.examples);
+    else await assert.rejects(()=>verifyRow(earlier,s.revision),/build mismatch/);
+    await assert.rejects(()=>verifyRow(earlier,{...s.revision,version:'unknown'}),/build mismatch/);
     assert(report.acceptedManual>0 && report.acceptedManual===report.examples.length);
     assert(report.examples.every(x=>!x.policy && !x.seed && !x.opponent && !x.team));
     assert.equal(report.status,'pending-review');
