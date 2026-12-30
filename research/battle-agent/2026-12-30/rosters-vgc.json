@@ -1,0 +1,1008 @@
+{
+  "scope": "Same expert on both sides. Paired seat swaps vs 16 disjoint opponent compositions per format.",
+  "method": "95% percentile bootstrap of paired score differences with 5000 resamples of whole formats.",
+  "reference": "0.11.11",
+  "wasm": "c4261f8ac1ac75d6be13e6900e47876c4c3ad31f4f87a3847d0fefb4597de7bb",
+  "source": "6e3d1d2501fde5fadf833d621a45f948f534865b07938f98c3aad61769e10057",
+  "stats": {
+    "screen": {
+      "games": 5520,
+      "decisions": 104177,
+      "rejected": 0
+    },
+    "check": {
+      "games": 2208,
+      "decisions": 42260,
+      "rejected": 0
+    }
+  },
+  "overall": {
+    "random": {
+      "games": 736,
+      "wins": 408,
+      "losses": 328,
+      "draws": 0,
+      "score": 0.5543478260869565
+    },
+    "all": {
+      "games": 736,
+      "wins": 463,
+      "losses": 273,
+      "draws": 0,
+      "score": 0.6290760869565217
+    },
+    "finalists": {
+      "games": 736,
+      "wins": 493,
+      "losses": 243,
+      "draws": 0,
+      "score": 0.6698369565217391
+    }
+  },
+  "gains": {
+    "allVsRandom": {
+      "difference": 0.07472826086956522,
+      "ci95": [
+        0.012228260869565218,
+        0.14130434782608695
+      ],
+      "better": 15,
+      "same": 3,
+      "worse": 5
+    },
+    "finalistsVsAll": {
+      "difference": 0.04076086956521739,
+      "ci95": [
+        -0.017663043478260868,
+        0.09103260869565218
+      ],
+      "better": 13,
+      "same": 5,
+      "worse": 5
+    },
+    "finalistsVsRandom": {
+      "difference": 0.11548913043478261,
+      "ci95": [
+        0.03940217391304348,
+        0.18614130434782608
+      ],
+      "better": 18,
+      "same": 1,
+      "worse": 4
+    }
+  },
+  "selected": {
+    "gen9championsvgc2026regma": [
+      0,
+      4,
+      6
+    ],
+    "gen9championsvgc2026regmabo3": [
+      2,
+      4,
+      6
+    ],
+    "gen9championsvgc2026regmb": [
+      0,
+      3,
+      6
+    ],
+    "gen9championsvgc2026regmbbo3": [
+      3,
+      5,
+      6
+    ],
+    "gen9vgc2023regc": [
+      0,
+      1,
+      7
+    ],
+    "gen9vgc2023regd": [
+      1,
+      2,
+      7
+    ],
+    "gen9vgc2024regf": [
+      1,
+      2,
+      3
+    ],
+    "gen9vgc2024regfbo3": [
+      3,
+      4,
+      5
+    ],
+    "gen9vgc2024regg": [
+      0,
+      3,
+      5
+    ],
+    "gen9vgc2024reggbo3": [
+      2,
+      4,
+      7
+    ],
+    "gen9vgc2024regh": [
+      1,
+      2,
+      3
+    ],
+    "gen9vgc2024reghbo3": [
+      0,
+      2,
+      3
+    ],
+    "gen9vgc2025regg": [
+      2,
+      3,
+      5
+    ],
+    "gen9vgc2025reggbo3": [
+      0,
+      2,
+      3
+    ],
+    "gen9vgc2025regh": [
+      1,
+      2,
+      3
+    ],
+    "gen9vgc2025reghbo3": [
+      0,
+      2,
+      3
+    ],
+    "gen9vgc2025regibo3": [
+      1,
+      2,
+      3
+    ],
+    "gen9vgc2025regj": [
+      0,
+      1,
+      5
+    ],
+    "gen9vgc2025regjbo3": [
+      0,
+      2,
+      6
+    ],
+    "gen9vgc2026regf": [
+      1,
+      2,
+      3
+    ],
+    "gen9vgc2026regfbo3": [
+      1,
+      2,
+      3
+    ],
+    "gen9vgc2026regi": [
+      0,
+      3,
+      4
+    ],
+    "gen9vgc2026regibo3": [
+      1,
+      2,
+      7
+    ]
+  },
+  "byFormat": {
+    "gen9championsvgc2026regma": {
+      "random": {
+        "games": 32,
+        "wins": 24,
+        "losses": 8,
+        "draws": 0,
+        "score": 0.75
+      },
+      "all": {
+        "games": 32,
+        "wins": 17,
+        "losses": 15,
+        "draws": 0,
+        "score": 0.53125
+      },
+      "finalists": {
+        "games": 32,
+        "wins": 14,
+        "losses": 18,
+        "draws": 0,
+        "score": 0.4375
+      }
+    },
+    "gen9championsvgc2026regmabo3": {
+      "random": {
+        "games": 32,
+        "wins": 16,
+        "losses": 16,
+        "draws": 0,
+        "score": 0.5
+      },
+      "all": {
+        "games": 32,
+        "wins": 21,
+        "losses": 11,
+        "draws": 0,
+        "score": 0.65625
+      },
+      "finalists": {
+        "games": 32,
+        "wins": 19,
+        "losses": 13,
+        "draws": 0,
+        "score": 0.59375
+      }
+    },
+    "gen9championsvgc2026regmb": {
+      "random": {
+        "games": 32,
+        "wins": 14,
+        "losses": 18,
+        "draws": 0,
+        "score": 0.4375
+      },
+      "all": {
+        "games": 32,
+        "wins": 19,
+        "losses": 13,
+        "draws": 0,
+        "score": 0.59375
+      },
+      "finalists": {
+        "games": 32,
+        "wins": 23,
+        "losses": 9,
+        "draws": 0,
+        "score": 0.71875
+      }
+    },
+    "gen9championsvgc2026regmbbo3": {
+      "random": {
+        "games": 32,
+        "wins": 18,
+        "losses": 14,
+        "draws": 0,
+        "score": 0.5625
+      },
+      "all": {
+        "games": 32,
+        "wins": 18,
+        "losses": 14,
+        "draws": 0,
+        "score": 0.5625
+      },
+      "finalists": {
+        "games": 32,
+        "wins": 18,
+        "losses": 14,
+        "draws": 0,
+        "score": 0.5625
+      }
+    },
+    "gen9vgc2023regc": {
+      "random": {
+        "games": 32,
+        "wins": 23,
+        "losses": 9,
+        "draws": 0,
+        "score": 0.71875
+      },
+      "all": {
+        "games": 32,
+        "wins": 24,
+        "losses": 8,
+        "draws": 0,
+        "score": 0.75
+      },
+      "finalists": {
+        "games": 32,
+        "wins": 24,
+        "losses": 8,
+        "draws": 0,
+        "score": 0.75
+      }
+    },
+    "gen9vgc2023regd": {
+      "random": {
+        "games": 32,
+        "wins": 16,
+        "losses": 16,
+        "draws": 0,
+        "score": 0.5
+      },
+      "all": {
+        "games": 32,
+        "wins": 16,
+        "losses": 16,
+        "draws": 0,
+        "score": 0.5
+      },
+      "finalists": {
+        "games": 32,
+        "wins": 24,
+        "losses": 8,
+        "draws": 0,
+        "score": 0.75
+      }
+    },
+    "gen9vgc2024regf": {
+      "random": {
+        "games": 32,
+        "wins": 20,
+        "losses": 12,
+        "draws": 0,
+        "score": 0.625
+      },
+      "all": {
+        "games": 32,
+        "wins": 26,
+        "losses": 6,
+        "draws": 0,
+        "score": 0.8125
+      },
+      "finalists": {
+        "games": 32,
+        "wins": 26,
+        "losses": 6,
+        "draws": 0,
+        "score": 0.8125
+      }
+    },
+    "gen9vgc2024regfbo3": {
+      "random": {
+        "games": 32,
+        "wins": 14,
+        "losses": 18,
+        "draws": 0,
+        "score": 0.4375
+      },
+      "all": {
+        "games": 32,
+        "wins": 18,
+        "losses": 14,
+        "draws": 0,
+        "score": 0.5625
+      },
+      "finalists": {
+        "games": 32,
+        "wins": 19,
+        "losses": 13,
+        "draws": 0,
+        "score": 0.59375
+      }
+    },
+    "gen9vgc2024regg": {
+      "random": {
+        "games": 32,
+        "wins": 14,
+        "losses": 18,
+        "draws": 0,
+        "score": 0.4375
+      },
+      "all": {
+        "games": 32,
+        "wins": 24,
+        "losses": 8,
+        "draws": 0,
+        "score": 0.75
+      },
+      "finalists": {
+        "games": 32,
+        "wins": 28,
+        "losses": 4,
+        "draws": 0,
+        "score": 0.875
+      }
+    },
+    "gen9vgc2024reggbo3": {
+      "random": {
+        "games": 32,
+        "wins": 16,
+        "losses": 16,
+        "draws": 0,
+        "score": 0.5
+      },
+      "all": {
+        "games": 32,
+        "wins": 17,
+        "losses": 15,
+        "draws": 0,
+        "score": 0.53125
+      },
+      "finalists": {
+        "games": 32,
+        "wins": 22,
+        "losses": 10,
+        "draws": 0,
+        "score": 0.6875
+      }
+    },
+    "gen9vgc2024regh": {
+      "random": {
+        "games": 32,
+        "wins": 15,
+        "losses": 17,
+        "draws": 0,
+        "score": 0.46875
+      },
+      "all": {
+        "games": 32,
+        "wins": 21,
+        "losses": 11,
+        "draws": 0,
+        "score": 0.65625
+      },
+      "finalists": {
+        "games": 32,
+        "wins": 28,
+        "losses": 4,
+        "draws": 0,
+        "score": 0.875
+      }
+    },
+    "gen9vgc2024reghbo3": {
+      "random": {
+        "games": 32,
+        "wins": 13,
+        "losses": 19,
+        "draws": 0,
+        "score": 0.40625
+      },
+      "all": {
+        "games": 32,
+        "wins": 24,
+        "losses": 8,
+        "draws": 0,
+        "score": 0.75
+      },
+      "finalists": {
+        "games": 32,
+        "wins": 21,
+        "losses": 11,
+        "draws": 0,
+        "score": 0.65625
+      }
+    },
+    "gen9vgc2025regg": {
+      "random": {
+        "games": 32,
+        "wins": 14,
+        "losses": 18,
+        "draws": 0,
+        "score": 0.4375
+      },
+      "all": {
+        "games": 32,
+        "wins": 14,
+        "losses": 18,
+        "draws": 0,
+        "score": 0.4375
+      },
+      "finalists": {
+        "games": 32,
+        "wins": 22,
+        "losses": 10,
+        "draws": 0,
+        "score": 0.6875
+      }
+    },
+    "gen9vgc2025reggbo3": {
+      "random": {
+        "games": 32,
+        "wins": 20,
+        "losses": 12,
+        "draws": 0,
+        "score": 0.625
+      },
+      "all": {
+        "games": 32,
+        "wins": 19,
+        "losses": 13,
+        "draws": 0,
+        "score": 0.59375
+      },
+      "finalists": {
+        "games": 32,
+        "wins": 23,
+        "losses": 9,
+        "draws": 0,
+        "score": 0.71875
+      }
+    },
+    "gen9vgc2025regh": {
+      "random": {
+        "games": 32,
+        "wins": 15,
+        "losses": 17,
+        "draws": 0,
+        "score": 0.46875
+      },
+      "all": {
+        "games": 32,
+        "wins": 20,
+        "losses": 12,
+        "draws": 0,
+        "score": 0.625
+      },
+      "finalists": {
+        "games": 32,
+        "wins": 22,
+        "losses": 10,
+        "draws": 0,
+        "score": 0.6875
+      }
+    },
+    "gen9vgc2025reghbo3": {
+      "random": {
+        "games": 32,
+        "wins": 21,
+        "losses": 11,
+        "draws": 0,
+        "score": 0.65625
+      },
+      "all": {
+        "games": 32,
+        "wins": 23,
+        "losses": 9,
+        "draws": 0,
+        "score": 0.71875
+      },
+      "finalists": {
+        "games": 32,
+        "wins": 22,
+        "losses": 10,
+        "draws": 0,
+        "score": 0.6875
+      }
+    },
+    "gen9vgc2025regibo3": {
+      "random": {
+        "games": 32,
+        "wins": 17,
+        "losses": 15,
+        "draws": 0,
+        "score": 0.53125
+      },
+      "all": {
+        "games": 32,
+        "wins": 18,
+        "losses": 14,
+        "draws": 0,
+        "score": 0.5625
+      },
+      "finalists": {
+        "games": 32,
+        "wins": 22,
+        "losses": 10,
+        "draws": 0,
+        "score": 0.6875
+      }
+    },
+    "gen9vgc2025regj": {
+      "random": {
+        "games": 32,
+        "wins": 23,
+        "losses": 9,
+        "draws": 0,
+        "score": 0.71875
+      },
+      "all": {
+        "games": 32,
+        "wins": 21,
+        "losses": 11,
+        "draws": 0,
+        "score": 0.65625
+      },
+      "finalists": {
+        "games": 32,
+        "wins": 24,
+        "losses": 8,
+        "draws": 0,
+        "score": 0.75
+      }
+    },
+    "gen9vgc2025regjbo3": {
+      "random": {
+        "games": 32,
+        "wins": 26,
+        "losses": 6,
+        "draws": 0,
+        "score": 0.8125
+      },
+      "all": {
+        "games": 32,
+        "wins": 17,
+        "losses": 15,
+        "draws": 0,
+        "score": 0.53125
+      },
+      "finalists": {
+        "games": 32,
+        "wins": 18,
+        "losses": 14,
+        "draws": 0,
+        "score": 0.5625
+      }
+    },
+    "gen9vgc2026regf": {
+      "random": {
+        "games": 32,
+        "wins": 14,
+        "losses": 18,
+        "draws": 0,
+        "score": 0.4375
+      },
+      "all": {
+        "games": 32,
+        "wins": 21,
+        "losses": 11,
+        "draws": 0,
+        "score": 0.65625
+      },
+      "finalists": {
+        "games": 32,
+        "wins": 21,
+        "losses": 11,
+        "draws": 0,
+        "score": 0.65625
+      }
+    },
+    "gen9vgc2026regfbo3": {
+      "random": {
+        "games": 32,
+        "wins": 17,
+        "losses": 15,
+        "draws": 0,
+        "score": 0.53125
+      },
+      "all": {
+        "games": 32,
+        "wins": 18,
+        "losses": 14,
+        "draws": 0,
+        "score": 0.5625
+      },
+      "finalists": {
+        "games": 32,
+        "wins": 19,
+        "losses": 13,
+        "draws": 0,
+        "score": 0.59375
+      }
+    },
+    "gen9vgc2026regi": {
+      "random": {
+        "games": 32,
+        "wins": 24,
+        "losses": 8,
+        "draws": 0,
+        "score": 0.75
+      },
+      "all": {
+        "games": 32,
+        "wins": 22,
+        "losses": 10,
+        "draws": 0,
+        "score": 0.6875
+      },
+      "finalists": {
+        "games": 32,
+        "wins": 22,
+        "losses": 10,
+        "draws": 0,
+        "score": 0.6875
+      }
+    },
+    "gen9vgc2026regibo3": {
+      "random": {
+        "games": 32,
+        "wins": 14,
+        "losses": 18,
+        "draws": 0,
+        "score": 0.4375
+      },
+      "all": {
+        "games": 32,
+        "wins": 25,
+        "losses": 7,
+        "draws": 0,
+        "score": 0.78125
+      },
+      "finalists": {
+        "games": 32,
+        "wins": 12,
+        "losses": 20,
+        "draws": 0,
+        "score": 0.375
+      }
+    }
+  },
+  "evidence": {
+    "gen9championsvgc2026regma": {
+      "pool": "c670dbe03d4db1d6dd198bccbb5eb7d554055ce333eef24ef5790de9f36059d9",
+      "screen": "aef20054b5bef4eea8580b105f13079333c4fac2a517a6795cbaaa944122167f",
+      "check": "9b55a02a78ca56b030a3a1cc0e08cd19532817b4b2ed0a8ee0e40f6f469b48ab"
+    },
+    "gen9championsvgc2026regmabo3": {
+      "pool": "c670dbe03d4db1d6dd198bccbb5eb7d554055ce333eef24ef5790de9f36059d9",
+      "screen": "46e5b6e7e9d1e8a7dd52dd42f55707208371017df7bda2b7e768357911d460bc",
+      "check": "b611ad2b55607a51006d7fbd8a43cd19bf4442ef2c02d941b71b6c4bc5198ad7"
+    },
+    "gen9championsvgc2026regmb": {
+      "pool": "ce3568a171441c7d27fe6dcdbba2e0923080ad00bd8126eca0f2462d900b0248",
+      "screen": "3767eafef89846b15808861f5fa6041b123a71c0add7a1f9742d38c466f0913d",
+      "check": "24d0d5a5cdac24fd244b41531f8264ef3c67b56034e04b8220d6f03b13df530f"
+    },
+    "gen9championsvgc2026regmbbo3": {
+      "pool": "ce3568a171441c7d27fe6dcdbba2e0923080ad00bd8126eca0f2462d900b0248",
+      "screen": "f7e2e97372cc6bb093b9d0fc3085abb0e6b89cd36210efa2d4fef3cccc134d9d",
+      "check": "d82f1b22d208aa7d279cb77d1c44ee0cb63a8e93127d55e044a1a6ee85486689"
+    },
+    "gen9vgc2023regc": {
+      "pool": "40cfb871e0d9a62be8affd113add34f5ac35db64838d8f51952c1bc175cf9a35",
+      "screen": "e510ed20fe1700ba4a2481fac7fe4e396d3df823301165b779f975a7e88fcc10",
+      "check": "f2572c3f9c838fe2fe1e98c620b3432939707adec6484bc86ad6c62f41cfc61d"
+    },
+    "gen9vgc2023regd": {
+      "pool": "6ac50f801ebf5d5b1f1b3f34e7de50555839b119de401cc14539ecb7b5e6e617",
+      "screen": "7ca19488a487cd5b846cea3838829eef5bfcd50370df2e024494c91be0dd0d31",
+      "check": "1c687c04866fca9e0b04e4aee17044a9878c55c52687440e0f47d9585307801a"
+    },
+    "gen9vgc2024regf": {
+      "pool": "40a7358b06ff1e8681344d03d9700e1cae150170d03a4596d7e8156414b70b0c",
+      "screen": "d5b95c9b441bf75f9e655d991a4a48b80300488ed05bb4ab2b40fec0b48cdebf",
+      "check": "6daf12135a7a799b744038ed73afe30c1214065add9bf29d14b73d510327acfd"
+    },
+    "gen9vgc2024regfbo3": {
+      "pool": "40a7358b06ff1e8681344d03d9700e1cae150170d03a4596d7e8156414b70b0c",
+      "screen": "1c946301ea8207406c8000861551ed9f9fd9c821d3f72c78e43611129a4c1f41",
+      "check": "d9c9c82433ffba0e8d6359620c70fbad59f972cf3f72dbd2126ae48a70dc8e2c"
+    },
+    "gen9vgc2024regg": {
+      "pool": "1eab49be88598ac2d75c54f1e5d3eccf4b5c0a9f18ab91c1e2912b3e46741c01",
+      "screen": "ad9f5a31722f4837ef8b4c192b5983e4bab21033f5e9d3f5ba8cd93e06005031",
+      "check": "735d9bf0b35ad32bfeacaba8dbf8575808303484da3737c769f03a8d58f0b989"
+    },
+    "gen9vgc2024reggbo3": {
+      "pool": "1eab49be88598ac2d75c54f1e5d3eccf4b5c0a9f18ab91c1e2912b3e46741c01",
+      "screen": "44dfbed7cea1e13ac6fd7b8f25001cd84900e7c8618c84bcb193bd3bb70f87f6",
+      "check": "bf581ad447568c2a94e5c52d78ea5907babe35530d26e862198f6ac28e825a1a"
+    },
+    "gen9vgc2024regh": {
+      "pool": "d0305a5de09bf708ed4578b13300ce8aa687d011f7d5806c6d93236f7a093711",
+      "screen": "1c9c73a871811974dfedd6707f82226071bf7d1acb91af72349049f4ed89dc2f",
+      "check": "60b0c838728e3fb8f211883bda474de38db1032d0f2a8e58ac00baf6a0288b73"
+    },
+    "gen9vgc2024reghbo3": {
+      "pool": "d0305a5de09bf708ed4578b13300ce8aa687d011f7d5806c6d93236f7a093711",
+      "screen": "a7693f4ede4806d345dd498e6f0609e502fabe35ffae1ce0321c86d4d90d35bb",
+      "check": "54e925bdda29e50e70b2f2b402a35400d00c1c4718ee0560f20293722d18f332"
+    },
+    "gen9vgc2025regg": {
+      "pool": "1eab49be88598ac2d75c54f1e5d3eccf4b5c0a9f18ab91c1e2912b3e46741c01",
+      "screen": "fafd030463f144fffd961f48e9451d7330c27b2a931ac69ecd29074f665c65b7",
+      "check": "3e03a5b6d09edbe3e3987d9a15786446c31acf379c370b2e186304e4cd07843f"
+    },
+    "gen9vgc2025reggbo3": {
+      "pool": "1eab49be88598ac2d75c54f1e5d3eccf4b5c0a9f18ab91c1e2912b3e46741c01",
+      "screen": "0e75bce7ab41a8d119e038f8139b97439e27145ac1786c81bef8cdea411d4f10",
+      "check": "bcddf1bc318367d9fd6727854d2f4bc703bf43993739d04cfec637fe21926ec8"
+    },
+    "gen9vgc2025regh": {
+      "pool": "d0305a5de09bf708ed4578b13300ce8aa687d011f7d5806c6d93236f7a093711",
+      "screen": "3d8cc6891476c1dc6af1ee0b4a08795de5e619fa4ec073862219be7a5efa989a",
+      "check": "1b968c075e2772ff930f3758afb7dc3ca42103d7589a42b1e50c5afc09601ea3"
+    },
+    "gen9vgc2025reghbo3": {
+      "pool": "d0305a5de09bf708ed4578b13300ce8aa687d011f7d5806c6d93236f7a093711",
+      "screen": "2d9ed913d1f224f731fa0f7db6116dfc6a7d3a129e2236897da4a783f38ae0ac",
+      "check": "a8c08e552617475e111a67cf906cfca5856ce490da04ea410b3d26b932d39694"
+    },
+    "gen9vgc2025regibo3": {
+      "pool": "954705719206fe433a6f00585e6b9dc822aaefe2491c91e01abd39aec8a77af5",
+      "screen": "2aa2a51a51b49455df465fad371b0a9c2f83e5eb18c955db191ca7d63f460ae3",
+      "check": "994b886b6e7362c5f5ba051670e89214f4ba4aa654a41445416335c330a66c08"
+    },
+    "gen9vgc2025regj": {
+      "pool": "954705719206fe433a6f00585e6b9dc822aaefe2491c91e01abd39aec8a77af5",
+      "screen": "80d44df590f51a01e8946624b4ce173cc5d577169ad8c310c5d08c7e4d21c50a",
+      "check": "e34952f33c8adf97b01533ae8bba9a8de31f0a2711c838bfa43df1319bc8a939"
+    },
+    "gen9vgc2025regjbo3": {
+      "pool": "954705719206fe433a6f00585e6b9dc822aaefe2491c91e01abd39aec8a77af5",
+      "screen": "05ef9d8a6442907dc1b3fcf8c2e2bed63117af8268864e3a7bc81dcf85adfd8d",
+      "check": "52c602dd431fc9e33c784f3c999f0bd4337bf5d1715119e169fc49fe9dbc9763"
+    },
+    "gen9vgc2026regf": {
+      "pool": "40a7358b06ff1e8681344d03d9700e1cae150170d03a4596d7e8156414b70b0c",
+      "screen": "054c1e75e794d2a657d51110d47f4d925ef10fa779cbdb75fc3b2a92bbba46f9",
+      "check": "953a85bfd6c04968c543514443f2ad35b28baea1dd9f0b74314590105c0dcfd6"
+    },
+    "gen9vgc2026regfbo3": {
+      "pool": "40a7358b06ff1e8681344d03d9700e1cae150170d03a4596d7e8156414b70b0c",
+      "screen": "4b6f0e6787d74a75ae7c0805d782eca7335d29059fcddad3e3d543220f1fd3b3",
+      "check": "2cc521ceda4ea640c9840541765135ab959e12707974c98aed25fa937e7cd5de"
+    },
+    "gen9vgc2026regi": {
+      "pool": "954705719206fe433a6f00585e6b9dc822aaefe2491c91e01abd39aec8a77af5",
+      "screen": "54a072ece4b32287a22164665fd3ddf64bca30876cfa566470a8675b5785860f",
+      "check": "61ba9eb4ce3cc4049958cd056db032eb539be40ca312fe58aa4c0bfc2de65c90"
+    },
+    "gen9vgc2026regibo3": {
+      "pool": "954705719206fe433a6f00585e6b9dc822aaefe2491c91e01abd39aec8a77af5",
+      "screen": "e3c6fef92efd4851b72dbe8b0b5fe7d8b7ded14b1e8155fe9e107432816efe67",
+      "check": "233e1d63c454332f447e0bc9a6940b0e836dec6c417226c72ee9f51cec314e84"
+    }
+  },
+  "confirmation": {
+    "gen9championsvgc2026regmb": {
+      "format": "gen9championsvgc2026regmb",
+      "wasm": "c4261f8ac1ac75d6be13e6900e47876c4c3ad31f4f87a3847d0fefb4597de7bb",
+      "check": "24d0d5a5cdac24fd244b41531f8264ef3c67b56034e04b8220d6f03b13df530f",
+      "opponents": "837193fa37540979167ebc18c40dd97c982823f12cb815b82a03a63bbe549f48",
+      "full": 73,
+      "shortlist": 58,
+      "stats": {
+        "games": 256,
+        "decisions": 5544,
+        "rejected": 0
+      }
+    },
+    "gen9vgc2023regd": {
+      "format": "gen9vgc2023regd",
+      "wasm": "c4261f8ac1ac75d6be13e6900e47876c4c3ad31f4f87a3847d0fefb4597de7bb",
+      "check": "1c687c04866fca9e0b04e4aee17044a9878c55c52687440e0f47d9585307801a",
+      "opponents": "0a0297c5ebc9117b53aa218af32f511fd04e8576ca618e1f6d797b2e46848d9c",
+      "full": 61,
+      "shortlist": 79,
+      "stats": {
+        "games": 256,
+        "decisions": 4379,
+        "rejected": 0
+      }
+    },
+    "gen9vgc2024regg": {
+      "format": "gen9vgc2024regg",
+      "wasm": "c4261f8ac1ac75d6be13e6900e47876c4c3ad31f4f87a3847d0fefb4597de7bb",
+      "check": "735d9bf0b35ad32bfeacaba8dbf8575808303484da3737c769f03a8d58f0b989",
+      "opponents": "2de3c7ce8b0185548d0639db62c36afd7d75092ea75fa8af8baaa5ed8f12556b",
+      "full": 70,
+      "shortlist": 89,
+      "stats": {
+        "games": 256,
+        "decisions": 4842,
+        "rejected": 0
+      }
+    },
+    "gen9vgc2024reggbo3": {
+      "format": "gen9vgc2024reggbo3",
+      "wasm": "c4261f8ac1ac75d6be13e6900e47876c4c3ad31f4f87a3847d0fefb4597de7bb",
+      "check": "bf581ad447568c2a94e5c52d78ea5907babe35530d26e862198f6ac28e825a1a",
+      "opponents": "aa575ebb8c83d098ab257ca497e5908885e6f0980f9e2e8c7457b3b4c1f6316a",
+      "full": 69,
+      "shortlist": 78,
+      "stats": {
+        "games": 256,
+        "decisions": 4871,
+        "rejected": 0
+      }
+    },
+    "gen9vgc2024regh": {
+      "format": "gen9vgc2024regh",
+      "wasm": "c4261f8ac1ac75d6be13e6900e47876c4c3ad31f4f87a3847d0fefb4597de7bb",
+      "check": "60b0c838728e3fb8f211883bda474de38db1032d0f2a8e58ac00baf6a0288b73",
+      "opponents": "ab97d9b36ca241e4641dd0ef2f11eae4b74a92c0034b19c20c971bc7352dfa7f",
+      "full": 75,
+      "shortlist": 92,
+      "stats": {
+        "games": 256,
+        "decisions": 4976,
+        "rejected": 0
+      }
+    },
+    "gen9vgc2025regg": {
+      "format": "gen9vgc2025regg",
+      "wasm": "c4261f8ac1ac75d6be13e6900e47876c4c3ad31f4f87a3847d0fefb4597de7bb",
+      "check": "3e03a5b6d09edbe3e3987d9a15786446c31acf379c370b2e186304e4cd07843f",
+      "opponents": "d440e97afd0d305edb64a9222411d767b71d7a2196eada8482db4e348e017c8b",
+      "full": 66,
+      "shortlist": 83,
+      "stats": {
+        "games": 256,
+        "decisions": 4885,
+        "rejected": 0
+      }
+    },
+    "gen9vgc2025reggbo3": {
+      "format": "gen9vgc2025reggbo3",
+      "wasm": "c4261f8ac1ac75d6be13e6900e47876c4c3ad31f4f87a3847d0fefb4597de7bb",
+      "check": "bcddf1bc318367d9fd6727854d2f4bc703bf43993739d04cfec637fe21926ec8",
+      "opponents": "2e8f0b927c4bc1c9ee397cf145f12138193f94230342b73f6a11281bfa8001bd",
+      "full": 85,
+      "shortlist": 84,
+      "stats": {
+        "games": 256,
+        "decisions": 4830,
+        "rejected": 0
+      }
+    },
+    "gen9vgc2025regh": {
+      "format": "gen9vgc2025regh",
+      "wasm": "c4261f8ac1ac75d6be13e6900e47876c4c3ad31f4f87a3847d0fefb4597de7bb",
+      "check": "1b968c075e2772ff930f3758afb7dc3ca42103d7589a42b1e50c5afc09601ea3",
+      "opponents": "c9a21112f6c3bcbbf526f67f9eab42687866eb5263c1d74c0634e90f3fea8acf",
+      "full": 87,
+      "shortlist": 98,
+      "stats": {
+        "games": 256,
+        "decisions": 5210,
+        "rejected": 0
+      }
+    },
+    "gen9vgc2025regibo3": {
+      "format": "gen9vgc2025regibo3",
+      "wasm": "c4261f8ac1ac75d6be13e6900e47876c4c3ad31f4f87a3847d0fefb4597de7bb",
+      "check": "994b886b6e7362c5f5ba051670e89214f4ba4aa654a41445416335c330a66c08",
+      "opponents": "be688f193fadc878110f76bb721e7a105b3b028e6791b9a0f43c6351b235e137",
+      "full": 90,
+      "shortlist": 89,
+      "stats": {
+        "games": 256,
+        "decisions": 4418,
+        "rejected": 0
+      }
+    },
+    "gen9vgc2025regj": {
+      "format": "gen9vgc2025regj",
+      "wasm": "c4261f8ac1ac75d6be13e6900e47876c4c3ad31f4f87a3847d0fefb4597de7bb",
+      "check": "e34952f33c8adf97b01533ae8bba9a8de31f0a2711c838bfa43df1319bc8a939",
+      "opponents": "82b17c20eaf7730239ea1a3d3cf085b8052ebb0de319635edd7e79c3dae57489",
+      "full": 83,
+      "shortlist": 98,
+      "stats": {
+        "games": 256,
+        "decisions": 4484,
+        "rejected": 0
+      }
+    }
+  },
+  "deployed": {
+    "gen9vgc2023regd": [
+      1,
+      2,
+      7
+    ],
+    "gen9vgc2024regg": [
+      0,
+      3,
+      5
+    ],
+    "gen9vgc2024reggbo3": [
+      2,
+      4,
+      7
+    ],
+    "gen9vgc2024regh": [
+      1,
+      2,
+      3
+    ],
+    "gen9vgc2025regg": [
+      2,
+      3,
+      5
+    ],
+    "gen9vgc2025regh": [
+      1,
+      2,
+      3
+    ],
+    "gen9vgc2025regj": [
+      0,
+      1,
+      5
+    ]
+  }
+}

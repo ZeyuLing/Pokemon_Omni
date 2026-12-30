@@ -111,6 +111,7 @@ def main():
                         help="Include the raw log mirror, for private local inspection only")
     args = parser.parse_args()
     root = args.root.resolve()
+    root.mkdir(parents=True,exist_ok=True,mode=0o700)
     plan = [a for a in assets() if a["license"] != 'unspecified' or args.include_unlicensed_for_inspection]
     print(f"{len(plan)} files / {sum(a['bytes'] for a in plan)} bytes", flush=True)
     # Start the longest archive first, let smaller archives finish in parallel.

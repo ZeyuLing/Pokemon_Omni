@@ -40,6 +40,95 @@ test('preflight resolves inherited clauses and respects open team sheet rules', 
   assert.equal(rules('gen9nationaldex').teraBanned,true);
 });
 
+test('only an unambiguous broadcast team sheet can resolve a masked preview form', () => {
+  const {opponent}=require('../tools/battle-lab/arena/scout.cjs');
+  const preview=['Urshifu-*, L50, M'];
+  const rapid={species:'Urshifu-Rapid-Strike',moves:['surgingstrikes'],item:'choicescarf'};
+  const other={species:'Urshifu',moves:['wickedblow'],item:'focussash'};
+  for (const sheet of [undefined,[rapid,other]]) {
+    const [unknown]=opponent({preview,sheet},2,true);
+    assert.equal(unknown.details,preview[0]);
+    assert(!unknown.sheet && !unknown.item);
+  }
+  const [known]=opponent({preview,sheet:[rapid]},2,true);
+  assert.equal(known.details,'Urshifu-Rapid-Strike, L50, M');
+  assert.equal(known.item,rapid.item);
+  assert.deepEqual(known.moves,rapid.moves);
+  for (const format of require('../tools/battle-lab/arena/formats.cjs').ids.filter(f=>rules(f).sheets==='open')) {
+    for (const team of library(format)) {
+      const battle=new BattleEnvironment(config([team,team],format));
+      try {
+        const {foe}=scout(battle.observe('p1'));
+        const shown=opponent(foe,2,true);
+        assert.equal(shown.length,team.length);
+        assert(shown.every(m=>m.sheet && m.moves.length),format);
+      } finally { battle.close(); }
+    }
+  }
+});
+
+test('archived regulations change team legality, item choices and disclosed information', () => {
+  const {briefing} = require('../tools/battle-lab/arena/menu.cjs');
+  const f='gen9vgc2024regf', g='gen9vgc2024regg', h='gen9vgc2025regh',
+    i='gen9vgc2025regi', j='gen9vgc2025regj';
+  // Control for roster and moves while changing only the regulation.
+  const single=library(g)[0], dual=library(i)[0];
+  assert(validate(single,g).valid && !validate(single,f).valid);
+  assert(validate(dual,i).valid && !validate(dual,g).valid);
+  const ordinary=library(f).find(t=>t.some(m=>m.species==='fluttermane'));
+  assert(validate(ordinary,f).valid && !validate(ordinary,h).valid);
+  assert(rules(h).paradoxBanned && rules(h).subLegendaryBanned && rules(h).restrictedBanned);
+  const mythical=structuredClone(dual);
+  mythical[0]=mon('Mew','Synchronize',['Psychic']);
+  assert(validate(mythical,j).valid && !validate(mythical,i).valid);
+  mythical[2]=dual[0];
+  assert(!validate(mythical,j).valid);
+  assert.match(briefing(rules(j)).join(' '),/最多 2 只（含幻之宝可梦）/);
+  assert.equal(rules(j).sheets,'closed');
+  for (const fmt of [f,g,h,i,j,'gen9vgc2026regf','gen9vgc2026regi']) {
+    assert.equal(rules(fmt).bestOf,1);
+    const p=rules(fmt+'bo3');
+    assert.deepEqual([p.width,p.bring,p.fixed,p.sheets,p.bestOf],[2,4,50,'open',3]);
+    const t=structuredClone(library(fmt)[0]);
+    t[1].item=t[0].item;
+    assert(!validate(t,fmt).valid);
+  }
+  const withSand=library('gen3ou').find(t=>t.some(m=>m.species==='tyranitar'));
+  assert(validate(withSand,'gen3ou').valid && !validate(withSand,'gen3ounotyranitar').valid);
+  assert(!library('gen3ounotyranitar').flat().some(m=>m.species==='tyranitar'));
+});
+
+test('series adaptation uses just the losing side’s own deployment and the public outcome', () => {
+  const {createSeriesPolicy}=require('../tools/battle-lab/arena/agent.cjs');
+  const format='gen9vgc2024regfbo3';
+  const e=new BattleEnvironment(config(library(format).slice(0,2),format));
+  try {
+    const view=e.observe('p2');
+    const preview=(coach)=>{
+      let mask;
+      const id=coach.start(43,d=>{mask=d.packed.at(-1);})(view).id;
+      return {id,mask};
+    };
+    const coach=createSeriesPolicy(format), first=preview(coach);
+    assert.equal(first.mask,0);
+    coach.finish('p2');
+    assert.deepEqual(preview(coach),first);
+    coach.finish('p1');
+    const after=preview(coach);
+    const roleBits=[...first.id.slice(5)].reduce((m,s,i)=>m | 1<<(Number(s)-1+(i<2?0:6)),0);
+    assert.equal(after.mask,roleBits);
+    assert.notEqual(after.id,first.id);
+    assert(advertised(view,after.id));
+    assert.deepEqual(preview(createSeriesPolicy(format)),first);
+    const basic=createSeriesPolicy(format,0);
+    preview(basic);basic.finish('p1');
+    assert.equal(preview(basic).mask,0);
+    assert.throws(()=>coach.start(2)(e.observe('p1')),/Series side/);
+    e.step({p1:'team 1234',p2:first.id});
+    assert.equal(encode(e.observe('p2'),2,roleBits).at(-1),0);
+  } finally {e.close();}
+});
+
 test('Nintendo Cup preview reserves a legal level budget, including for imported teams', () => {
   for (const format of ['gen1nc1997','gen2nc2000']) {
     const teams = structuredClone(library(format).slice(0,2));
@@ -423,10 +512,11 @@ test('a series retains both rosters, repeats preview and settles ties and early 
 test('the deployed expert shortlist matches the verified roster composition and paired scorecard', ()=>{
   const {createHash} = require('node:crypto');
   const {chooseOpponent,expertPool} = require('../tools/battle-lab/arena/agent.cjs');
-  const results = require('../research/battle-agent/2026-12-29/rosters.json');
+  const results = require('../research/battle-agent/2026-12-30/rosters.json');
   const finalists = require('../tools/battle-lab/arena/finalists.cjs');
   const hash = data=>createHash('sha256').update(data).digest('hex');
   assert.equal(hash(fs.readFileSync(require.resolve('../tools/battle-lab/arena/league.cjs'))),results.source);
+  assert.equal(hash(fs.readFileSync(binary)),results.wasm);
   assert.deepEqual(results.selected,finalists);
   assert.deepEqual(Object.keys(finalists),formats);
   for (const f of formats) {
@@ -439,4 +529,53 @@ test('the deployed expert shortlist matches the verified roster composition and 
     assert.deepEqual(chooseOpponent(f,55,1),chooseTeam(f,55));
   }
   assert.deepEqual(expertPool('gen9lc'),library('gen9lc'));
+});
+
+test('new VGC shortlists clear two separate opponent panels before deployment', ()=>{
+  const {createHash} = require('node:crypto');
+  const {chooseOpponent,expertPool} = require('../tools/battle-lab/arena/agent.cjs');
+  const report = require('../research/battle-agent/2026-12-30/rosters-vgc.json');
+  const deployed = require('../tools/battle-lab/arena/finalists-vgc.cjs');
+  const hash = data=>createHash('sha256').update(data).digest('hex');
+  assert.equal(hash(fs.readFileSync(require.resolve('../tools/battle-lab/arena/league.cjs'))),report.source);
+  assert.equal(hash(fs.readFileSync(binary)),report.wasm);
+  assert.deepEqual(report.deployed,deployed);
+  const expected = require('../tools/battle-lab/arena/formats.cjs').ids.filter(
+    f=>/^gen9(?:champions)?vgc/.test(f) && !formats.includes(f));
+  assert.deepEqual(Object.keys(report.byFormat),expected);
+  const selected = {};
+  for (const f of expected) {
+    const {all,random,finalists} = report.byFormat[f], review=report.confirmation[f];
+    const pool = library(f);
+    assert.equal(hash(JSON.stringify(pool)),report.evidence[f].pool);
+    assert.equal(finalists.games,32);
+    const passed = finalists.score>=random.score && finalists.score-all.score>=2/32;
+    assert.equal(!!review,passed);
+    if (review) {
+      assert.equal(review.check,report.evidence[f].check);
+      assert.equal(review.stats.games,256);
+      if (review.shortlist>review.full) selected[f]=report.selected[f];
+    }
+    const options=selected[f] ? selected[f].map(i=>pool[i]) : pool;
+    assert.deepEqual(expertPool(f),options);
+    assert.deepEqual(chooseOpponent(f,456,2),chooseTeam(f,456,options));
+    assert.deepEqual(chooseOpponent(f,456,1),chooseTeam(f,456));
+  }
+  assert.deepEqual(deployed,selected);
+});
+
+test('BO3 measurements match this binary and cover every best-of-three format', ()=>{
+  const report = require('../research/battle-agent/2026-12-30/series.json');
+  const {createHash} = require('node:crypto');
+  const hash = data=>createHash('sha256').update(data).digest('hex');
+  assert.equal(hash(fs.readFileSync(require.resolve('../tools/battle-lab/arena/series-eval.cjs'))),report.source);
+  assert.equal(hash(fs.readFileSync(binary)),report.wasm);
+  const expected = require('../tools/battle-lab/arena/formats.cjs').ids.filter(f=>rules(f).bestOf===3);
+  assert.deepEqual(Object.keys(report.byFormat),expected);
+  for (const f of expected) assert.equal(report.byFormat[f].pairs,384);
+  for (const field of ['before','after','games','pairs','steps','adjusted','improved','regressed']) {
+    assert.equal(report.combined[field],expected.reduce((s,f)=>s+report.byFormat[f][field],0));
+    assert.equal(report.combined[field],report.staticRival[field]+report.adaptingRival[field]);
+  }
+  assert(report.interval[0]>0);
 });

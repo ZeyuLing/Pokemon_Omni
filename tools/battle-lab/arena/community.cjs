@@ -6,7 +6,7 @@ const path = require('node:path');
 const {createHash} = require('node:crypto');
 const {isDeepStrictEqual,parseArgs} = require('node:util');
 const {BattleEnvironment} = require('../environment.cjs');
-const {chooseOpponent,createPolicy} = require('./agent.cjs');
+const {chooseOpponent,createSeriesPolicy} = require('./agent.cjs');
 const {decodeTeam,decodeAction,encodeAction} = require('./recording.cjs');
 const {standing} = require('./challenge.cjs');
 const {rules} = require('./menu.cjs');
@@ -20,12 +20,13 @@ function replay(tape,extract=false) {
   const {format,level,roster,games} = tape, {bestOf} = rules(format);
   const home = decodeTeam(format,tape.team);
   const cpu = chooseOpponent(format,roster,level).team;
+  const coach = createSeriesPolicy(format,level);
   const results=[], examples=[];
   let acceptedManual=0, rejected=0;
   for (const [game,g] of games.entries()) {
     check(!standing(bestOf,results).ended,'Game after series end');
     const env = new BattleEnvironment({arena:true,format,teams:[home,cpu],seed:g.seed,maxTurns:1000});
-    const ai = createPolicy(g.policy,level);
+    const ai = coach.start(g.policy);
     try {
       for (const [step,[aided,human,opponent]] of g.steps.entries()) {
         const p1=env.observe('p1'), p2=env.observe('p2');
@@ -44,6 +45,7 @@ function replay(tape,extract=false) {
       const result = env.result();
       check(result.terminated && !result.truncated && result.turn===g.turn && result.winner===g.winner,
         'Inconsistent terminal state');
+      coach.finish(result.winner);
       results.push(result);
     } finally { env.close(); }
   }

@@ -1,0 +1,232 @@
+{
+  "reference": "0.11.11",
+  "wasm": "c4261f8ac1ac75d6be13e6900e47876c4c3ad31f4f87a3847d0fefb4597de7bb",
+  "source": "25f423825ee705559bc95643bb07124cf677aa5056c45825c7d48bbba32ae393",
+  "design": "BO3 vs synthetic expert pilots. 96 new opponent compositions per format, two seats and both static and adapting rivals. One point for a series win, 0.5 for a draw. No human data. Intervals resample whole opponent blocks 5000 times.",
+  "combined": {
+    "pairs": 4224,
+    "games": 19690,
+    "steps": 215755,
+    "adjusted": 2630,
+    "before": 2223,
+    "after": 2383,
+    "delta": 0.03787878787878788,
+    "improved": 490,
+    "regressed": 330
+  },
+  "interval": [
+    0.020359848484848484,
+    0.05539772727272727
+  ],
+  "staticRival": {
+    "pairs": 2112,
+    "games": 9687,
+    "steps": 106408,
+    "adjusted": 1236,
+    "before": 1179,
+    "after": 1270,
+    "delta": 0.043087121212121215,
+    "improved": 244,
+    "regressed": 153
+  },
+  "adaptingRival": {
+    "pairs": 2112,
+    "games": 10003,
+    "steps": 109347,
+    "adjusted": 1394,
+    "before": 1044,
+    "after": 1113,
+    "delta": 0.032670454545454544,
+    "improved": 246,
+    "regressed": 177
+  },
+  "byFormat": {
+    "gen9championsvgc2026regmabo3": {
+      "pairs": 384,
+      "games": 1870,
+      "steps": 22462,
+      "adjusted": 288,
+      "before": 163,
+      "after": 175,
+      "delta": 0.03125,
+      "improved": 55,
+      "regressed": 43,
+      "interval": [
+        -0.028645833333333332,
+        0.09114583333333333
+      ],
+      "opponents": "88018c6da19d888251830d0bf96801b3a6d95c483bdbef630b5c4522f40b6481",
+      "hash": "dd32803b6690099f62a9b0c6e191eadeea070d1aa7a31057dbffbc63fb21dfde"
+    },
+    "gen9championsvgc2026regmbbo3": {
+      "pairs": 384,
+      "games": 1850,
+      "steps": 22176,
+      "adjusted": 276,
+      "before": 178,
+      "after": 192,
+      "delta": 0.036458333333333336,
+      "improved": 44,
+      "regressed": 30,
+      "interval": [
+        -0.015625,
+        0.09114583333333333
+      ],
+      "opponents": "bf5aa39fe08820e6154ab6ca8f02708fb1ab1f444d6ef1f0e00ff03fbaca5add",
+      "hash": "74664bf469cb8ac3e9c271a18ac1032ab7f8a284e1eff6be87845ba71d90ee63"
+    },
+    "gen9vgc2024regfbo3": {
+      "pairs": 384,
+      "games": 1772,
+      "steps": 19529,
+      "adjusted": 264,
+      "before": 174,
+      "after": 179,
+      "delta": 0.013020833333333334,
+      "improved": 42,
+      "regressed": 37,
+      "interval": [
+        -0.046875,
+        0.07552083333333333
+      ],
+      "opponents": "05a0c2338d1078f47dd310a1c62bebc50347df8795f4fca94ae4aa9ecf7547bc",
+      "hash": "3527e4b190046ce5f1009f319cbaebc7da05d83db28ebff34ba0e25c27013341"
+    },
+    "gen9vgc2024reggbo3": {
+      "pairs": 384,
+      "games": 1760,
+      "steps": 18121,
+      "adjusted": 200,
+      "before": 236,
+      "after": 240,
+      "delta": 0.010416666666666666,
+      "improved": 37,
+      "regressed": 33,
+      "interval": [
+        -0.046875,
+        0.0703125
+      ],
+      "opponents": "ca27c92000b70bb66e4896863f382109fde097439d17232b98b4a66bfd9c2161",
+      "hash": "920cf342d2aee41dd64bb3b8c822b5f5d37d9d2ba50d4a6bee4181681c8e7181"
+    },
+    "gen9vgc2024reghbo3": {
+      "pairs": 384,
+      "games": 1778,
+      "steps": 20951,
+      "adjusted": 228,
+      "before": 210,
+      "after": 225,
+      "delta": 0.0390625,
+      "improved": 40,
+      "regressed": 25,
+      "interval": [
+        -0.018229166666666668,
+        0.09635416666666667
+      ],
+      "opponents": "0e465cc09a51bdc3dbb9a32db85b9a1ed015193aa31ec910e1eea2107ad35f53",
+      "hash": "2091bc31e4f2b536361bff0e06233d3541ef8085816eb189b79eba4a34695306"
+    },
+    "gen9vgc2025reggbo3": {
+      "pairs": 384,
+      "games": 1756,
+      "steps": 18288,
+      "adjusted": 241,
+      "before": 192,
+      "after": 214,
+      "delta": 0.057291666666666664,
+      "improved": 51,
+      "regressed": 29,
+      "interval": [
+        -0.0078125,
+        0.125
+      ],
+      "opponents": "80043adf546dff654ad1c1196787ffee0f275077b507ee33d7b1621a7c27d6db",
+      "hash": "34bbe5fd64cab00af675d43cdaf0bf556014d9c912a3b0d63ea85ed4e37014e0"
+    },
+    "gen9vgc2025reghbo3": {
+      "pairs": 384,
+      "games": 1810,
+      "steps": 21193,
+      "adjusted": 249,
+      "before": 203,
+      "after": 220,
+      "delta": 0.044270833333333336,
+      "improved": 44,
+      "regressed": 27,
+      "interval": [
+        -0.0078125,
+        0.1015625
+      ],
+      "opponents": "247b01a0c28c0100ba282e7b7d462a44bd3026d9287a0362712beec5ec934e07",
+      "hash": "185d21982a5ff46f24cda92ea375783af8c2b6d6ac32f3f060afee70173ed71d"
+    },
+    "gen9vgc2025regibo3": {
+      "pairs": 384,
+      "games": 1788,
+      "steps": 17754,
+      "adjusted": 205,
+      "before": 236,
+      "after": 252,
+      "delta": 0.041666666666666664,
+      "improved": 46,
+      "regressed": 30,
+      "interval": [
+        -0.013020833333333334,
+        0.09635416666666667
+      ],
+      "opponents": "90106826e0d09a495fe4ebd4b0d139fb1260f9d70d25143ac68466a2f8f87d86",
+      "hash": "f06398aacb4c5c588214bca434e3d43fefd1cb6e952fd294d4facf7f4bc16256"
+    },
+    "gen9vgc2025regjbo3": {
+      "pairs": 384,
+      "games": 1756,
+      "steps": 17673,
+      "adjusted": 209,
+      "before": 224,
+      "after": 242,
+      "delta": 0.046875,
+      "improved": 40,
+      "regressed": 22,
+      "interval": [
+        -0.0026041666666666665,
+        0.09895833333333333
+      ],
+      "opponents": "586b7d0cb7a32546b628d401fa892b9d73daeb1d05776a26ef84d790ac7a84e5",
+      "hash": "b654bc4552ebf63f1548059865c02880ae19127a1de6aa0b432e2e1549424637"
+    },
+    "gen9vgc2026regfbo3": {
+      "pairs": 384,
+      "games": 1784,
+      "steps": 20159,
+      "adjusted": 277,
+      "before": 155,
+      "after": 179,
+      "delta": 0.0625,
+      "improved": 51,
+      "regressed": 27,
+      "interval": [
+        -0.0026041666666666665,
+        0.13020833333333334
+      ],
+      "opponents": "c3fa085151ce792e8023b67f480fa993be9984374f470e6826ff6ef867254e0d",
+      "hash": "23d3776b43d04c607e0d57d065f5b7c9a4fed44dbb7f7fffb97108d89362dc8f"
+    },
+    "gen9vgc2026regibo3": {
+      "pairs": 384,
+      "games": 1766,
+      "steps": 17449,
+      "adjusted": 193,
+      "before": 252,
+      "after": 265,
+      "delta": 0.033854166666666664,
+      "improved": 40,
+      "regressed": 27,
+      "interval": [
+        -0.020833333333333332,
+        0.09114583333333333
+      ],
+      "opponents": "b08e61431277ffbb493424f306d0fae398619db74af3e53291b8a8f86442680b",
+      "hash": "97a65276f5c7a59da47a0aaee3105306e3f91dad8390154b6cf63e46c88a26de"
+    }
+  }
+}

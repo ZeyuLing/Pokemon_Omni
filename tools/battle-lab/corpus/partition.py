@@ -12,6 +12,7 @@ import duckdb
 import ijson
 
 from fetch import assets, verify
+from protocol import completed, RATED, TURN, RESULT
 
 SPL = Path(__file__).with_name("spl-xvii.txt")
 FORMAT = re.compile(r'gen[1-9][a-z0-9]+')
@@ -20,7 +21,8 @@ PATTERNS = [re.compile(PLAYER.format(i)) for i in (1, 2)]
 
 
 def ratings(log):
-    result = [p.search(log) for p in PATTERNS]
+    opening = log.split('\n|turn|', 1)[0]
+    result = [p.search(opening) for p in PATTERNS]
     return [int(m[1]) if m else None for m in result]
 
 
@@ -118,12 +120,15 @@ def raw(conn, root, plan):
                     temp.replace(out)
                 files.setdefault(fmt, []).append(dict(file=name, rows=count, recovered=recovered, sha256=digest))
                 total += count
-            conn.execute(r"""INSERT INTO matches SELECT bucket, id, ?, uploadtime,
-                try_cast(regexp_extract(log,?,1) AS INTEGER),try_cast(regexp_extract(log,?,1) AS INTEGER),
-                contains(log,'|rated|') OR coalesce(try_cast(rating AS INTEGER) > 0, false),
-                contains(log,'|turn|') AND (contains(log,'|win|') OR contains(log,'|tie')),
-                contains(log,'|showteam|p1|') AND contains(log,'|showteam|p2|') FROM part""",
-                         [name, PLAYER.format(1), PLAYER.format(2)])
+            conn.execute(r"""INSERT INTO matches WITH records AS (
+                SELECT *, split_part(log,chr(10)||'|turn|',1) AS opening,
+                    strpos(log,chr(10)||'|turn|') AS first_turn FROM part)
+                SELECT bucket, id, ?, uploadtime,
+                try_cast(regexp_extract(opening,?,1) AS INTEGER),try_cast(regexp_extract(opening,?,1) AS INTEGER),
+                regexp_matches(opening,?) OR coalesce(try_cast(rating AS INTEGER) > 0, false),
+                regexp_matches(log,?) AND regexp_matches(substr(log,first_turn+1),?),
+                contains(opening,chr(10)||'|showteam|p1|') AND contains(opening,chr(10)||'|showteam|p2|')
+                FROM records""", [name, PLAYER.format(1), PLAYER.format(2), RATED.pattern, TURN.pattern, RESULT.pattern])
             print("partitioned", name, groups, flush=True)
     if total != conn.sql("SELECT count(*) FROM matches").fetchone()[0]:
         raise ValueError("Manifest count mismatch")
@@ -143,10 +148,10 @@ def vgc(conn, root, plan):
             for key, (date, log) in ijson.kvitems(f, ''):
                 if not re.fullmatch(r'(?:[a-z0-9]+-)?' + fmt + r'-[0-9]+', key):
                     raise ValueError('Unexpected record in ' + fmt + ': ' + key[:55])
-                complete = '|turn|' in log and ('|win|' in log or '|tie' in log)
-                sheets = '|showteam|p1|' in log and '|showteam|p2|' in log
-                writer.writerow((fmt, key, path.name, int(date), *ratings(log),
-                                 '|rated|' in log, complete, sheets))
+                opening = log.split('\n|turn|', 1)[0]
+                sheets = '\n|showteam|p1|' in opening and '\n|showteam|p2|' in opening
+                writer.writerow((fmt, key, path.name, int(date), *ratings(opening),
+                                 bool(RATED.search(opening)), completed(log), sheets))
                 count += 1
         if count:
             conn.execute("COPY matches FROM ? (FORMAT CSV, HEADER FALSE)", [str(temp)])
@@ -167,10 +172,10 @@ def publish(conn, root, files, provider):
     for fmt, assets_for_format in sorted(files.items()):
         path = root / fmt / provider
         result = conn.execute("""SELECT count(*) AS games, count(DISTINCT id) AS unique_games,
-            countif(finished) AS finished, countif(sheets) AS both_sheets,
-            count(min_rating) AS both_rated, countif(min_rating>=1800) AS both_1800,
+            count(*) FILTER (WHERE finished) AS finished, count(*) FILTER (WHERE sheets) AS both_sheets,
+            count(min_rating) AS both_rated, count(*) FILTER (WHERE min_rating>=1800) AS both_1800,
             CASE WHEN count(min_rating)>=100 THEN quantile_disc(min_rating,0.90) END AS p90,
-            countif(id IN (SELECT id FROM spl)) AS spl_overlap
+            count(*) FILTER (WHERE id IN (SELECT id FROM spl)) AS spl_overlap
             FROM scored WHERE formatid=?""", [fmt])
         info = dict(zip([d[0] for d in result.description], result.fetchone()))
         info['recovered_formats'] = sum(f.get('recovered',0) for f in assets_for_format)

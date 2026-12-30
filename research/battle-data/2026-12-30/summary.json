@@ -1,0 +1,896 @@
+{
+  "schema": 1,
+  "sources": [
+    {
+      "dataset": "jakegrigsby/metamon-parsed-replays",
+      "revision": "f80c25b5fdc7ee9c288419a2e7af284704109b46",
+      "license": "cc-by-nc-4.0"
+    },
+    {
+      "dataset": "jakegrigsby/metamon-raw-replays",
+      "revision": "792a86b5cdbcab9696032e947483b218453a0d4f",
+      "license": "unspecified"
+    },
+    {
+      "dataset": "cameronangliss/vgc-battle-logs-sv",
+      "revision": "dc95950317df207d1e2e118ef3dddd051a5d97d7",
+      "license": "mit"
+    },
+    {
+      "dataset": "cameronangliss/vgc-battle-logs",
+      "revision": "74f260510b1dbcaf4c42c8bf653f726b51d476ef",
+      "license": "mit"
+    }
+  ],
+  "reference": "0.11.11",
+  "training_approvals": 0,
+  "totals": {
+    "playable_formats": 45,
+    "metamon": 2681841,
+    "both_rated": 3003985,
+    "both_1800": 27818,
+    "high_pair": 302155,
+    "spl_overlap": 387,
+    "recovered_formats": 144,
+    "finished": 3706607,
+    "both_sheets": 1025548,
+    "unique_ids": 3707361,
+    "parsed_views": 5330997,
+    "parsed_member_keys": 2665512,
+    "parsed_two_views": 2665485,
+    "parsed_one_view": 27,
+    "parsed_extra_views": 0,
+    "parsed_exact_views": 3569465,
+    "parsed_prefixed_views": 1747900,
+    "parsed_unlinked_views": 13632,
+    "parsed_linked_matches": 2614323,
+    "parsed_multi_key_matches": 44373,
+    "spl_xvii": 650,
+    "vgc": 1025257,
+    "formats": 45,
+    "source_bytes": 41647501949,
+    "source_files": 91
+  },
+  "formats": {
+    "gen1nu": {
+      "live_rules": true,
+      "metamon": {
+        "games": 2318,
+        "unique_games": 2318,
+        "finished": 2318,
+        "both_sheets": 0,
+        "both_rated": 250,
+        "both_1800": 0,
+        "p90": 1179,
+        "spl_overlap": 0,
+        "recovered_formats": 0,
+        "high_pair": 26
+      },
+      "parsed": {
+        "views": 4630,
+        "member_keys": 2315,
+        "two_views": 2315,
+        "one_view": 0,
+        "extra_views": 0,
+        "exact_views": 4462,
+        "prefixed_views": 168,
+        "unlinked_views": 0,
+        "linked_matches": 2315,
+        "multi_key_matches": 0
+      }
+    },
+    "gen1ou": {
+      "spl_xvii": 121,
+      "live_rules": true,
+      "metamon": {
+        "games": 98341,
+        "unique_games": 98341,
+        "finished": 98251,
+        "both_sheets": 0,
+        "both_rated": 31230,
+        "both_1800": 0,
+        "p90": 1367,
+        "spl_overlap": 102,
+        "recovered_formats": 52,
+        "high_pair": 3156
+      },
+      "parsed": {
+        "views": 199024,
+        "member_keys": 99512,
+        "two_views": 99512,
+        "one_view": 0,
+        "extra_views": 0,
+        "exact_views": 170282,
+        "prefixed_views": 28578,
+        "unlinked_views": 164,
+        "linked_matches": 97074,
+        "multi_key_matches": 2356
+      }
+    },
+    "gen1ubers": {
+      "live_rules": true,
+      "metamon": {
+        "games": 3951,
+        "unique_games": 3951,
+        "finished": 3942,
+        "both_sheets": 0,
+        "both_rated": 348,
+        "both_1800": 0,
+        "p90": 1148,
+        "spl_overlap": 0,
+        "recovered_formats": 0,
+        "high_pair": 35
+      },
+      "parsed": {
+        "views": 7160,
+        "member_keys": 3580,
+        "two_views": 3580,
+        "one_view": 0,
+        "extra_views": 0,
+        "exact_views": 6850,
+        "prefixed_views": 308,
+        "unlinked_views": 2,
+        "linked_matches": 3579,
+        "multi_key_matches": 0
+      }
+    },
+    "gen1uu": {
+      "live_rules": true,
+      "metamon": {
+        "games": 2937,
+        "unique_games": 2937,
+        "finished": 2924,
+        "both_sheets": 0,
+        "both_rated": 231,
+        "both_1800": 0,
+        "p90": 1142,
+        "spl_overlap": 0,
+        "recovered_formats": 0,
+        "high_pair": 25
+      },
+      "parsed": {
+        "views": 5836,
+        "member_keys": 2918,
+        "two_views": 2918,
+        "one_view": 0,
+        "extra_views": 0,
+        "exact_views": 5544,
+        "prefixed_views": 292,
+        "unlinked_views": 0,
+        "linked_matches": 2918,
+        "multi_key_matches": 0
+      }
+    },
+    "gen2nu": {
+      "live_rules": true,
+      "metamon": {
+        "games": 1404,
+        "unique_games": 1404,
+        "finished": 1404,
+        "both_sheets": 0,
+        "both_rated": 15,
+        "both_1800": 0,
+        "p90": null,
+        "spl_overlap": 0,
+        "recovered_formats": 0,
+        "high_pair": 0
+      },
+      "parsed": {
+        "views": 2798,
+        "member_keys": 1399,
+        "two_views": 1399,
+        "one_view": 0,
+        "extra_views": 0,
+        "exact_views": 2698,
+        "prefixed_views": 100,
+        "unlinked_views": 0,
+        "linked_matches": 1399,
+        "multi_key_matches": 0
+      }
+    },
+    "gen2ou": {
+      "spl_xvii": 48,
+      "live_rules": true,
+      "metamon": {
+        "games": 48061,
+        "unique_games": 48061,
+        "finished": 48036,
+        "both_sheets": 0,
+        "both_rated": 11737,
+        "both_1800": 0,
+        "p90": 1342,
+        "spl_overlap": 40,
+        "recovered_formats": 10,
+        "high_pair": 1175
+      },
+      "parsed": {
+        "views": 95688,
+        "member_keys": 47844,
+        "two_views": 47844,
+        "one_view": 0,
+        "extra_views": 0,
+        "exact_views": 84834,
+        "prefixed_views": 10750,
+        "unlinked_views": 104,
+        "linked_matches": 47337,
+        "multi_key_matches": 455
+      }
+    },
+    "gen2ubers": {
+      "live_rules": true,
+      "metamon": {
+        "games": 2514,
+        "unique_games": 2514,
+        "finished": 2511,
+        "both_sheets": 0,
+        "both_rated": 125,
+        "both_1800": 0,
+        "p90": 1121,
+        "spl_overlap": 0,
+        "recovered_formats": 0,
+        "high_pair": 13
+      },
+      "parsed": {
+        "views": 4542,
+        "member_keys": 2271,
+        "two_views": 2271,
+        "one_view": 0,
+        "extra_views": 0,
+        "exact_views": 4382,
+        "prefixed_views": 160,
+        "unlinked_views": 0,
+        "linked_matches": 2271,
+        "multi_key_matches": 0
+      }
+    },
+    "gen2uu": {
+      "live_rules": true,
+      "metamon": {
+        "games": 2071,
+        "unique_games": 2071,
+        "finished": 2071,
+        "both_sheets": 0,
+        "both_rated": 95,
+        "both_1800": 0,
+        "p90": null,
+        "spl_overlap": 0,
+        "recovered_formats": 0,
+        "high_pair": 0
+      },
+      "parsed": {
+        "views": 4120,
+        "member_keys": 2060,
+        "two_views": 2060,
+        "one_view": 0,
+        "extra_views": 0,
+        "exact_views": 3998,
+        "prefixed_views": 122,
+        "unlinked_views": 0,
+        "linked_matches": 2060,
+        "multi_key_matches": 0
+      }
+    },
+    "gen3nu": {
+      "live_rules": true,
+      "metamon": {
+        "games": 1896,
+        "unique_games": 1896,
+        "finished": 1896,
+        "both_sheets": 0,
+        "both_rated": 112,
+        "both_1800": 0,
+        "p90": 1095,
+        "spl_overlap": 0,
+        "recovered_formats": 0,
+        "high_pair": 12
+      },
+      "parsed": {
+        "views": 3786,
+        "member_keys": 1893,
+        "two_views": 1893,
+        "one_view": 0,
+        "extra_views": 0,
+        "exact_views": 3652,
+        "prefixed_views": 132,
+        "unlinked_views": 2,
+        "linked_matches": 1892,
+        "multi_key_matches": 0
+      }
+    },
+    "gen3ou": {
+      "spl_xvii": 47,
+      "live_rules": true,
+      "metamon": {
+        "games": 246353,
+        "unique_games": 246353,
+        "finished": 246221,
+        "both_sheets": 0,
+        "both_rated": 132486,
+        "both_1800": 3,
+        "p90": 1477,
+        "spl_overlap": 40,
+        "recovered_formats": 66,
+        "high_pair": 13280
+      },
+      "parsed": {
+        "views": 498928,
+        "member_keys": 249464,
+        "two_views": 249464,
+        "one_view": 0,
+        "extra_views": 0,
+        "exact_views": 384204,
+        "prefixed_views": 113462,
+        "unlinked_views": 1262,
+        "linked_matches": 244377,
+        "multi_key_matches": 4456
+      }
+    },
+    "gen3ounotyranitar": {
+      "live_rules": true,
+      "metamon": {
+        "games": 1,
+        "unique_games": 1,
+        "finished": 1,
+        "both_sheets": 0,
+        "both_rated": 0,
+        "both_1800": 0,
+        "p90": null,
+        "spl_overlap": 0,
+        "recovered_formats": 0,
+        "high_pair": 0
+      }
+    },
+    "gen3ubers": {
+      "live_rules": true,
+      "metamon": {
+        "games": 7726,
+        "unique_games": 7726,
+        "finished": 7723,
+        "both_sheets": 3,
+        "both_rated": 349,
+        "both_1800": 0,
+        "p90": 1172,
+        "spl_overlap": 0,
+        "recovered_formats": 0,
+        "high_pair": 35
+      },
+      "parsed": {
+        "views": 14454,
+        "member_keys": 7227,
+        "two_views": 7227,
+        "one_view": 0,
+        "extra_views": 0,
+        "exact_views": 13924,
+        "prefixed_views": 530,
+        "unlinked_views": 0,
+        "linked_matches": 7227,
+        "multi_key_matches": 0
+      }
+    },
+    "gen3uu": {
+      "live_rules": true,
+      "metamon": {
+        "games": 2803,
+        "unique_games": 2803,
+        "finished": 2803,
+        "both_sheets": 0,
+        "both_rated": 251,
+        "both_1800": 0,
+        "p90": 1150,
+        "spl_overlap": 0,
+        "recovered_formats": 0,
+        "high_pair": 26
+      },
+      "parsed": {
+        "views": 5536,
+        "member_keys": 2768,
+        "two_views": 2768,
+        "one_view": 0,
+        "extra_views": 0,
+        "exact_views": 5052,
+        "prefixed_views": 478,
+        "unlinked_views": 6,
+        "linked_matches": 2765,
+        "multi_key_matches": 0
+      }
+    },
+    "gen3uubl": {
+      "live_rules": true,
+      "metamon": {
+        "games": 1,
+        "unique_games": 1,
+        "finished": 1,
+        "both_sheets": 0,
+        "both_rated": 1,
+        "both_1800": 0,
+        "p90": null,
+        "spl_overlap": 0,
+        "recovered_formats": 0,
+        "high_pair": 0
+      }
+    },
+    "gen4nu": {
+      "live_rules": true,
+      "metamon": {
+        "games": 2070,
+        "unique_games": 2070,
+        "finished": 2070,
+        "both_sheets": 0,
+        "both_rated": 221,
+        "both_1800": 0,
+        "p90": 1157,
+        "spl_overlap": 0,
+        "recovered_formats": 0,
+        "high_pair": 23
+      },
+      "parsed": {
+        "views": 4130,
+        "member_keys": 2065,
+        "two_views": 2065,
+        "one_view": 0,
+        "extra_views": 0,
+        "exact_views": 4058,
+        "prefixed_views": 72,
+        "unlinked_views": 0,
+        "linked_matches": 2065,
+        "multi_key_matches": 0
+      }
+    },
+    "gen4ou": {
+      "spl_xvii": 48,
+      "live_rules": true,
+      "metamon": {
+        "games": 199662,
+        "unique_games": 199662,
+        "finished": 199458,
+        "both_sheets": 0,
+        "both_rated": 53737,
+        "both_1800": 0,
+        "p90": 1377,
+        "spl_overlap": 41,
+        "recovered_formats": 16,
+        "high_pair": 5406
+      },
+      "parsed": {
+        "views": 397468,
+        "member_keys": 198734,
+        "two_views": 198734,
+        "one_view": 0,
+        "extra_views": 0,
+        "exact_views": 337878,
+        "prefixed_views": 59062,
+        "unlinked_views": 528,
+        "linked_matches": 196957,
+        "multi_key_matches": 1513
+      }
+    },
+    "gen4ubers": {
+      "live_rules": true,
+      "metamon": {
+        "games": 13896,
+        "unique_games": 13896,
+        "finished": 13890,
+        "both_sheets": 0,
+        "both_rated": 474,
+        "both_1800": 0,
+        "p90": 1218,
+        "spl_overlap": 0,
+        "recovered_formats": 0,
+        "high_pair": 48
+      },
+      "parsed": {
+        "views": 26344,
+        "member_keys": 13172,
+        "two_views": 13172,
+        "one_view": 0,
+        "extra_views": 0,
+        "exact_views": 25906,
+        "prefixed_views": 436,
+        "unlinked_views": 2,
+        "linked_matches": 13171,
+        "multi_key_matches": 0
+      }
+    },
+    "gen4uu": {
+      "live_rules": true,
+      "metamon": {
+        "games": 7461,
+        "unique_games": 7461,
+        "finished": 7461,
+        "both_sheets": 0,
+        "both_rated": 653,
+        "both_1800": 0,
+        "p90": 1161,
+        "spl_overlap": 0,
+        "recovered_formats": 0,
+        "high_pair": 66
+      },
+      "parsed": {
+        "views": 14856,
+        "member_keys": 7428,
+        "two_views": 7428,
+        "one_view": 0,
+        "extra_views": 0,
+        "exact_views": 14164,
+        "prefixed_views": 684,
+        "unlinked_views": 8,
+        "linked_matches": 7424,
+        "multi_key_matches": 0
+      }
+    },
+    "gen5ou": {
+      "spl_xvii": 48,
+      "live_rules": true
+    },
+    "gen6ou": {
+      "spl_xvii": 48,
+      "live_rules": true
+    },
+    "gen7ou": {
+      "spl_xvii": 49,
+      "live_rules": true
+    },
+    "gen8ou": {
+      "spl_xvii": 48,
+      "live_rules": true
+    },
+    "gen9championsvgc2026regma": {
+      "live_rules": true,
+      "vgc": {
+        "games": 6905,
+        "unique_games": 6905,
+        "finished": 6905,
+        "both_sheets": 6905,
+        "both_rated": 1394,
+        "both_1800": 1,
+        "p90": 1506,
+        "spl_overlap": 0,
+        "recovered_formats": 0,
+        "high_pair": 140
+      }
+    },
+    "gen9championsvgc2026regmabo3": {
+      "live_rules": true,
+      "vgc": {
+        "games": 77833,
+        "unique_games": 77833,
+        "finished": 77832,
+        "both_sheets": 77833,
+        "both_rated": 69006,
+        "both_1800": 0,
+        "p90": 1324,
+        "spl_overlap": 0,
+        "recovered_formats": 0,
+        "high_pair": 7000
+      }
+    },
+    "gen9championsvgc2026regmb": {
+      "live_rules": true,
+      "vgc": {
+        "games": 324,
+        "unique_games": 324,
+        "finished": 324,
+        "both_sheets": 324,
+        "both_rated": 57,
+        "both_1800": 0,
+        "p90": null,
+        "spl_overlap": 0,
+        "recovered_formats": 0,
+        "high_pair": 0
+      }
+    },
+    "gen9championsvgc2026regmbbo3": {
+      "live_rules": true,
+      "vgc": {
+        "games": 3843,
+        "unique_games": 3843,
+        "finished": 3843,
+        "both_sheets": 3843,
+        "both_rated": 2698,
+        "both_1800": 0,
+        "p90": 1150,
+        "spl_overlap": 0,
+        "recovered_formats": 0,
+        "high_pair": 275
+      }
+    },
+    "gen9ou": {
+      "spl_xvii": 193,
+      "live_rules": true,
+      "metamon": {
+        "games": 2038375,
+        "unique_games": 2038375,
+        "finished": 2038375,
+        "both_sheets": 288,
+        "both_rated": 1954913,
+        "both_1800": 27814,
+        "p90": 1628,
+        "spl_overlap": 164,
+        "recovered_formats": 0,
+        "high_pair": 196406
+      },
+      "parsed": {
+        "views": 4041697,
+        "member_keys": 2020862,
+        "two_views": 2020835,
+        "one_view": 27,
+        "extra_views": 0,
+        "exact_views": 2497577,
+        "prefixed_views": 1532566,
+        "unlinked_views": 11554,
+        "linked_matches": 1979492,
+        "multi_key_matches": 35593
+      }
+    },
+    "gen9vgc2023regd": {
+      "live_rules": true,
+      "vgc": {
+        "games": 615,
+        "unique_games": 615,
+        "finished": 615,
+        "both_sheets": 615,
+        "both_rated": 0,
+        "both_1800": 0,
+        "p90": null,
+        "spl_overlap": 0,
+        "recovered_formats": 0,
+        "high_pair": 0
+      }
+    },
+    "gen9vgc2024regf": {
+      "live_rules": true,
+      "vgc": {
+        "games": 16445,
+        "unique_games": 16445,
+        "finished": 16445,
+        "both_sheets": 16445,
+        "both_rated": 0,
+        "both_1800": 0,
+        "p90": null,
+        "spl_overlap": 0,
+        "recovered_formats": 0,
+        "high_pair": 0
+      }
+    },
+    "gen9vgc2024regfbo3": {
+      "live_rules": true,
+      "vgc": {
+        "games": 66,
+        "unique_games": 66,
+        "finished": 66,
+        "both_sheets": 66,
+        "both_rated": 0,
+        "both_1800": 0,
+        "p90": null,
+        "spl_overlap": 0,
+        "recovered_formats": 0,
+        "high_pair": 0
+      }
+    },
+    "gen9vgc2024regg": {
+      "live_rules": true,
+      "vgc": {
+        "games": 22860,
+        "unique_games": 22860,
+        "finished": 22860,
+        "both_sheets": 22860,
+        "both_rated": 0,
+        "both_1800": 0,
+        "p90": null,
+        "spl_overlap": 0,
+        "recovered_formats": 0,
+        "high_pair": 0
+      }
+    },
+    "gen9vgc2024reggbo3": {
+      "live_rules": true,
+      "vgc": {
+        "games": 58,
+        "unique_games": 58,
+        "finished": 58,
+        "both_sheets": 58,
+        "both_rated": 0,
+        "both_1800": 0,
+        "p90": null,
+        "spl_overlap": 0,
+        "recovered_formats": 0,
+        "high_pair": 0
+      }
+    },
+    "gen9vgc2024regh": {
+      "live_rules": true,
+      "vgc": {
+        "games": 16020,
+        "unique_games": 16020,
+        "finished": 16020,
+        "both_sheets": 16020,
+        "both_rated": 260,
+        "both_1800": 0,
+        "p90": 1502,
+        "spl_overlap": 0,
+        "recovered_formats": 0,
+        "high_pair": 27
+      }
+    },
+    "gen9vgc2024reghbo3": {
+      "live_rules": true,
+      "vgc": {
+        "games": 43,
+        "unique_games": 43,
+        "finished": 43,
+        "both_sheets": 43,
+        "both_rated": 0,
+        "both_1800": 0,
+        "p90": null,
+        "spl_overlap": 0,
+        "recovered_formats": 0,
+        "high_pair": 0
+      }
+    },
+    "gen9vgc2025regg": {
+      "live_rules": true,
+      "vgc": {
+        "games": 16451,
+        "unique_games": 16451,
+        "finished": 16451,
+        "both_sheets": 16451,
+        "both_rated": 6776,
+        "both_1800": 0,
+        "p90": 1421,
+        "spl_overlap": 0,
+        "recovered_formats": 0,
+        "high_pair": 683
+      }
+    },
+    "gen9vgc2025reggbo3": {
+      "live_rules": true,
+      "vgc": {
+        "games": 191016,
+        "unique_games": 191016,
+        "finished": 191016,
+        "both_sheets": 191016,
+        "both_rated": 170274,
+        "both_1800": 0,
+        "p90": 1345,
+        "spl_overlap": 0,
+        "recovered_formats": 0,
+        "high_pair": 17263
+      }
+    },
+    "gen9vgc2025regh": {
+      "live_rules": true,
+      "vgc": {
+        "games": 7865,
+        "unique_games": 7865,
+        "finished": 7865,
+        "both_sheets": 7865,
+        "both_rated": 3397,
+        "both_1800": 0,
+        "p90": 1434,
+        "spl_overlap": 0,
+        "recovered_formats": 0,
+        "high_pair": 342
+      }
+    },
+    "gen9vgc2025reghbo3": {
+      "live_rules": true,
+      "vgc": {
+        "games": 154800,
+        "unique_games": 154800,
+        "finished": 154799,
+        "both_sheets": 154800,
+        "both_rated": 138912,
+        "both_1800": 0,
+        "p90": 1320,
+        "spl_overlap": 0,
+        "recovered_formats": 0,
+        "high_pair": 13955
+      }
+    },
+    "gen9vgc2025regi": {
+      "live_rules": true,
+      "vgc": {
+        "games": 16359,
+        "unique_games": 16359,
+        "finished": 16359,
+        "both_sheets": 16359,
+        "both_rated": 6375,
+        "both_1800": 0,
+        "p90": 1433,
+        "spl_overlap": 0,
+        "recovered_formats": 0,
+        "high_pair": 643
+      }
+    },
+    "gen9vgc2025regibo3": {
+      "live_rules": true,
+      "vgc": {
+        "games": 183267,
+        "unique_games": 183267,
+        "finished": 183267,
+        "both_sheets": 183267,
+        "both_rated": 161610,
+        "both_1800": 0,
+        "p90": 1325,
+        "spl_overlap": 0,
+        "recovered_formats": 0,
+        "high_pair": 16223
+      }
+    },
+    "gen9vgc2025regjbo3": {
+      "live_rules": true,
+      "vgc": {
+        "games": 8051,
+        "unique_games": 8051,
+        "finished": 8051,
+        "both_sheets": 8051,
+        "both_rated": 0,
+        "both_1800": 0,
+        "p90": null,
+        "spl_overlap": 0,
+        "recovered_formats": 0,
+        "high_pair": 0
+      }
+    },
+    "gen9vgc2026regf": {
+      "live_rules": true,
+      "vgc": {
+        "games": 15786,
+        "unique_games": 15786,
+        "finished": 15786,
+        "both_sheets": 15786,
+        "both_rated": 5323,
+        "both_1800": 0,
+        "p90": 1459,
+        "spl_overlap": 0,
+        "recovered_formats": 0,
+        "high_pair": 538
+      }
+    },
+    "gen9vgc2026regfbo3": {
+      "live_rules": true,
+      "vgc": {
+        "games": 224879,
+        "unique_games": 224879,
+        "finished": 224875,
+        "both_sheets": 224879,
+        "both_rated": 197449,
+        "both_1800": 0,
+        "p90": 1338,
+        "spl_overlap": 0,
+        "recovered_formats": 0,
+        "high_pair": 19969
+      }
+    },
+    "gen9vgc2026regi": {
+      "live_rules": true,
+      "vgc": {
+        "games": 3954,
+        "unique_games": 3954,
+        "finished": 3954,
+        "both_sheets": 3954,
+        "both_rated": 1700,
+        "both_1800": 0,
+        "p90": 1363,
+        "spl_overlap": 0,
+        "recovered_formats": 0,
+        "high_pair": 171
+      }
+    },
+    "gen9vgc2026regibo3": {
+      "live_rules": true,
+      "vgc": {
+        "games": 57817,
+        "unique_games": 57817,
+        "finished": 57817,
+        "both_sheets": 57817,
+        "both_rated": 51526,
+        "both_1800": 0,
+        "p90": 1269,
+        "spl_overlap": 0,
+        "recovered_formats": 0,
+        "high_pair": 5194
+      }
+    }
+  }
+}

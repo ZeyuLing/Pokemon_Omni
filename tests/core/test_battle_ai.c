@@ -225,6 +225,23 @@ static void doubles(void) {
     assert(chosen() == 0);
 }
 
+static void series(void) {
+    uint8_t order[AI_PARTY];
+    int i;
+    setup();
+    v.width = 2;
+    v.bring = 4;
+    for (i=1; i<AI_PARTY; ++i) me[i] = *me;
+    assert(omni_ai_preview(&v,order) == AI_PARTY);
+    for (i=0; i<4; ++i) assert(order[i] == i);
+    v.lost_roles = 3 | (12 << AI_PARTY);
+    assert(omni_ai_preview(&v,order) == AI_PARTY);
+    assert(order[0] == 2 && order[1] == 3 && order[2] == 0 && order[3] == 1);
+    v.level = 1;
+    assert(omni_ai_preview(&v,order) == AI_PARTY);
+    for (i=0; i<4; ++i) assert(order[i] == i);
+}
+
 static void budget(void) {
     uint8_t order[AI_PARTY];
     int i, total = 0;
@@ -251,6 +268,7 @@ int main(void) {
     mechanics();
     decisions();
     doubles();
+    series();
     budget();
     printf("PASS: AI tactics and legal plans. View %zu bytes. Decision %zu bytes.\n",sizeof(v),sizeof(d));
     return 0;

@@ -1,0 +1,345 @@
+{
+  "totals": {
+    "league": 650,
+    "ranked": 302155,
+    "games": 302805,
+    "turns": 6896817,
+    "short": 14864,
+    "unresolved": 0,
+    "pages": 419,
+    "bytes": 254991866,
+    "formats": 33
+  },
+  "formats": {
+    "gen1nu": {
+      "league": 0,
+      "ranked": 26,
+      "games": 26,
+      "turns": 878,
+      "short": 0,
+      "unresolved": 0,
+      "pages": 1,
+      "bytes": 21364
+    },
+    "gen1ou": {
+      "league": 121,
+      "ranked": 3156,
+      "games": 3277,
+      "turns": 187610,
+      "short": 0,
+      "unresolved": 0,
+      "pages": 5,
+      "bytes": 3517028
+    },
+    "gen1ubers": {
+      "league": 0,
+      "ranked": 35,
+      "games": 35,
+      "turns": 2580,
+      "short": 0,
+      "unresolved": 0,
+      "pages": 1,
+      "bytes": 47316
+    },
+    "gen1uu": {
+      "league": 0,
+      "ranked": 25,
+      "games": 25,
+      "turns": 951,
+      "short": 0,
+      "unresolved": 0,
+      "pages": 1,
+      "bytes": 21104
+    },
+    "gen2ou": {
+      "league": 48,
+      "ranked": 1175,
+      "games": 1223,
+      "turns": 75441,
+      "short": 0,
+      "unresolved": 0,
+      "pages": 2,
+      "bytes": 2255367
+    },
+    "gen2ubers": {
+      "league": 0,
+      "ranked": 13,
+      "games": 13,
+      "turns": 1354,
+      "short": 0,
+      "unresolved": 0,
+      "pages": 1,
+      "bytes": 43812
+    },
+    "gen3nu": {
+      "league": 0,
+      "ranked": 12,
+      "games": 12,
+      "turns": 282,
+      "short": 0,
+      "unresolved": 0,
+      "pages": 1,
+      "bytes": 10616
+    },
+    "gen3ou": {
+      "league": 47,
+      "ranked": 13280,
+      "games": 13327,
+      "turns": 468990,
+      "short": 0,
+      "unresolved": 0,
+      "pages": 18,
+      "bytes": 15175423
+    },
+    "gen3ubers": {
+      "league": 0,
+      "ranked": 35,
+      "games": 35,
+      "turns": 1057,
+      "short": 0,
+      "unresolved": 0,
+      "pages": 1,
+      "bytes": 30060
+    },
+    "gen3uu": {
+      "league": 0,
+      "ranked": 26,
+      "games": 26,
+      "turns": 1053,
+      "short": 0,
+      "unresolved": 0,
+      "pages": 1,
+      "bytes": 33828
+    },
+    "gen4nu": {
+      "league": 0,
+      "ranked": 23,
+      "games": 23,
+      "turns": 658,
+      "short": 0,
+      "unresolved": 0,
+      "pages": 1,
+      "bytes": 24612
+    },
+    "gen4ou": {
+      "league": 48,
+      "ranked": 5406,
+      "games": 5454,
+      "turns": 156158,
+      "short": 0,
+      "unresolved": 0,
+      "pages": 8,
+      "bytes": 5393353
+    },
+    "gen4ubers": {
+      "league": 0,
+      "ranked": 48,
+      "games": 48,
+      "turns": 1230,
+      "short": 0,
+      "unresolved": 0,
+      "pages": 1,
+      "bytes": 41900
+    },
+    "gen4uu": {
+      "league": 0,
+      "ranked": 66,
+      "games": 66,
+      "turns": 2246,
+      "short": 0,
+      "unresolved": 0,
+      "pages": 1,
+      "bytes": 76912
+    },
+    "gen5ou": {
+      "league": 48,
+      "ranked": 0,
+      "games": 48,
+      "turns": 1786,
+      "short": 0,
+      "unresolved": 0,
+      "pages": 1,
+      "bytes": 63700
+    },
+    "gen6ou": {
+      "league": 48,
+      "ranked": 0,
+      "games": 48,
+      "turns": 2263,
+      "short": 0,
+      "unresolved": 0,
+      "pages": 1,
+      "bytes": 74008
+    },
+    "gen7ou": {
+      "league": 49,
+      "ranked": 0,
+      "games": 49,
+      "turns": 1918,
+      "short": 0,
+      "unresolved": 0,
+      "pages": 1,
+      "bytes": 66260
+    },
+    "gen8ou": {
+      "league": 48,
+      "ranked": 0,
+      "games": 48,
+      "turns": 2597,
+      "short": 0,
+      "unresolved": 0,
+      "pages": 1,
+      "bytes": 83544
+    },
+    "gen9championsvgc2026regma": {
+      "league": 0,
+      "ranked": 140,
+      "games": 140,
+      "turns": 1023,
+      "short": 17,
+      "unresolved": 0,
+      "pages": 1,
+      "bytes": 71700
+    },
+    "gen9championsvgc2026regmabo3": {
+      "league": 0,
+      "ranked": 7000,
+      "games": 7000,
+      "turns": 48839,
+      "short": 1148,
+      "unresolved": 0,
+      "pages": 10,
+      "bytes": 3219899
+    },
+    "gen9championsvgc2026regmbbo3": {
+      "league": 0,
+      "ranked": 275,
+      "games": 275,
+      "turns": 1951,
+      "short": 50,
+      "unresolved": 0,
+      "pages": 1,
+      "bytes": 133692
+    },
+    "gen9ou": {
+      "league": 193,
+      "ranked": 196406,
+      "games": 196599,
+      "turns": 5420110,
+      "short": 0,
+      "unresolved": 0,
+      "pages": 256,
+      "bytes": 188255705
+    },
+    "gen9vgc2024regh": {
+      "league": 0,
+      "ranked": 27,
+      "games": 27,
+      "turns": 186,
+      "short": 3,
+      "unresolved": 0,
+      "pages": 1,
+      "bytes": 15352
+    },
+    "gen9vgc2025regg": {
+      "league": 0,
+      "ranked": 683,
+      "games": 683,
+      "turns": 4591,
+      "short": 121,
+      "unresolved": 0,
+      "pages": 1,
+      "bytes": 333004
+    },
+    "gen9vgc2025reggbo3": {
+      "league": 0,
+      "ranked": 17263,
+      "games": 17263,
+      "turns": 117939,
+      "short": 3466,
+      "unresolved": 0,
+      "pages": 23,
+      "bytes": 8448574
+    },
+    "gen9vgc2025regh": {
+      "league": 0,
+      "ranked": 342,
+      "games": 342,
+      "turns": 2388,
+      "short": 56,
+      "unresolved": 0,
+      "pages": 1,
+      "bytes": 168172
+    },
+    "gen9vgc2025reghbo3": {
+      "league": 0,
+      "ranked": 13955,
+      "games": 13955,
+      "turns": 94737,
+      "short": 2607,
+      "unresolved": 0,
+      "pages": 19,
+      "bytes": 6629470
+    },
+    "gen9vgc2025regi": {
+      "league": 0,
+      "ranked": 643,
+      "games": 643,
+      "turns": 4686,
+      "short": 94,
+      "unresolved": 0,
+      "pages": 1,
+      "bytes": 325596
+    },
+    "gen9vgc2025regibo3": {
+      "league": 0,
+      "ranked": 16223,
+      "games": 16223,
+      "turns": 113234,
+      "short": 2759,
+      "unresolved": 0,
+      "pages": 22,
+      "bytes": 7940279
+    },
+    "gen9vgc2026regf": {
+      "league": 0,
+      "ranked": 538,
+      "games": 538,
+      "turns": 3822,
+      "short": 79,
+      "unresolved": 0,
+      "pages": 1,
+      "bytes": 263144
+    },
+    "gen9vgc2026regfbo3": {
+      "league": 0,
+      "ranked": 19969,
+      "games": 19969,
+      "turns": 136245,
+      "short": 3585,
+      "unresolved": 0,
+      "pages": 27,
+      "bytes": 9573310
+    },
+    "gen9vgc2026regi": {
+      "league": 0,
+      "ranked": 171,
+      "games": 171,
+      "turns": 1234,
+      "short": 19,
+      "unresolved": 0,
+      "pages": 1,
+      "bytes": 89592
+    },
+    "gen9vgc2026regibo3": {
+      "league": 0,
+      "ranked": 5194,
+      "games": 5194,
+      "turns": 36780,
+      "short": 860,
+      "unresolved": 0,
+      "pages": 7,
+      "bytes": 2544170
+    }
+  }
+}

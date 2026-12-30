@@ -5,7 +5,7 @@ const {rules,advertised} = require('./menu.cjs');
 const {rosterData} = require('./roster.cjs');
 const {encode,VIEW,PARTY} = require('./encode.cjs');
 const {library} = require('./library.cjs');
-const finalists = require('./finalists.cjs');
+const finalists = {...require('./finalists.cjs'),...require('./finalists-vgc.cjs')};
 const {validate} = require('../../legality-reference/validate.cjs');
 const {randomSource} = require('../agents.cjs');
 
@@ -48,9 +48,9 @@ function chooseOpponent(format,seed,level=2) {
 
 // The Wasm instance has no imports. It cannot reach the referee or consult
 // the real RNG even indirectly. Its only input is this side's packed record.
-function decide(api,view,seed,level=2,inspect) {
+function decide(api,view,seed,level=2,inspect,lostRoles=0) {
   if (!view.actions.length) return null;
-  const packed = encode(view,level);
+  const packed = encode(view,level,lostRoles);
   put(api,api.ai_view(),packed);
   let plans, pick = 0, nodes = 0;
   if (view.request.teamPreview) {
@@ -72,9 +72,37 @@ function decide(api,view,seed,level=2,inspect) {
   return {id:plans[pick].id,plans,pick,seed,nodes};
 }
 
-function createPolicy(seed,level=2,inspect) {
+function createPolicy(seed,level=2,inspect,lostRoles=0) {
   const api = runtime(), random = randomSource(seed);
   if (![0,1,2].includes(level)) throw Error('Expected difficulty 0, 1 or 2');
-  return view => view.actions.length ? decide(api,view,Math.floor(random()*0x100000000),level,inspect) : null;
+  return view => view.actions.length ? decide(api,view,Math.floor(random()*0x100000000),level,inspect,lostRoles) : null;
 }
-module.exports = {chooseTeam,chooseOpponent,expertPool,createPolicy,decide,runtime,binary};
+
+// Per-series memory has no access to the referee or to the opposing team's
+// actions. The roster remains fixed, so own preview slots are stable.
+function createSeriesPolicy(format,level=2) {
+  const {bestOf,width}=rules(format);
+  let lostRoles=0, selected=0, side;
+  return {
+    start(seed,inspect) {
+      selected=0;
+      const choose=createPolicy(seed,level,inspect,lostRoles);
+      return view=>{
+        if (format!==view.format || (side && side!==view.side)) throw Error('Series side or format changed');
+        side=view.side;
+        const decision=choose(view);
+        if (decision && view.request?.teamPreview && bestOf>1 && level===2) {
+          selected=0;
+          for (const [i,n] of [...decision.id.slice(5)].entries())
+            selected |= 1 << (Number(n)-1+(i<width?0:6));
+        }
+        return decision;
+      };
+    },
+    finish(winner) {
+      if (winner && winner!==side) lostRoles=selected;
+      selected=0;
+    },
+  };
+}
+module.exports = {chooseTeam,chooseOpponent,expertPool,createPolicy,createSeriesPolicy,decide,runtime,binary};

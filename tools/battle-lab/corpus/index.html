@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<title>对战资料库 · OMNI</title>
+<style>
+:root{font-family:system-ui,"PingFang SC","Microsoft YaHei",sans-serif;color:#142b35;background:#f3f4f0;
+ line-height:1.55;--line:#d6e0dc;--ink:#142b35;--muted:#52656c;--teal:#09625c}
+*{box-sizing:border-box}
+body,h1,p,dl,dd{margin:0}
+a{color:var(--teal);text-underline-offset:.22em}
+.wrap{width:min(1220px,93%);margin-inline:auto}
+header{background:var(--ink);color:white;border-bottom:4px solid #41c9ad;padding:1.25rem 0}
+header .wrap,.tools,.status{display:flex;gap:1rem;align-items:center;justify-content:space-between;flex-wrap:wrap}
+h1{font-size:clamp(1.4rem,3vw,2rem)}
+h1 b{letter-spacing:.07em;color:#6fdfc8;margin-right:.7em;font-size:.72em}
+header a{color:#e4faf6}
+dl{display:grid;gap:1.2rem;grid-template-columns:repeat(4,1fr);padding:1.6rem 0}
+dt,label,.status,footer{font-size:.92rem;color:var(--muted)}
+dd,td{font-variant-numeric:tabular-nums}
+dd{font-size:clamp(1.25rem,2.9vw,2rem);font-weight:700}
+dl div{border-left:3px solid #41b39f;padding-left:1rem}
+.tools{align-items:flex-end;background:white;border:1px solid var(--line);border-radius:10px;padding:1rem}
+label{display:grid;gap:.35rem;flex:1;min-width:9rem}
+label:first-child{flex:2;min-width:14rem}
+input,select,button{padding:.6rem .8rem;min-height:44px;border:1px solid #aebfbc;border-radius:6px;
+ font:inherit;font-size:1rem;color:var(--ink);background:white;min-width:0;width:100%}
+button{width:auto;color:white;background:var(--teal);cursor:pointer}
+:focus-visible{outline:3px solid #c26800;outline-offset:3px}
+.status{margin:1.25rem 0 .65rem}
+table{border-collapse:collapse;width:100%;background:white;text-align:right;font-size:.94rem}
+th,td{padding:.76rem .55rem;border-bottom:1px solid var(--line)}
+th{font-size:.86rem;background:#e0eeeb}
+th:first-child,td:first-child{text-align:left;padding-left:1rem}
+td:first-child{font-family:ui-monospace,monospace;font-weight:600}
+td:last-child,th:last-child{padding-right:1rem}
+td:last-child a+a{margin-left:.9rem}
+td:last-child{white-space:nowrap}
+td:nth-child(5){color:var(--teal);font-weight:700}
+tr:hover{background:#f4fbf9}
+footer{padding:1.5rem 0 2rem}
+footer p+p{margin-top:.45rem}
+#empty{text-align:center;padding:2rem 0}
+@media(max-width:960px){
+ dl{grid-template-columns:1fr 1fr;gap:.9rem}
+ thead{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
+ table,tbody{display:block;background:transparent}
+ tr{display:grid;grid-template-columns:1fr 1fr;gap:.55rem 1rem;border:1px solid var(--line);background:white;
+ border-radius:8px;margin-bottom:.7rem;padding:.95rem}
+ td,td:first-child,td:last-child{border:0;padding:0;text-align:left;min-width:0;overflow-wrap:anywhere}
+ td:first-child{grid-column:1/-1;padding-bottom:.3rem;border-bottom:1px solid var(--line)}
+ td:not(:first-child)::before{content:attr(data-label);font:normal .82rem/1.6 system-ui;display:block;color:var(--muted)}
+ .tools{display:grid;grid-template-columns:1fr 1fr;gap:.7rem}
+ label,label:first-child{min-width:0}
+ label:first-child,label:nth-child(4),button{grid-column:1/-1}
+ .status{gap:.3rem}
+}
+@media(max-width:380px){.tools{grid-template-columns:1fr}dl div{padding-left:.5rem}header .wrap{gap:.5rem}}
+</style>
+</head>
+<body>
+<header><div class="wrap"><h1><b>OMNI</b>对战资料库</h1><a href="README.md">本地文件说明</a></div></header>
+<main class="wrap">
+<dl>
+<div><dt>独立比赛</dt><dd id="total"></dd></div>
+<div><dt>双方有开局积分</dt><dd id="ranked"></dd></div>
+<div><dt>双高分候选</dt><dd id="high"></dd></div>
+<div><dt>SPL XVII 赛事</dt><dd id="spl"></dd></div>
+</dl>
+<div class="tools">
+<label>查找赛制<input id="search" type="search" placeholder="例如 gen9ou、vgc、bo3"></label>
+<label>世代<select id="generation"><option value="">全部世代</option></select></label>
+<label>资料类型<select id="source"><option value="">全部类型</option><option value="metamon">Metamon</option><option value="vgc">VGC</option><option value="spl_xvii">SPL XVII</option><option value="high">双高分候选</option></select></label>
+<label>排列顺序<select id="order"><option value="count">场数从多到少</option><option value="high">高分候选优先</option><option value="name">按赛制编号</option></select></label>
+<button id="reset" type="button">重置</button>
+</div>
+<p class="status"><span id="summary" aria-live="polite"></span><span>赛制编号打开目录，复盘留在本地，挑战前往公开网站</span></p>
+<table aria-label="按赛制汇总"><thead><tr><th scope="col">赛制编号</th><th scope="col">独立比赛</th><th scope="col">双方有分</th><th scope="col">较低分门槛</th><th scope="col">双高分候选</th><th scope="col">SPL XVII</th><th scope="col">重建视角</th><th scope="col">对战</th></tr></thead>
+<tbody id="list"></tbody></table>
+<p id="empty" hidden>没有符合条件的赛制，请调整关键词或筛选条件。</p>
+<footer>
+<p>顶部数字是全库总计。独立比赛按赛制和 ID 去重，同局的两个重建视角不计为两场。SPL XVII 场次与其他来源可能重叠。</p>
+<p>双高分候选要求排位对局有终局、双方开局积分可读，且较低分达到同赛制第 90 百分位。样本不足 100 场时不打标。积分不能证明真人身份。</p>
+<p>此页只在本地读取汇总。挑战链接只带赛制和难度。<a href="index.json">查看汇总 JSON</a></p>
+</footer>
+</main>
+<script>
+'use strict';
+const data=/* DATA */ null;
+const $=id=>document.getElementById(id), fmt=x=>x.toLocaleString('zh-CN');
+for (const [id,field] of Object.entries({total:'unique_ids',ranked:'both_rated',high:'high_pair',spl:'spl_xvii'}))
+  $(id).textContent=fmt(data.totals[field]);
+for (let n=1;n<=9;n++) $('generation').add(new Option('第 '+n+' 世代',String(n)));
+const rows=Object.entries(data.formats).map(([id,r])=>{
+  const a=r.metamon || r.vgc || {}, spl=r.spl_xvii || 0;
+  return {id,r,spl,count:(a.unique_games||0)+spl-(a.spl_overlap||0),high:a.high_pair||0,
+    ranked:a.both_rated||0,threshold:a.p90||null,views:r.parsed?.views||0};
+});
+const headers=[...document.querySelectorAll('th')].map(h=>h.textContent);
+function render(){
+  const q=$('search').value.trim().toLowerCase(),g=$('generation').value,s=$('source').value,k=$('order').value;
+  const subset=rows.filter(({id,r,high})=>id.includes(q)&&(!g||g===id[3])&&
+    (!s||(s==='high'?high:r[s]))).sort((a,b)=>(k==='name'?0:b[k]-a[k])||a.id.localeCompare(b.id));
+  $('summary').textContent=subset.length+' 个赛制 · '+fmt(subset.reduce((n,r)=>n+r.count,0))+' 场独立比赛';
+  $('list').replaceChildren();
+  $('empty').hidden=!!subset.length;
+  for(const {id,r,count,high,ranked,threshold,spl,views} of subset) {
+    const row=$('list').insertRow();
+    const folder=document.createElement('a');
+    folder.textContent=id;folder.href=id+'/';row.insertCell().append(folder);
+    for(const n of [count,ranked,threshold,high,spl,views]){
+      const c=row.insertCell(); c.dataset.label=headers[c.cellIndex]; c.textContent=n===null?'—':fmt(n);
+    }
+    const last=row.insertCell();
+    last.dataset.label=headers[7];
+    if (r.reader) {
+      const browse=document.createElement('a');
+      browse.href=id+'/games.html'+(s==='spl_xvii'?'#src=spl':s==='high'?'#src=ranked':'');
+      browse.textContent='复盘';browse.setAttribute('aria-label','本地复盘 '+id);
+      last.append(browse);
+    }
+    if (r.live_rules){
+      const link=document.createElement('a');
+      link.href='https://omni-battle-lab.rosy-quail-2713.chatgpt.site/#format='+id+'&level=2';
+      link.textContent='挑战';link.setAttribute('aria-label','挑战 '+id);
+      link.rel='noopener noreferrer';link.target='_blank';last.append(link);
+    } else last.textContent='未收录';
+  }
+}
+for (const id of ['search','generation','source','order']) $(id).oninput=render;
+$('reset').onclick=()=>{
+  $('search').value=$('generation').value=$('source').value='';$('order').value='count';render();
+};
+render();
+</script>
+</body>
+</html>

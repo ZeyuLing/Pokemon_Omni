@@ -68,6 +68,7 @@ typedef struct {
     OmniAiParty side[2]; /* self, public opponent model */
     OmniAiMenu menu[AI_WIDTH];
     int16_t max_total_level; /* preview only, 0 for unrestricted */
+    int16_t lost_roles; /* previous loss in this series: own leads in bits 0..5, reserves in 6..11 */
 } OmniAiView;
 
 typedef struct {

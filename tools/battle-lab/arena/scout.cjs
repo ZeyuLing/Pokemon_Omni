@@ -14,10 +14,15 @@ const empty = () => ({boosts:{}, moves:[], uses:{}, recent:[], effects:{}, condi
 // Do not use defaults from unpack() for stats, EVs, IVs, HP or PP.
 function publicSet(p,details) {
   if (!p.sheet) return {};
-  const matches = p.sheet.filter(m => id(m.species)===id(species(details)));
+  const name=species(details), masked=details.split(',')[0].endsWith('-*');
+  // A broadcast sheet can identify a form hidden by |poke|, or a crowned
+  // form that initially switches in as its base. Never use a nickname,
+  // the other side's request or the order of an ambiguous sheet to resolve it.
+  const matches=p.sheet.filter(m => id(m.species)===id(name) || m.species.startsWith(name+'-'));
   if (matches.length!==1) return {};
-  const {ability,item,moves,nature,teraType} = matches[0];
-  return {sheet:true,ability,item,moves:moves.slice(),nature,teraType};
+  const {ability,item,moves,nature,teraType,species:shown} = matches[0];
+  return {sheet:true,ability,item,moves:moves.slice(),nature,teraType,
+    ...(masked ? {details:shown+details.slice(details.split(',')[0].length)} : {})};
 }
 
 function scout(view) {
@@ -161,7 +166,7 @@ function scout(view) {
 // In bring-N formats a preview is a list of possibilities, not confirmation
 // that an unseen member was chosen. Stop filling slots once N have appeared.
 function opponent(p, width, preview) {
-  const candidate = details => ({...empty(),...publicSet(p,details),details,preview:true});
+  const candidate = details => ({...empty(),details,...publicSet(p,details),preview:true});
   if (preview) return p.preview.map(candidate);
   const result = Array.from({length:width}, (_,i) => p.active[i] || null);
   for (const mon of p.seen) if (!result.includes(mon)) result.push(mon);

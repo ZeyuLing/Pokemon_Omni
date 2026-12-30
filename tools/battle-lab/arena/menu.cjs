@@ -20,6 +20,9 @@ function rules(id) {
     sleepMovesBanned:table.has('sleepmovesclause'), speciesClause:table.has('speciesclause'),
     itemClause:table.has('itemclause'), restricted:table.has('limittworestricted') ? 2 :
       table.has('limitonerestricted') ? 1 : 0,
+    restrictedBanned:table.has('-tag:restrictedlegendary'),
+    mythicalSharesQuota:table.has('*tag:mythical'), mythicalBanned:table.has('-tag:mythical'),
+    paradoxBanned:table.has('-tag:paradox'), subLegendaryBanned:table.has('-tag:sublegendary'),
     sheets:table.has('forceopenteamsheets') ? 'open' : table.has('openteamsheets') ? 'optional' : 'closed',
     teraBanned:table.has('terastalclause'), dynamaxBanned:table.has('dynamaxclause'),
     monoType:table.has('sametypeclause'), monoColor:table.has('samecolorclause'),
@@ -35,11 +38,15 @@ function briefing(p) {
   const entry = p.minTeam === p.maxTeam ? p.maxTeam+' 只' : p.minTeam+'–'+p.maxTeam+' 只';
   const team = p.bring ? '选 '+p.bring+' 只' : '全员出战';
   const clauses = [p.speciesClause && '同种限一',p.itemClause && '道具不重复',
-    p.restricted && '受限宝可梦最多 '+p.restricted+' 只',p.monoType && '共用属性',p.monoColor && '同色',
+    p.restricted && '受限宝可梦最多 '+p.restricted+' 只'+(p.mythicalSharesQuota ? '（含幻之宝可梦）' : ''),
+    p.restrictedBanned && '禁用受限传说',p.mythicalBanned && '禁用幻之宝可梦',
+    p.subLegendaryBanned && '禁用次级传说',p.paradoxBanned && '禁用悖谬宝可梦',
+    p.monoType && '共用属性',p.monoColor && '同色',
     p.maxTotalLevel && '上场总等级 ≤ '+p.maxTotalLevel,
     p.sleepMovesBanned ? '禁用催眠招式' : p.sleepClause && '睡眠条款',
     p.dynamaxBanned && '禁用极巨化',p.teraBanned && '禁用太晶化'];
-  const info = p.sheets === 'open' ? '公开队表' : p.preview ? '预览阵容，隐藏配招' : '无赛前预览';
+  const info = p.sheets === 'open' ? '公开队表' : p.sheets === 'optional' ? '预览阵容，默认不公开配招' :
+    p.preview ? '预览阵容，隐藏配招' : '无赛前预览';
   return [
     [['','单打','双打','三打'][p.width],p.bestOf === 3 ? '三局两胜' : '单局',level].join(' · '),
     ['报名 '+entry,team,info].join(' · '),

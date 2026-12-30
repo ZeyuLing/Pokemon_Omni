@@ -8,7 +8,8 @@ const fs = require('node:fs');
 const path = require('node:path');
 const {createHash} = require('node:crypto');
 const {parseArgs} = require('node:util');
-const {play,formats} = require('./run.cjs');
+const {play,formats:standard} = require('./run.cjs');
+const {ids} = require('./formats.cjs');
 const {rules} = require('./menu.cjs');
 const {chooseTeam,binary} = require('./agent.cjs');
 const {library} = require('./library.cjs');
@@ -17,7 +18,7 @@ const {randomSource} = require('../agents.cjs');
 const {version} = require('../reference.cjs');
 const hash = data => createHash('sha256').update(data).digest('hex');
 const sha = data => hash(JSON.stringify(data));
-const out = 'build/battle-ai/league';
+let out = 'build/battle-ai/league', formats=standard, vgc=false;
 const file = (stage,format) => path.join(out,stage,format+'.json');
 const read = (stage,format) => JSON.parse(fs.readFileSync(file(stage,format),'utf8'));
 const draw = rng => Math.floor(rng()*0x100000000);
@@ -112,11 +113,21 @@ function screen(format) {
 function main() {
   const {values:v,positionals:[stage]} = parseArgs({allowPositionals:true,options:{
     part:{type:'string',default:'0'},parts:{type:'string',default:'1'},
+    suite:{type:'string',default:'standard'},out:{type:'string'},
   }});
+  assert(['standard','vgc'].includes(v.suite));
+  if (v.suite==='vgc') {
+    vgc=true;
+    // Retain the original 19 shortlists. Evaluate each additional regulation
+    // independently, including closed and mandatory open-sheet previews.
+    formats=ids.filter(f=>/^gen9(?:champions)?vgc/.test(f) && !standard.includes(f));
+    out+='-vgc';
+  }
+  if (v.out) out=v.out;
   const part = Number(v.part), parts = Number(v.parts);
   assert(Number.isInteger(part) && Number.isInteger(parts) && part>=0 && part<parts && parts<=formats.length);
   if (stage==='report') return report();
-  assert(['screen','check','retries'].includes(stage));
+  assert(['screen','check','retries'].includes(stage) || (vgc && stage==='confirm'));
   fs.mkdirSync(path.join(out,stage),{recursive:true});
   const wasm = hash(fs.readFileSync(binary));
   for (const [i,format] of formats.entries()) {
@@ -127,6 +138,14 @@ function main() {
         assert.deepEqual({format,reference:version,wasm,...screen(format)},previous);
         console.log('Verified',format,previous.stats.rejected,'trapped retries');
       }
+      continue;
+    }
+    if (stage==='confirm') {
+      const candidate=read('check',format);
+      if (!qualifies(candidate)) continue;
+      const result=confirm(format,wasm,candidate);
+      fs.writeFileSync(file(stage,format),JSON.stringify(result)+'\n',{flag:'wx'});
+      console.log(stage,format,result.full,result.shortlist);
       continue;
     }
     const result = {format,reference:version,wasm,...(stage==='screen' ? screen(format) : check(format,wasm))};
@@ -190,6 +209,36 @@ function tally(rounds) {
   return result;
 }
 
+// A shortlist from the additional regulations must beat full-bank selection
+// by at least two points in the first 32 paired games and not trail uniform
+// selection. Challenge it on a separate panel before enabling it on device.
+function qualifies(c) {
+  const {all,random,finalists}=tally(c.rounds);
+  return finalists.score>=random.score && finalists.score-all.score>=2/32;
+}
+
+function confirm(format,wasm,candidate) {
+  const screen=verifiedScreen(format,wasm), pool=library(format);
+  assert.equal(candidate.wasm,wasm);
+  assert.deepEqual(candidate.selected,screen.selected);
+  const finalist=screen.selected.map(i=>pool[i]);
+  const seen=panel(format,'screen',8);
+  const checked=panel(format,'check',16,seen);
+  assert.equal(sha(checked),candidate.opponents);
+  seen.push(...checked);
+  if (rules(format).bestOf===3) seen.push(...panel(format,'series-1',96,seen));
+  const opponents=panel(format,'confirm',64,seen);
+  const rng=randomSource(seed('confirm',format)), selector=randomSource(seed('confirm-bank',format));
+  const stats={games:0,decisions:0,rejected:0};
+  let full=0,shortlist=0;
+  for (const foe of opponents) {
+    const pick=draw(selector), match=fixture(rng);
+    full+=sum(duel(format,chooseTeam(format,pick).team,foe,match,stats,true))/2;
+    shortlist+=sum(duel(format,chooseTeam(format,pick,finalist).team,foe,match,stats,true))/2;
+  }
+  return {format,wasm,check:sha(candidate),opponents:sha(opponents),full,shortlist,stats};
+}
+
 // Resample entire formats including all paired conditions and both seats.
 function compare(byFormat,first,second) {
   const diffs = Object.values(byFormat).map(f=>f[first].score-f[second].score);
@@ -203,6 +252,7 @@ function compare(byFormat,first,second) {
 function report() {
   const wasm = hash(fs.readFileSync(binary));
   const byFormat = {}, selected = {}, rounds = [], evidence = {};
+  const confirmation={}, deployed={};
   const stats = {screen:{games:0,decisions:0,rejected:0},check:{games:0,decisions:0,rejected:0}};
   for (const format of formats) {
     const s = verifiedScreen(format,wasm), c = read('check',format);
@@ -221,13 +271,21 @@ function report() {
     rounds.push(...c.rounds);
     selected[format] = s.selected;
     evidence[format] = {pool:s.pool,screen:sha(s),check:sha(c)};
+    if (vgc && qualifies(c)) {
+      const check=read('confirm',format);
+      assert(check.format===format && check.wasm===wasm && check.check===sha(c));
+      assert.equal(check.stats.games,256);
+      confirmation[format]=check;
+      if (check.shortlist>check.full) deployed[format]=s.selected;
+    }
   }
   const result = {scope:'Same expert on both sides. Paired seat swaps vs 16 disjoint opponent compositions per format.',
     method:'95% percentile bootstrap of paired score differences with 5000 resamples of whole formats.',
     reference:version,wasm,source:hash(fs.readFileSync(__filename)),stats,overall:tally(rounds),
     gains:{allVsRandom:compare(byFormat,'all','random'),finalistsVsAll:compare(byFormat,'finalists','all'),
       finalistsVsRandom:compare(byFormat,'finalists','random')},selected,byFormat,evidence};
-  const lines = Object.entries(selected).map(([id,row])=>'  '+id+':['+row.join(',')+'],');
+  if (vgc) Object.assign(result,{confirmation,deployed});
+  const lines = Object.entries(vgc ? deployed : selected).map(([id,row])=>'  '+id+':['+row.join(',')+'],');
   const module = ["'use strict';","// Generated by league.cjs report. Zero-based indices in library(format).",
     'module.exports = {',...lines,'};',''].join('\n');
   fs.writeFileSync(path.join(out,'finalists.cjs'),module);
@@ -235,4 +293,5 @@ function report() {
   console.log({stats,overall:result.overall,gains:result.gains});
 }
 
+module.exports={panel};
 if (require.main === module) main();

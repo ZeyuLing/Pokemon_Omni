@@ -18,7 +18,7 @@ const pad = (x,n) => {
   while (x.length < n) x.push(0);
   return x;
 };
-const MOVE = 24, MON = 35+MOVE*4, PARTY = 10+6*MON, MENU = 1+72*4+4*MOVE, VIEW = 13+2*PARTY+3*MENU;
+const MOVE = 24, MON = 35+MOVE*4, PARTY = 10+6*MON, MENU = 1+72*4+4*MOVE, VIEW = 14+2*PARTY+3*MENU;
 
 function moveData(r, name, pp = 1, variant = null, owner = {}) {
   if (!name) return pad([],MOVE);
@@ -243,7 +243,7 @@ function record(values, length) {
       values.map((v,i) => !Number.isInteger(v) || v < -32768 || v > 32767 ? i+'='+v : '').filter(Boolean).join(','));
   return Int16Array.from(values);
 }
-function encode(view, level = 2) {
+function encode(view, level = 2, lostRoles = 0) {
   const {request,actions,turn} = view, r = rules(view.format), {me,foe,field} = scout(view);
   const preview = !!request.teamPreview, team = request.side.pokemon;
   const us = team.map((mon,i) => encodeMon(r,me.seen.find(m => m.ident === mon.ident),mon,
@@ -255,7 +255,7 @@ function encode(view, level = 2) {
     request.maxChosenTeamSize || team.length,...partyData(me,us,us.filter(m => m[2]).length),
     ...partyData(foe,them,Math.max(0,foe.size-foe.seen.filter(m => m.fainted).length))];
   for (let i=0; i<3; ++i) data.push(...menuData(r,request,actions[i],i));
-  data.push(preview ? r.maxTotalLevel : 0);
+  data.push(preview ? r.maxTotalLevel : 0,preview && r.bestOf>1 && level===2 ? lostRoles : 0);
   return record(data,VIEW);
 }
 

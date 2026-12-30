@@ -17,12 +17,13 @@ def checksum(path):
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--out", type=Path, required=True)
+    parser.add_argument("--validation", type=Path, default=Path("build/battle-ai/validation"))
     args = parser.parse_args()
     root = Path("build/battle-ai")
     runs = {}
     shared = None
     for name in ("remix-basic", "remix-hard", "library-hard", "remix-power"):
-        folder = root / "validation" / name
+        folder = args.validation / name
         audit = read(folder / "audit.json")
         manifest = audit["manifest"]
         assert audit["reportSha256"] == checksum(folder / "report.json")

@@ -37,11 +37,13 @@ for (const file of modules) {
   js.set('/'+key.slice(0,-3),read(file));
 }
 js.set('ts-chacha20',read(chacha));
-js.set('/lab/reference.cjs',`module.exports = {version:${JSON.stringify(version)},
+js.set('/lab/reference.cjs',`
+  require('/dist/config/formats').Formats.push(...require('./arena/archive.cjs').archived());
+  module.exports = {version:${JSON.stringify(version)},
   ...require('/dist/sim/dex'),...require('/dist/sim/teams'),
   ...require('/dist/sim/team-validator'),...require('/dist/sim/battle')};`);
-for (const f of ['environment','agents','arena/agent','arena/challenge','arena/recording','arena/menu','arena/formats',
-    'arena/encode','arena/roster','arena/scout','arena/draft','arena/library','arena/finalists']) {
+for (const f of ['environment','agents','arena/agent','arena/archive','arena/challenge','arena/recording','arena/menu','arena/formats',
+    'arena/encode','arena/roster','arena/scout','arena/draft','arena/library','arena/finalists','arena/finalists-vgc']) {
   js.set('/lab/'+f+'.cjs',read(path.join(__dirname,'..',f+'.cjs')));
 }
 js.set('/legality-reference/validate.cjs',read(path.join(root,'tools/legality-reference/validate.cjs')));

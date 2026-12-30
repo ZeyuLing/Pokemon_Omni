@@ -39,6 +39,15 @@ async function run(server,browser,width) {
     await wait('#start:enabled');
     assert.match(await loc('#brief').innerText(),/双打.*三局两胜/);
     assert.match(await loc('#brief').innerText(),/公开队表/);
+    for (const [format,clause] of [
+      ['gen9vgc2025regjbo3',/受限宝可梦最多 2 只（含幻之宝可梦）/],
+      ['gen9vgc2024reghbo3',/禁用悖谬宝可梦/],
+    ]) {
+      await loc('#format').selectOption(format);
+      await wait('#start:enabled');
+      assert.match(await loc('#brief').innerText(),clause);
+      await fit();
+    }
     await loc('#format').selectOption('gen9ou');
     await wait('#start:enabled');
     await click('#start');

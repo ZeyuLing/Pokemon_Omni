@@ -9,7 +9,7 @@ const variants = [
   'battlestadiumsingles', 'nationaldex', 'nationaldexag', 'bdspbattlefestivaldoubles',
   'nc[0-9]{4}', 'stadium(?:ou|rentals)', 'japaneseou', 'tradebacksou', 'hoennstadium',
   'frlgou', 'orrecolosseum', 'adv200(?:doubles)?', 'platinumou', 'bw1ou', 'gbusingles',
-  'championsvgc2026regm[ab]bo3', '(?:champions)?(?:natdex)?(?:[46]v[46]doubles|lc)?draft',
+  '(?:champions)?vgc[0-9]{4}reg[a-z]+bo3', 'ounotyranitar', '(?:champions)?(?:natdex)?(?:[46]v[46]doubles|lc)?draft',
   '(?:nationaldex)?ubersuu', 'nationaldexubersunobtainableformes', 'nationaldex35pokes',
   'dlc1nationaldexag', 'cap',
 ];

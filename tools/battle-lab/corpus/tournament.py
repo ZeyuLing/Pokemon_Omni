@@ -7,6 +7,7 @@ import re
 import time
 
 import requests
+from protocol import completed
 
 
 INDEX = Path(__file__).with_name('spl-xvii.txt')
@@ -43,7 +44,7 @@ def parse(key, content):
         raise ValueError('No battle')
     return {'id': key, 'formatid': match[1], 'source': 'spl-xvii',
             'sha256': hashlib.sha256(content).hexdigest(), 'uploadtime': int(j['uploadtime']),
-            'finished': any(s in log for s in ("\n|win|", "\n|tie")), 'log': log}
+            'finished': completed(log), 'log': log}
 
 
 def request(session, key):
@@ -71,12 +72,23 @@ def run(root):
         path.parent.mkdir(parents=True, exist_ok=True)
         if not path.exists():
             continue
+        updated, changed = [], False
         with path.open('r', encoding='utf8') as f:
             for line in f:
                 entry = json.loads(line)
                 if entry['id'] in done or entry['id'] not in keys or entry['formatid'] != fmt:
                     raise ValueError("Unexpected saved entry")
                 done.add(entry['id'])
+                finished = completed(entry['log'])
+                changed |= entry['finished'] != finished
+                entry['finished'] = finished
+                updated.append(entry)
+        if changed:
+            temp = path.with_suffix('.tmp')
+            with temp.open('w', encoding='utf8') as out:
+                for row in updated:
+                    out.write(json.dumps(row,ensure_ascii=False,separators=(',', ':'))+'\n')
+            temp.replace(path)
     with requests.Session() as session:
         session.headers["User-Agent"] = "Omni-Replay-Audit/1.0 (local SPL XVII analysis)"
         errors = {}

@@ -77,7 +77,8 @@ function benchmark({suite,blocks,seed,baseline,out,replay=true,maxTurns=1000,ban
   const schedule = randomSource((seed^0x4a61c81f)>>>0);
   const manifest = {suite,bank,blocks,seed,baseline,maxTurns,replay,selected,reference:version,node:process.version,
     sha256:Object.fromEntries(['agent.cjs','library.cjs','draft.cjs','roster.cjs','encode.cjs','scout.cjs','menu.cjs','run.cjs',
-      'schedule.cjs','finalists.cjs','bridge.c','build.py','../../../core/src/ai_damage.c','../../../core/src/ai_team.c',
+      'schedule.cjs','archive.cjs','formats.cjs','finalists.cjs','finalists-vgc.cjs',
+      'bridge.c','build.py','../../../core/src/ai_damage.c','../../../core/src/ai_team.c',
       '../../../core/src/battle_ai.c','../../../core/src/ai_internal.h','../../../core/src/ai_ids.h',
       '../../../core/include/omni/battle_ai.h','../../../adapters/headless/byte_ops.c',
       '../environment.cjs','../agents.cjs','../evaluate.cjs','../episode.cjs','../reference.cjs',

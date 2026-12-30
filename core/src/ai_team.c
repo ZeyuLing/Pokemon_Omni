@@ -153,6 +153,14 @@ int omni_ai_preview(const View *v, uint8_t order[AI_PARTY]) {
             for (j = 0; j < AI_PARTY; ++j)
                 score += max_i(0,match[i][j] - covered[j]) + match[i][j] / 3;
             if (pos < v->width) score += lead(m,v->width) * 5;
+            /* Reconsider the deployment that just lost. These are our own
+             * registration slots. The opponent's new selection is unknown.
+             * Coverage, partner bonuses and hard constraints still apply. */
+            if (v->level == 2 && pos < v->bring) {
+                int front = pos < v->width;
+                int bit = i + (front ? 0 : AI_PARTY);
+                if (v->lost_roles & (1 << bit)) score -= front ? 500 : 250;
+            }
             for (j = 0; j < pos; ++j) {
                 const Mon *p = &v->side[0].mon[order[j]];
                 score += (pair_bonus(p,m) + pair_bonus(m,p)) * (pos < v->width ? 5 : 2);

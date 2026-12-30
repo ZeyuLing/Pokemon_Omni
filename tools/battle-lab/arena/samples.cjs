@@ -5,7 +5,7 @@ const fs = require('node:fs');
 const {play} = require('./run.cjs');
 const {ids} = require('./formats.cjs');
 const {library} = require('./library.cjs');
-const {chooseOpponent,expertPool} = require('./agent.cjs');
+const {chooseOpponent,expertPool,runtime} = require('./agent.cjs');
 const {rosterData} = require('./roster.cjs');
 const {VIEW} = require('./encode.cjs');
 const {rules} = require('./menu.cjs');
@@ -43,6 +43,15 @@ for (const [index,format] of ids.entries()) {
     const d = preview[0];
     const digits = d.plans[0].id.slice(5);
     add(format+' preview',2,d.packed,d.seed,+digits);
+    if (r.bestOf>1) {
+      const api=runtime(), next=d.packed.slice();
+      for (const [i,n] of [...digits].entries()) next[VIEW-1] |= 1 << (Number(n)-1+(i<r.width?0:6));
+      new Int16Array(api.memory.buffer,api.ai_view(),VIEW).set(next);
+      const ptr=api.ai_preview();
+      if (!ptr) throw Error('Invalid second preview');
+      const order=[...new Uint8Array(api.memory.buffer,ptr,digits.length)].map(k=>k+1).join('');
+      add(format+' after loss',2,next,d.seed,+order);
+    }
   }
   const phases = [['first',live[0]],['middle',live[Math.floor(live.length/2)]],['last',live.at(-1)]];
   const remaining = live.filter(d => !phases.some(([,p]) => p === d));

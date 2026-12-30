@@ -8,17 +8,17 @@ const {randomBytes} = require('node:crypto');
 const {createInterface} = require('node:readline/promises');
 const {BattleEnvironment} = require('../environment.cjs');
 const {Teams} = require('../reference.cjs');
-const {chooseOpponent,createPolicy} = require('./agent.cjs');
+const {chooseOpponent,createSeriesPolicy} = require('./agent.cjs');
 const {rules,briefing,advertised} = require('./menu.cjs');
 const {encodeTeam,encodeAction} = require('./recording.cjs');
 
 const draw = () => randomBytes(4).readUInt32LE(0);
 
-async function game({format,human,cpu,level,ask,show,series,tape}) {
+async function game({format,human,cpu,coach,ask,show,series,tape}) {
   const seed = Array.from({length:4},() => draw()>>>16);
   const env = new BattleEnvironment({arena:true,format,teams:[human,cpu],
     seed,maxTurns:1000});
-  const policy = draw(), ai = createPolicy(policy,level);
+  const policy = draw(), ai = coach.start(policy);
   const steps = [];
   let cursor = 0;
   try {
@@ -68,6 +68,7 @@ function standing(bestOf,results) {
 async function challenge({format,team,level=2,ask,show,onComplete}) {
   const {bestOf} = rules(format);
   const roster = draw(), cpu = chooseOpponent(format,roster,level).team;
+  const coach = createSeriesPolicy(format,level);
   const human = team || chooseOpponent(format,draw()).team;
   const tape = onComplete ? {format,level,roster,games:[]} : null;
   const results = [];
@@ -76,8 +77,9 @@ async function challenge({format,team,level=2,ask,show,onComplete}) {
   while (results.length<bestOf) {
     const series = bestOf>1 ? Object.freeze(standing(bestOf,results)) : undefined;
     if (series) show('|series|'+(series.games+1)+'|'+series.p1+'|'+series.p2);
-    const result = await game({format,human,cpu,level,ask,show,series,tape});
+    const result = await game({format,human,cpu,coach,ask,show,series,tape});
     if (!result.terminated) return result;
+    coach.finish(result.winner);
     results.push(result);
     const score = standing(bestOf,results);
     // A completed first map must not reveal a locked roster during a series.
