@@ -29,25 +29,32 @@ function replayOpponent(format,roster,level,legacy) {
   return chooseTeam(format,roster,indices?.map(index=>pool[index])).team;
 }
 
-function replay(tape,extract=false,legacy=false) {
+function replay(tape,extract=false,legacy=false,review) {
   const {format,level,roster,games} = tape, {bestOf} = rules(format);
   const home = decodeTeam(format,tape.team);
   const cpu = replayOpponent(format,roster,level,legacy);
   const coach = createSeriesPolicy(format,level);
   const results=[], examples=[];
   let acceptedManual=0, rejected=0;
+  review?.teams(format,home,cpu);
   for (const [game,g] of games.entries()) {
     check(!standing(bestOf,results).ended,'Game after series end');
     const env = new BattleEnvironment({arena:true,format,teams:[home,cpu],seed:g.seed,maxTurns:1000});
-    const ai = coach.start(g.policy);
+    let npcInput;
+    const ai = coach.start(g.policy,review ? ({packed})=>{ npcInput=packed; } : undefined);
     try {
       for (const [step,[aided,human,opponent]] of g.steps.entries()) {
         const p1=env.observe('p1'), p2=env.observe('p2');
         // The same information barrier as in live play, including rejected switches.
+        npcInput=undefined;
         const locked=ai(p2)?.id;
         check(isDeepStrictEqual(encodeAction(p2,locked),opponent),'NPC action mismatch');
         const command=decodeAction(p1,human);
         const {accepted}=env.step({p1:command,p2:locked});
+        // The optional offline review sees the exact NPC input fixed before
+        // decoding the player command. Waiting and retry steps have no sample.
+        if (review && command) review.step({game,step,player:p1,aided,command,accepted:accepted.p1,
+          npcInput:p2.request?.active && !p2.error ? npcInput : undefined});
         if (accepted.p1===false) ++rejected;
         if (accepted.p1 && !aided) {
           ++acceptedManual;
@@ -67,7 +74,7 @@ function replay(tape,extract=false,legacy=false) {
   return {score,acceptedManual,rejected,...(extract?{examples}:{})};
 }
 
-async function verifyRow(row,revision,extract=false) {
+async function verifyRow(row,revision,extract=false,review) {
   const {CONSENT,LIMIT,inspectTape} = await import('../../../adapters/battle-lab/site/contract.mjs');
   const legacy=row.build===previousBuild;
   const compatible=legacy ? revision.version===version && version==='0.11.11' &&
@@ -79,9 +86,16 @@ async function verifyRow(row,revision,extract=false) {
   const counts=inspectTape(tape,revision.formats);
   check(ids.includes(tape.format) && row.format===tape.format && counts.manual>0 &&
     Object.keys(counts).every(k=>row[k]===counts[k]),'Format or interaction counts changed');
-  const report=replay(tape,extract,legacy);
+  const report=replay(tape,extract,legacy,review);
   return {id:row.id,format:tape.format,build:row.build,consent:row.consent,
     status:'pending-review',counts,...report};
+}
+
+// Separate a submission from an identical re-submission after withdrawal.
+// Never retain the receipt or the server's deletion verifier in local records.
+function reviewKey(project,row) {
+  if (!Number.isSafeInteger(row.created_at) || !/^[a-f0-9]{64}$/.test(row.receipt_hash)) return null;
+  return digest(JSON.stringify(['omni-review-1',project,row.id,row.consent,row.created_at,row.receipt_hash]));
 }
 
 // Accept only a complete, contiguous export. A filtered or truncated table
@@ -115,6 +129,7 @@ async function syncPages(root,pages,revision) {
     let report;
     try {
       report=await verifyRow(row,revision);
+      report.reviewKey=reviewKey(project,row);
     } catch {
       rejected.push(/^[0-9a-f]{64}$/.test(row.id) ? row.id : 'invalid');
       continue;
@@ -156,5 +171,5 @@ async function main() {
   if (stats.quarantined) process.exitCode=1;
 }
 
-module.exports={replay,verifyRow,rowsFromPages,syncPages};
+module.exports={replay,verifyRow,rowsFromPages,syncPages,reviewKey};
 if (require.main===module) main().catch(e=>{console.error(e.message);process.exitCode=1;});

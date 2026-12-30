@@ -66,6 +66,8 @@ node tools/serve_pokedex.cjs
 
 本地 `pokemon_data/index.html` 按 45 个赛制组织公开资料。赛事和双方高分候选可在本地逐回合查看。Git 中只保存[来源清单](tools/battle-lab/corpus/sources.lock.json)、程序和[汇总数据](research/battle-data/2026-12-30/summary.json)。
 
+挑战者主动提交的比赛单独存放。站点所有者可[逐场审核手动回合](docs/battle-community.md#找出可用于研究的手动回合)，再用仍有授权的记录进行离线换人预测实验。公开页不会自动训练或更新策略。
+
 ```sh
 pnpm --dir tools/legality-reference install --frozen-lockfile --ignore-scripts --no-optional
 python3 tools/battle-lab/arena/build.py
